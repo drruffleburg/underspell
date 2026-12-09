@@ -1,22 +1,26 @@
 [
   {
-    "voice": "Samantha",
+    "voice": "System voice (set in Settings)",
     "file": "audio/voices/1.m4a"
   },
   {
-    "voice": "Daniel",
+    "voice": "Samantha",
     "file": "audio/voices/2.m4a"
   },
   {
-    "voice": "Karen",
+    "voice": "Daniel",
     "file": "audio/voices/3.m4a"
   },
   {
-    "voice": "Moira",
+    "voice": "Karen",
     "file": "audio/voices/4.m4a"
   },
   {
-    "voice": "Tessa",
+    "voice": "Moira",
     "file": "audio/voices/5.m4a"
+  },
+  {
+    "voice": "Tessa",
+    "file": "audio/voices/6.m4a"
   }
 ]

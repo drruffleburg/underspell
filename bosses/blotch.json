@@ -5,19 +5,59 @@
   "attack": "ink",
   "voice": 150,
   "layers": [
-    { "image": "body", "motion": "squash" },
-    { "image": "face", "motion": "squash" },
-    { "image": "crown", "motion": "bobLate" }
+    {
+      "image": "body",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "crown",
+      "motion": "bobLate"
+    }
   ],
   "lines": {
-    "intro": ["* The puddle on the floor stands up. It is wearing a crown.", "* \"BOW BEFORE KING BLOTCH! I have spilled on ALL your words!\"", "* \"Nobody can read them now! You would have to KNOW them! HA!\""],
-    "turn": ["* King Blotch drips majestically.", "* \"I RULE this page! And that rug!\"", "* Somewhere, a pen is missing its ink.", "* \"No rush! I am a very patient puddle!\"", "* The crown slides. He slides after it.", "* \"Is that a NAPKIN? Put that away!\""],
-    "hit": ["* \"MY BEAUTIFUL SMUDGE!\"", "* SPLAT! The word shines through!", "* \"You can't just KNOW things! Rude!\"", "* King Blotch shrinks by one cup.", "* \"GUARDS! Oh. I have no guards.\""],
-    "comeback": ["* \"I ALREADY spilled on that one! How?!\"", "* The smudged word comes back clear as day!"],
-    "miss": ["* SPLORCH! Ink all over the page!", "* \"HA! That one's slippery! It'll be back!\"", "* A royal splatter! The word gets blotted."],
+    "intro": [
+      "* The puddle on the floor stands up. It is wearing a crown.",
+      "* \"BOW BEFORE KING BLOTCH! I have spilled on ALL your words!\"",
+      "* \"Nobody can read them now! You would have to KNOW them! HA!\""
+    ],
+    "turn": [
+      "* King Blotch drips majestically.",
+      "* \"I RULE this page! And that rug!\"",
+      "* Somewhere, a pen is missing its ink.",
+      "* \"No rush! I am a very patient puddle!\"",
+      "* The crown slides. He slides after it.",
+      "* \"Is that a NAPKIN? Put that away!\""
+    ],
+    "hit": [
+      "* \"MY BEAUTIFUL SMUDGE!\"",
+      "* SPLAT! The word shines through!",
+      "* \"You can't just KNOW things! Rude!\"",
+      "* King Blotch shrinks by one cup.",
+      "* \"GUARDS! Oh. I have no guards.\""
+    ],
+    "comeback": [
+      "* \"I ALREADY spilled on that one! How?!\"",
+      "* The smudged word comes back clear as day!"
+    ],
+    "miss": [
+      "* SPLORCH! Ink all over the page!",
+      "* \"HA! That one's slippery! It'll be back!\"",
+      "* A royal splatter! The word gets blotted."
+    ],
     "half": "* \"I am HALF a puddle! Do you know how embarrassing that is?\"",
     "last": "* \"One drop left... I'm more of a Prince Blotch now...\"",
-    "win": ["* \"I'm all dried up! The words are free!\"", "* \"...You may keep the crown. It's a bottle cap.\""],
-    "rest": "* \"HALT! The king declares a snack break!\""
+    "win": [
+      "* \"I'm all dried up! The words are free!\"",
+      "* \"...You may keep the crown. It's a bottle cap.\""
+    ],
+    "rest": "* \"HALT! The king declares a snack break!\"",
+    "flee": [
+      "* \"HA! The king's majesty was too much for you!\"",
+      "* \"Run along! I'll just... soak into this rug until you're back.\""
+    ]
   }
 }

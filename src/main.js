@@ -11,7 +11,7 @@ import * as scene from './ui/scene.js';
 const $ = (selector) => document.querySelector(selector);
 const stage = $('#stage'), input = $('#answer'), replay = $('#replay'), lineEl = $('#line'), miss = $('#miss'), screen = $('#screen');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const escape = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const starText = (n) => '★'.repeat(n) + `<span>${'☆'.repeat(3 - n)}</span>`;
 
 let config, list, boss;
@@ -23,19 +23,37 @@ addEventListener('resize', fit);
 fit();
 for (const type of ['keydown', 'pointerdown']) addEventListener(type, unlock, true);
 
+// Running away cancels the battle wherever it is waiting. Every wait inside a
+// battle takes this signal, and rejects with RanAway when it fires.
+class RanAway extends Error {}
+let escape = new AbortController();
+let confirming = false; // the "Run away?" box is open: ignore the battle's keys
+const whenAborted = (reject, cleanup) => {
+  const signal = escape.signal;
+  if (signal.aborted) { cleanup?.(); reject(new RanAway()); return; }
+  signal.addEventListener('abort', () => { cleanup?.(); reject(new RanAway()); }, { once: true });
+};
+/** Like sleep, but a battle's pause: running away cuts it short. */
+const pause = (ms) => new Promise((resolve, reject) => { setTimeout(resolve, ms); whenAborted(reject); });
+
 /** Waits for a fresh Enter/Space press or a click. A held-down key doesn't count. */
 function pressed() {
-  return new Promise((resolve) => {
-    const done = (e) => {
-      if (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key))) return;
-      if (e.target.closest?.('#mute, #replay')) return;
-      e.preventDefault();
+  return new Promise((resolve, reject) => {
+    const stop = () => {
       removeEventListener('keydown', done);
       removeEventListener('pointerdown', done);
+    };
+    const done = (e) => {
+      if (confirming) return;
+      if (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key))) return;
+      if (e.target.closest?.('#mute, #replay, #flee')) return;
+      e.preventDefault();
+      stop();
       resolve();
     };
     addEventListener('keydown', done);
     addEventListener('pointerdown', done);
+    whenAborted(reject, stop);
   });
 }
 
@@ -43,14 +61,15 @@ function hear() {
   if (!currentClip) return;
   replay.classList.add('on');
   playClip(currentClip).then(() => replay.classList.remove('on'));
-  if (!input.disabled) input.focus();
+  focusInput();
 }
+function focusInput() { if (!input.disabled && !confirming) input.focus(); }
 replay.addEventListener('click', hear);
 addEventListener('keydown', (e) => {
   if (e.key === 'Tab' && currentClip) { e.preventDefault(); if (!e.repeat) hear(); }
 });
-addEventListener('focus', () => { if (!input.disabled) input.focus(); });
-stage.addEventListener('click', () => { if (!input.disabled) input.focus(); });
+addEventListener('focus', focusInput);
+stage.addEventListener('click', focusInput);
 input.addEventListener('input', () => sfx.key());
 
 const drawMute = () => { $('#mute').textContent = isMuted() ? 'SFX OFF' : 'SFX ON'; };
@@ -98,11 +117,12 @@ function pick(kind) {
 function ask() {
   input.value = '';
   input.disabled = false;
-  input.focus();
-  return new Promise((resolve) => {
+  focusInput();
+  return new Promise((resolve, reject) => {
+    whenAborted(reject);
     $('#answer-row').onsubmit = (e) => {
       e.preventDefault();
-      if (input.disabled) return;
+      if (input.disabled || confirming || escape.signal.aborted) return;
       if (!input.value.trim()) {
         input.classList.remove('nudge');
         void input.offsetWidth; // restarts the animation
@@ -151,7 +171,10 @@ function drawHud(battle) {
 }
 
 // ------------------------------------------------------------- the battle
+let battleOn = false; // true while running away is allowed
+
 async function fight() {
+  escape = new AbortController();
   const provider = new SpellingProvider(list.words, { requeueAfter: config.requeueAfter });
   const battle = new Battle({ provider, hearts: config.hearts, rules: config.rules });
   screen.hidden = true;
@@ -161,9 +184,27 @@ async function fight() {
   $('#player').textContent = config.playerName;
   drawHud(battle);
   scene.showBoss(true);
-  for (const line of boss.lines.intro) await say(line);
-  $('#answer-row').hidden = false;
+  battleOn = true;
+  try {
+    for (const line of boss.lines.intro) await say(line);
+    $('#answer-row').hidden = false;
+    if (await rounds(battle)) return results(battle, false);
+  } catch (error) {
+    if (error instanceof RanAway) return ranAway(battle);
+    throw error;
+  }
+  battleOn = false;
+  scene.setFace('beaten');
+  for (const line of boss.lines.win) await say(line);
+  $('#answer-row').hidden = true;
+  sfx.win();
+  scene.dissolve();
+  await sleep(2400);
+  results(battle, true);
+}
 
+/** Question after question until the boss falls (false) or the player does (true). */
+async function rounds(battle) {
   while (battle.nextChallenge()) {
     const { audio, sentenceAudio, text } = battle.current.prompt;
     const withSentence = config.exampleSentence && sentenceAudio && text;
@@ -176,16 +217,59 @@ async function fight() {
     currentClip = null;
 
     if (result.correct) await landHit(battle, result);
-    else if (await takeHit(battle, result)) return results(battle, false);
+    else if (await takeHit(battle, result)) { battleOn = false; return true; }
   }
+  return false;
+}
 
-  scene.setFace('beaten');
-  for (const line of boss.lines.win) await say(line);
+// ------------------------------------------------------------- running away
+/** Opens the "Run away?" box. STAY is selected, so a stray Enter keeps fighting. */
+function askToRun() {
+  if (!battleOn || confirming) return;
+  confirming = true;
+  const box = $('#run-box');
+  box.innerHTML = `<p>Run away from ${escapeHtml(boss.name)}?</p><p class="dim">This fight won't be saved. Next time starts fresh.</p><nav class="menu"></nav>`;
+  const close = (run) => {
+    box.hidden = true;
+    box.onkeydown = null;
+    confirming = false;
+    if (run) { battleOn = false; escape.abort(); } else focusInput();
+  };
+  for (const [label, run] of [['STAY', false], ['RUN AWAY', true]]) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
+    b.onclick = () => { sfx.select(); close(run); };
+    box.querySelector('.menu').append(b);
+  }
+  box.onkeydown = (e) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') { e.preventDefault(); close(false); }
+    if (['ArrowLeft', 'ArrowRight', 'Tab'].includes(e.key)) {
+      e.preventDefault();
+      [...box.querySelectorAll('button')].find((b) => b !== document.activeElement).focus();
+    }
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  };
+  box.hidden = false;
+  box.querySelector('button').focus();
+}
+$('#flee').addEventListener('click', askToRun);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.repeat && !confirming) askToRun(); });
+
+/** Nothing about the fight is kept. A run is only noted in Past Scores, and only once a word was tried. */
+async function ranAway(battle) {
+  currentClip = null;
+  stopClip();
+  miss.hidden = true;
   $('#answer-row').hidden = true;
-  sfx.win();
-  scene.dissolve();
-  await sleep(2400);
-  results(battle, true);
+  input.value = '';
+  input.disabled = true;
+  if (battle.attempted.size) {
+    saveBattle({ date: new Date().toISOString(), list: list.id, boss: boss.name, rules: config.rules, ...battle.summary(false), result: 'Ran away' });
+  }
+  escape = new AbortController();
+  scene.setFace('smug');
+  await say(pick('flee'));
+  title();
 }
 
 async function landHit(battle, result) {
@@ -202,7 +286,7 @@ async function landHit(battle, result) {
   if (mastered === Math.ceil(total / 2)) kind = 'half';
   if (mastered === total - 1) kind = 'last';
   if (!result.won) await say(pick(kind));
-  else await sleep(700);
+  else await pause(700);
 }
 
 /** Returns true when the battle is lost. */
@@ -256,7 +340,7 @@ async function takeHit(battle, result) {
 
 function showMiss({ given, expected }, hint) {
   const d = diffLetters(given, expected);
-  const word = (letters) => letters.map((l) => `<span class="${l.ok ? '' : 'bad'}">${escape(l.ch)}</span>`).join('');
+  const word = (letters) => letters.map((l) => `<span class="${l.ok ? '' : 'bad'}">${escapeHtml(l.ch)}</span>`).join('');
   const size = Math.max(given.length, expected.length) > 16 ? 'long' : '';
   miss.innerHTML = `
     <div class="row typed"><span class="label">You typed</span><span class="word ${size}">${word(d.given)}</span></div>
@@ -306,7 +390,7 @@ function results(battle, won) {
   scene.showBoss(false);
   if (!won) sfx.lose();
   const practice = s.missedWords.length
-    ? `<p class="dim">${won ? 'Tricky words you came back and beat:' : 'Words to practice before the rematch:'}</p><p class="practice">${s.missedWords.map(escape).join('  ·  ')}</p>`
+    ? `<p class="dim">${won ? 'Tricky words you came back and beat:' : 'Words to practice before the rematch:'}</p><p class="practice">${s.missedWords.map(escapeHtml).join('  ·  ')}</p>`
     : '<p class="practice">Not a single miss!</p>';
   show(`<div class="results">
       <h2>${won ? 'YOU WON!' : 'THE WORDS SLIP AWAY...'}</h2>
@@ -319,7 +403,7 @@ function results(battle, won) {
 function scores() {
   const rows = loadBattles().reverse().map((b) => `<tr>
       <td>${new Date(b.date).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td>
-      <td>${escape(b.list)}</td><td>${escape(b.result)}</td><td class="stars">${b.score} ${'★'.repeat(b.stars)}</td><td>${b.firstTry}/${b.total}</td><td>${b.misses}</td><td>${b.missedWords.map(escape).join(', ') || '-'}</td></tr>`).join('');
+      <td>${escapeHtml(b.list)}</td><td>${escapeHtml(b.result)}</td><td class="stars">${b.score} ${'★'.repeat(b.stars)}</td><td>${b.firstTry}/${b.total}</td><td>${b.misses}</td><td>${b.missedWords.map(escapeHtml).join(', ') || '-'}</td></tr>`).join('');
   show(`<div class="scores"><h2>PAST SCORES</h2><div class="scroll">${rows
     ? `<table><tr><th>When</th><th>List</th><th>Result</th><th>Score</th><th>1st try</th><th>Misses</th><th>Tricky words</th></tr>${rows}</table>`
     : '<p class="dim">No battles yet. Go meet somebody.</p>'}</div></div>`, [['BACK', title]]);
@@ -352,5 +436,5 @@ try {
 } catch (error) {
   console.error(error);
   screen.hidden = false;
-  screen.innerHTML = `<div class="results"><h2>UH OH</h2><p>${escape(error.message)}</p></div>`;
+  screen.innerHTML = `<div class="results"><h2>UH OH</h2><p>${escapeHtml(error.message)}</p></div>`;
 }

@@ -10,7 +10,7 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 ## New words each week
 
 1. Add `words/YYYY-MM-DD.txt`, one word per line. The newest file is used.
-2. Run `npm run audio`. Pick a voice with `npm run audio -- --voice Daniel`.
+2. Run `npm run audio`. It uses the voice set in System Settings > Accessibility > Spoken Content > System voice (a Siri voice, chosen Dec 2026). Changing that setting changes future recordings. To use another voice: `npm run audio -- --voice Daniel`.
 3. Play through once to check the audio.
 
 ## Settings: `config.json`

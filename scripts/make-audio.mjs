@@ -1,13 +1,14 @@
 // Turns every list in words/ into audio clips plus audio/manifest.json.
 // Usage: npm run audio
 //        npm run audio -- --voice Daniel --rate 130
+// The default, "system", is the voice set in System Settings (currently a Siri voice).
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { listIds, readList } from './words.mjs';
 import { speak } from './say.mjs';
 
-const { values } = parseArgs({ options: { voice: { type: 'string', default: 'Samantha' }, rate: { type: 'string', default: '140' } } });
+const { values } = parseArgs({ options: { voice: { type: 'string', default: 'system' }, rate: { type: 'string', default: '140' } } });
 const root = fileURLToPath(new URL('..', import.meta.url));
 
 // Check every list before touching any audio, so a typo can't leave things half done.

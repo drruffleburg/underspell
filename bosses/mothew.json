@@ -74,6 +74,11 @@
       "* \"BLEURGH! All of them! Every last word!\"",
       "* \"...Actually, I feel much better. Same time tomorrow?\""
     ],
-    "rest": "* \"Catch your breath. I'll brush the dust off you.\""
+    "rest": "* \"Catch your breath. I'll brush the dust off you.\"",
+    "flee": [
+      "* \"Leaving so soon? I'll keep your words warm. In my tummy.\"",
+      "* \"Flee, then! More snacks for Mothew!\"",
+      "* Mothew waves a wing. \"Same time tomorrow? I'll be here. Digesting.\""
+    ]
   }
 }

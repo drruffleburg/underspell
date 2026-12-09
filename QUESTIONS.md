@@ -8,7 +8,7 @@ Each has a default in place, so nothing is blocked. Compare options in `review.h
 | 2 | ~~What are this week's real words?~~ | Answered: the 15 long-i words are in | |
 | 3 | ~~Example sentences?~~ | Decided: on, shown on screen with the word blanked out | |
 | 4 | Which boss first? | Mothew | Let the player choose; having a say helps motivation |
-| 5 | Which voice? | Samantha, standard quality | Download an Enhanced or Premium voice and compare |
+| 5 | ~~Which voice?~~ | Decided: Siri Voice 1, through the system voice setting | |
 | 6 | Are sound effects OK? | On, with a switch | Your spec left sound out; I added effects because the new objective asks for engaging audio. No music, since it competes with hearing the word. |
 | 7 | ~~Show the player's name in the game?~~ | Decided: no, it shows "YOU" since the site is public | |
 | 8 | Should old words come back in later weeks? | No | Yes, next iteration: a few tricky words from past weeks in each battle |

@@ -5,20 +5,63 @@
   "attack": "pen",
   "voice": 260,
   "layers": [
-    { "image": "body", "motion": "still" },
-    { "image": "head", "motion": "bob" },
-    { "image": "face", "motion": "bob" },
-    { "image": "pen", "motion": "sway" }
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "head",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "pen",
+      "motion": "sway"
+    }
   ],
   "lines": {
-    "intro": ["* An old toad looks up from her knitting. She uncaps a pen.", "* \"Well, hello, dearie. Grammaw's been marking papers for 400 years.\"", "* \"Beat my red pen and I'll retire. I've got a swamp cruise booked.\""],
-    "turn": ["* Grammaw licks her own eyeball.", "* \"No hurry, dearie. I'm on row nine.\"", "* It smells like peppermint and pond.", "* \"Sit up straight. Or don't. I'm a toad.\"", "* Grammaw offers you a fly. You decline.", "* She clicks the pen. It doesn't even click."],
-    "hit": ["* \"Well, butter my lily pad!\"", "* The red pen loses some ink!", "* \"Ooh! Right in the cardigan!\"", "* \"Nothing to circle! How DARE you!\"", "* Grammaw drops a stitch."],
-    "comeback": ["* \"You fixed it! Now THAT'S what I like to see.\"", "* The red circle turns into a gold star!"],
-    "miss": ["* SWISH! The red pen strikes!", "* \"Tricky one, dearie. We'll come back to it.\"", "* Grammaw circles it twice. With feeling."],
+    "intro": [
+      "* An old toad looks up from her knitting. She uncaps a pen.",
+      "* \"Well, hello, dearie. Grammaw's been marking papers for 400 years.\"",
+      "* \"Beat my red pen and I'll retire. I've got a swamp cruise booked.\""
+    ],
+    "turn": [
+      "* Grammaw licks her own eyeball.",
+      "* \"No hurry, dearie. I'm on row nine.\"",
+      "* It smells like peppermint and pond.",
+      "* \"Sit up straight. Or don't. I'm a toad.\"",
+      "* Grammaw offers you a fly. You decline.",
+      "* She clicks the pen. It doesn't even click."
+    ],
+    "hit": [
+      "* \"Well, butter my lily pad!\"",
+      "* The red pen loses some ink!",
+      "* \"Ooh! Right in the cardigan!\"",
+      "* \"Nothing to circle! How DARE you!\"",
+      "* Grammaw drops a stitch."
+    ],
+    "comeback": [
+      "* \"You fixed it! Now THAT'S what I like to see.\"",
+      "* The red circle turns into a gold star!"
+    ],
+    "miss": [
+      "* SWISH! The red pen strikes!",
+      "* \"Tricky one, dearie. We'll come back to it.\"",
+      "* Grammaw circles it twice. With feeling."
+    ],
     "half": "* \"Half my ink! And this was the GOOD pen!\"",
     "last": "* \"One more, dearie. I can almost hear that cruise ship.\"",
-    "win": ["* \"The pen's empty! I'm free! FREE!\"", "* \"Come give Grammaw a rematch when I'm back, hmm?\""],
-    "rest": "* \"Here, have a cookie. It's only a little bit pond.\""
+    "win": [
+      "* \"The pen's empty! I'm free! FREE!\"",
+      "* \"Come give Grammaw a rematch when I'm back, hmm?\""
+    ],
+    "rest": "* \"Here, have a cookie. It's only a little bit pond.\"",
+    "flee": [
+      "* \"Off you hop, dearie. The pen will be waiting.\"",
+      "* \"Leaving? Take a cookie for the road. It's only a little bit pond.\""
+    ]
   }
 }

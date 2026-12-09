@@ -49,6 +49,13 @@ button { background: #000; cursor: pointer; }
 #hearts svg { width: 22px; height: 20px; fill: var(--red); shape-rendering: crispEdges; }
 #hearts svg.lost { fill: #3a3a44; }
 #count { margin-left: auto; }
+#flee { border: 0; padding: 0; font-size: 24px; color: var(--dim); }
+#flee small { font-size: 18px; }
+#flee:hover { color: var(--yellow); }
+#run-box { left: 120px; top: 150px; width: 400px; padding: 18px 20px 12px; text-align: center; z-index: 2; }
+#run-box p { margin: 0 0 6px; }
+#run-box .dim { font-size: 22px; }
+#run-box .menu { display: flex; justify-content: center; gap: 24px; margin-top: 14px; }
 
 #screen { text-align: center; }
 #screen h1 { margin: 0; position: absolute; top: 64px; width: 100%; font-size: 108px; font-weight: normal; letter-spacing: 4px; }
