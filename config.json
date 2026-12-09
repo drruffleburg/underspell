@@ -1,0 +1,9 @@
+{
+  "list": "newest",
+  "boss": "mothew",
+  "rules": "classic",
+  "hearts": 5,
+  "requeueAfter": [2, 3],
+  "exampleSentence": true,
+  "playerName": "YOU"
+}

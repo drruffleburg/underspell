@@ -1,0 +1,42 @@
+# Open questions
+
+Each has a default in place, so nothing is blocked. Compare options in `review.html`.
+
+| # | Question | Default for now | Suggestion |
+| --- | --- | --- | --- |
+| 1 | ~~Which miss rules?~~ | Decided: classic, 5 hearts | Word repair stays available to compare; see below |
+| 2 | ~~What are this week's real words?~~ | Answered: the 15 long-i words are in | |
+| 3 | ~~Example sentences?~~ | Decided: on, shown on screen with the word blanked out | |
+| 4 | Which boss first? | Mothew | Let the player choose; having a say helps motivation |
+| 5 | Which voice? | Samantha, standard quality | Download an Enhanced or Premium voice and compare |
+| 6 | Are sound effects OK? | On, with a switch | Your spec left sound out; I added effects because the new objective asks for engaging audio. No music, since it competes with hearing the word. |
+| 7 | ~~Show the player's name in the game?~~ | Decided: no, it shows "YOU" since the site is public | |
+| 8 | Should old words come back in later weeks? | No | Yes, next iteration: a few tricky words from past weeks in each battle |
+
+## Why I suggest word repair
+
+Restarting is hardest on the kid who knows the fewest words. Simulated chance of finishing 15 words without running out of hearts:
+
+| Words already known | Classic, 5 hearts | Classic, 8 hearts | Repair, 5 hearts |
+| --- | --- | --- | --- |
+| 50% | 2% | 18% | 97% |
+| 70% | 29% | 67% | 100% |
+| 90% | 88% | 98% | 100% |
+
+These come from a pretend player, not a real child: 70% chance of getting a missed word right when it returns, 85% chance of rebuilding it right after seeing it. Change the numbers in `scripts/simulate.mjs`.
+
+The trade-off: with repair, hearts are rarely in danger, so the tension comes from stars and streaks instead. If that feels too safe, start with 3 hearts.
+
+## What the research supports
+
+- **Spelling from memory beats copying.** In three classroom experiments, retrieval practice beat "rainbow writing", lasted to a test five weeks later, and children liked it at least as much. The samples were small. [Jones et al.](https://link.springer.com/article/10.1007/s10648-015-9330-6), [summary](https://www.learningscientists.org/blog/2018/8/16-1)
+- **Look, cover, rebuild is promising but not proven.** In one small study it clearly helped 6 of 10 students, and 9 of 10 preferred it. [Study](https://core.ac.uk/works/44712214)
+- **Game trappings alone do little.** A review of 35 interventions found a small motivation benefit, held back when students didn't feel capable or in control. [Review](https://link.springer.com/article/10.1007/s11423-023-10337-7)
+
+So the game never rushes him, always shows the right spelling, brings missed words back, celebrates comebacks, and no boss ever makes fun of a mistake. Several short battles across the week should beat one long one the night before the test.
+
+## Known gaps
+
+- If one of the last words is missed, it comes back almost immediately because few others are left.
+- Sound was checked by measurement only; nobody has listened to it yet.
+- Tested in the Claude app's built-in browser (Chrome-based), not in Safari.

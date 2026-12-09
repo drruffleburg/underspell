@@ -1,0 +1,79 @@
+{
+  "name": "MOTHEW",
+  "title": "Eater of Words",
+  "accent": "#c9b3f5",
+  "attack": "dust",
+  "voice": 420,
+  "layers": [
+    {
+      "image": "wing",
+      "motion": "flap"
+    },
+    {
+      "image": "wing",
+      "motion": "flap",
+      "mirror": true
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A huge moth flutters down. There is paper in his teeth.",
+      "* \"Good evening! I am MOTHEW. I have eaten every word in this library.\"",
+      "* \"Spell them, and I must cough them up. Those are the rules. I ate the rules, too.\""
+    ],
+    "turn": [
+      "* Mothew polishes his monocle.",
+      "* \"This one tasted like an old atlas.\"",
+      "* Mothew is nibbling a bookmark.",
+      "* \"Take your time. I'm having dessert.\"",
+      "* Mothew glances longingly at the lamp.",
+      "* \"Mmm. Chapter seven.\"",
+      "* A few commas fall out of his fur.",
+      "* \"Have you ever tried a dictionary? Crunchy.\"",
+      "* Mothew hums a little moth song."
+    ],
+    "hit": [
+      "* \"Hrk! I was SAVING that one!\"",
+      "* Mothew coughs up the word!",
+      "* \"Ow! Right in the vocabulary!\"",
+      "* \"That was my favorite snack!\"",
+      "* He turns a little pale. Well, paler.",
+      "* \"My monocle! It's fogged with SHAME!\"",
+      "* Mothew hiccups. A semicolon comes out.",
+      "* \"Fine! I never liked that one anyway!\" (He did.)",
+      "* \"That's coming out of my dessert budget!\"",
+      "* Mothew dabs his eyes with a bookmark."
+    ],
+    "comeback": [
+      "* \"But I got you with that one! You LEARNED it?!\"",
+      "* The word that got away comes flying back!",
+      "* \"I had that one MARINATING!\""
+    ],
+    "miss": [
+      "* Wing dust everywhere! That word will be back.",
+      "* \"Aha! A tricky one. They're the chewiest.\"",
+      "* Mothew flaps up a dusty storm!",
+      "* \"Ah ah ah! Mothew keeps that one a little longer.\"",
+      "* \"A narrow escape for my snack. It'll be back.\""
+    ],
+    "half": "* \"Half my lunch is gone! This is highly irregular!\"",
+    "last": "* \"Only one word left in my tummy... please be gentle.\"",
+    "win": [
+      "* \"BLEURGH! All of them! Every last word!\"",
+      "* \"...Actually, I feel much better. Same time tomorrow?\""
+    ],
+    "rest": "* \"Catch your breath. I'll brush the dust off you.\""
+  }
+}

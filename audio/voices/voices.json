@@ -1,0 +1,22 @@
+[
+  {
+    "voice": "Samantha",
+    "file": "audio/voices/1.m4a"
+  },
+  {
+    "voice": "Daniel",
+    "file": "audio/voices/2.m4a"
+  },
+  {
+    "voice": "Karen",
+    "file": "audio/voices/3.m4a"
+  },
+  {
+    "voice": "Moira",
+    "file": "audio/voices/4.m4a"
+  },
+  {
+    "voice": "Tessa",
+    "file": "audio/voices/5.m4a"
+  }
+]

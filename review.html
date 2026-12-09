@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Underspell design options</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: VT323; src: url(assets/fonts/vt323.woff2) format('woff2'); }
+  body { margin: 0 auto; max-width: 980px; padding: 32px 20px 64px; background: #000; color: #eee; font: 17px/1.5 system-ui, sans-serif; }
+  h1, h2, legend, .play { font-family: VT323, monospace; font-weight: normal; font-variant-ligatures: none; }
+  h1 { font-size: 56px; line-height: 1; margin: 0 0 8px; }
+  h2, legend { font-size: 32px; padding: 0; margin: 40px 0 10px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  label.card { display: block; border: 3px solid #555; padding: 14px; cursor: pointer; }
+  label.card:has(:checked) { border-color: #ffe14a; }
+  label.card:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+  .card strong { display: block; font-size: 19px; }
+  .card p { margin: 4px 0 0; color: #bbb; }
+  .art { position: relative; aspect-ratio: 144 / 104; margin-bottom: 10px; }
+  .art img { position: absolute; inset: 0; width: 100%; image-rendering: pixelated; }
+  .art .flip { transform: scaleX(-1); }
+  .play { display: inline-block; margin-top: 28px; padding: 8px 28px; font-size: 36px; color: #000; background: #ffe14a; text-decoration: none; }
+  .voices { display: grid; grid-template-columns: max-content minmax(0, 340px); gap: 8px 20px; align-items: center; }
+  audio { width: 100%; height: 36px; }
+  code { color: #ffe14a; }
+</style>
+</head>
+<body>
+<h1>UNDERSPELL: design options</h1>
+<p>Pick a boss and a set of rules, then play. Try getting a few words wrong on purpose, because that is where the rules differ. The open questions are in <code>QUESTIONS.md</code>.</p>
+
+<form id="options">
+  <fieldset><legend>1. Boss</legend><div class="cards" id="bosses"></div></fieldset>
+  <fieldset><legend>2. What happens on a miss</legend>
+    <div class="cards">
+      <label class="card"><input type="radio" name="rules" value="rules=classic&hearts=5" checked> <strong>A. Classic, 5 hearts</strong><p>Your requirements as written. A miss costs a heart. At zero, the battle starts over.</p></label>
+      <label class="card"><input type="radio" name="rules" value="rules=classic&hearts=8"> <strong>B. Classic, 8 hearts</strong><p>The same rules with more room for mistakes.</p></label>
+      <label class="card"><input type="radio" name="rules" value="rules=repair&hearts=5"> <strong>C. Word repair</strong><p>After a miss: look, cover, rebuild the word from memory to win the heart back. At zero, rest and carry on.</p></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>3. Audio</legend>
+    <label><input type="checkbox" name="sentence" checked> Say and show each word in a sentence</label>
+  </fieldset>
+  <a class="play" id="play" href="./">PLAY THIS ONE</a>
+</form>
+
+<h2>Voices</h2>
+<p>Each says "separate, thought, weird". These are the standard voices already on this Mac. Better ones are a free download: System Settings, Accessibility, Spoken Content. Then run <code>npm run voices</code> to add them here.</p>
+<div class="voices" id="voices"></div>
+
+<script type="module">
+  const bosses = [['mothew', 'A pompous moth who has eaten the library.'], ['blotch', 'A loud puddle of ink who thinks he is royalty.'], ['grammaw', 'A 400-year-old toad who just wants to retire.']];
+  const data = await Promise.all(bosses.map(([id]) => fetch(`bosses/${id}.json`).then((r) => r.json())));
+  document.querySelector('#bosses').innerHTML = bosses.map(([id, text], i) => `
+    <label class="card"><div class="art">${data[i].layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${id}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>
+    <input type="radio" name="boss" value="${id}" ${i ? '' : 'checked'}> <strong>${data[i].name}, ${data[i].title}</strong><p>${text}</p></label>`).join('');
+  const form = document.querySelector('#options');
+  const update = () => { document.querySelector('#play').href = `./?boss=${form.boss.value}&${form.rules.value}&sentence=${form.sentence.checked ? 1 : 0}`; };
+  form.addEventListener('change', update);
+  update();
+  const voices = await fetch('audio/voices/voices.json').then((r) => r.json());
+  document.querySelector('#voices').innerHTML = voices.map((v) => `<span>${v.voice}</span><audio controls preload="none" src="${v.file}"></audio>`).join('');
+</script>
+</body>
+</html>

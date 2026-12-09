@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Underspell</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Everything lives in a fixed 640x480 stage that is scaled to fit the window. -->
+  <main id="stage">
+    <canvas id="back" width="320" height="240"></canvas>
+
+    <section id="battle" hidden>
+      <header id="boss-bar"><span id="boss-name"></span><div class="hp"><div id="boss-hp"></div></div></header>
+      <div id="callout"></div>
+      <div id="dialogue" class="box"><p id="line"></p><span id="more" hidden>▼</span></div>
+      <form id="answer-row" autocomplete="off">
+        <input id="answer" class="box" type="text" aria-label="Type the word" maxlength="24"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
+        <button id="replay" class="box" type="button">♪ HEAR IT<small>Tab key</small></button>
+      </form>
+      <div id="miss" class="box" hidden></div>
+      <footer id="hud"><span id="player"></span><span id="hearts"></span><span id="count"></span></footer>
+    </section>
+
+    <section id="screen" hidden></section>
+    <canvas id="front" width="320" height="240"></canvas>
+    <button id="mute" type="button" tabindex="-1"></button>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

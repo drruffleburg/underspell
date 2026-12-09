@@ -1,0 +1,17 @@
+# One word per line. Optionally add "| a sentence using the word".
+# The sentence is only spoken when "exampleSentence" is true in config.json.
+client | The lawyer met with a new client.
+crisis | Running out of pizza is not a real crisis.
+diamond | The ring has a shiny diamond.
+diaper | The baby needs a clean diaper.
+frighten | Loud thunder can frighten the dog.
+iris | The iris is the colored part of your eye.
+lion | The lion roared at the zoo.
+iron | The gate is made of iron.
+minus | Ten minus four is six.
+pilot | The pilot landed the plane.
+quiet | Please be quiet in the library.
+silent | The snowy street was silent.
+siren | The fire truck turned on its siren.
+violent | The violent storm knocked down a tree.
+virus | A virus can give you a cold.

@@ -1,0 +1,15 @@
+{
+  "name": "underspell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A spelling boss battle. Static site, no dependencies, no build step.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "audio": "node scripts/make-audio.mjs",
+    "voices": "node scripts/make-voice-samples.mjs",
+    "sprites": "node scripts/make-sprites.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
