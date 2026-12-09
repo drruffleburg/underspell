@@ -15,7 +15,16 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 
 ## Mastery towers
 
-Each tower is a file in `towers/`, for example `towers/k1.json`. A tower is a list of floors climbed in order:
+Each tower is a file in `towers/`, one per grade band:
+
+| File | Tower | Grade |
+| --- | --- | --- |
+| `towers/k1.json` | Tower of Beginnings | Kindergarten & 1st grade |
+| `towers/g2.json` | Tower of Patterns | 2nd grade: vowel teams, bossy r, soft c and g, silent letters, endings, prefixes, homophones |
+| `towers/g3.json` | Tower of Syllables | 3rd grade: syllable types, longer words, ph and ough, -er/-est, -ness/-ment, irregular plurals, homophones |
+| `towers/g4.json` | Tower of Roots | 4th grade: schwa, -tion/-ture/-ous/-able, ie and ei, Greek and Latin roots, silent consonants, homophones |
+
+An optional `order` sets where a tower appears in the menu (no `order` counts as 0). A tower is a list of floors climbed in order:
 
 - **A skill floor** has a `tip` (shown on a card before the battle) and `words`, written like a weekly list: `"word | sentence"`. Each battle also mixes in `reviewWords` (default 2) from floors below.
 - **A review floor** has `review` (the floor ids to mix, or `"all"`) and a `count`.
