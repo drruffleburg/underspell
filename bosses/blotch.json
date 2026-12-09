@@ -58,6 +58,12 @@
     "flee": [
       "* \"HA! The king's majesty was too much for you!\"",
       "* \"Run along! I'll just... soak into this rug until you're back.\""
+    ],
+    "again": [
+      "* \"YOU AGAIN! The king never forgets a face!\"",
+      "* King Blotch oozes back into the room.",
+      "* \"The ROYAL PUDDLE returns! Bow! Or don't. Whatever.\""
     ]
-  }
+  },
+  "attackColor": "#1c3fd6"
 }

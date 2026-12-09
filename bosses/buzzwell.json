@@ -1,0 +1,75 @@
+{
+  "name": "BUZZWELL",
+  "title": "Double Trouble",
+  "accent": "#ffd23f",
+  "attack": "dust",
+  "attackColors": [
+    "#ffd23f",
+    "#fff2a8",
+    "#26222e"
+  ],
+  "voice": 520,
+  "layers": [
+    {
+      "image": "wing",
+      "motion": "flap"
+    },
+    {
+      "image": "wing",
+      "motion": "flap",
+      "mirror": true
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A bee zips in wearing a tiny hat.",
+      "* \"Howdy! I'm BUZZWELL! Everything I love comes in twos!\"",
+      "* \"Two wings! Two hats! I only have one hat. I'm saving up.\""
+    ],
+    "again": [
+      "* \"Hello! Hello! Twice the fun!\"",
+      "* Buzzwell does two loops of joy.",
+      "* \"You're back! I'm back! We're both back!\""
+    ],
+    "turn": [
+      "* Buzzwell hums a tune. Twice.",
+      "* \"Take your time! Take your time!\"",
+      "* Buzzwell straightens his hat."
+    ],
+    "hit": [
+      "* \"Bzzt! You got me!\"",
+      "* Buzzwell spins in a circle. Twice.",
+      "* \"Ouch! Ouch!\"",
+      "* \"Honey, that was sharp!\"",
+      "* Buzzwell's hat flies off. He catches it."
+    ],
+    "comeback": [
+      "* \"It came back and you caught it! Double win!\"",
+      "* \"Second try, first prize!\""
+    ],
+    "miss": [
+      "* A pollen cloud! Achoo! That word will come back around.",
+      "* \"Ooh, close! We'll zoom back to that one.\"",
+      "* Buzzwell zooms past in a yellow blur!"
+    ],
+    "half": "* \"Half my hive is empty! Half is ONE half! I need TWO!\"",
+    "last": "* \"One left! I really don't like odd numbers!\"",
+    "win": [
+      "* \"You win! You win! (I said it twice.)\"",
+      "* \"Come back soon! Soon!\""
+    ],
+    "rest": "* \"Here, have some honey. Two spoons.\"",
+    "flee": [
+      "* \"Bye! Bye!\"",
+      "* \"See you later! Later!\""
+    ]
+  }
+}

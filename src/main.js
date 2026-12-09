@@ -1,10 +1,11 @@
-// The game's script, read top to bottom: load -> title -> battle -> results.
+// The game's script, read top to bottom: load -> menus -> battle -> results.
 // Each step is an async function that "awaits" the player, so the flow reads
 // like ordinary sequential code. Nothing here ever times the player out.
 import { Battle, RULES } from './engine/battle.js';
-import { SpellingProvider, blankOut } from './challenges/spelling.js';
+import { SpellingProvider, blankOut, mentions } from './challenges/spelling.js';
 import { diffLetters } from './engine/diff.js';
-import { loadBattles, saveBattle } from './engine/storage.js';
+import { floorWords, isUnlocked, highestUnlocked, recordClear } from './engine/towers.js';
+import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet } from './engine/storage.js';
 import { sfx, loadClips, playClip, stopClip, unlock, isMuted, toggleMute } from './ui/sound.js';
 import * as scene from './ui/scene.js';
 
@@ -14,7 +15,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const starText = (n) => '★'.repeat(n) + `<span>${'☆'.repeat(3 - n)}</span>`;
 
-let config, list, boss;
+let config, manifest, list;
+let boss; // the current boss's data file
+/**
+ * The battle being fought: { words, bossId, label, back, retry } and, in a
+ * tower, { tower, index }. back() and retry() say where the buttons lead.
+ */
+let setup = null;
+let activeBattle = null; // the Battle in progress, if any
+let starting = false; // a battle is loading: ignore repeat presses
 let currentClip = null; // what the replay button plays; null when there is no question
 
 // ------------------------------------------------------------- window + keys
@@ -104,7 +113,8 @@ async function say(text, { wait = true, quiet = false } = {}) {
 }
 
 /** A random boss line, never one that would show a word from the list. */
-const spoils = (text) => list.words.some(({ word }) => new RegExp(`\\b${word.replace(/[^\w ]/g, '.')}`, 'i').test(text));
+/** True if the line shows a word that is still to be spelled in this battle. */
+const spoils = (text) => Boolean(activeBattle) && setup.words.some(({ word }) => !activeBattle.provider.mastered.has(word) && mentions(text, word));
 const lastPick = {};
 function pick(kind) {
   const safe = [boss.lines[kind]].flat().filter((l) => !spoils(l));
@@ -173,10 +183,24 @@ function drawHud(battle) {
 // ------------------------------------------------------------- the battle
 let battleOn = false; // true while running away is allowed
 
-async function fight() {
+async function fight(next) {
+  if (starting) return;
+  starting = true;
+  try {
+    setup = next;
+    boss = await loadBossData(setup.bossId);
+    await Promise.all([
+      scene.loadBoss(setup.bossId, boss),
+      loadClips(setup.words.flatMap((w) => [w.audio, config.exampleSentence && w.sentenceAudio]).filter(Boolean)),
+    ]);
+  } finally {
+    starting = false;
+  }
+  stage.style.setProperty('--accent', boss.accent);
   escape = new AbortController();
-  const provider = new SpellingProvider(list.words, { requeueAfter: config.requeueAfter });
+  const provider = new SpellingProvider(setup.words, { requeueAfter: config.requeueAfter });
   const battle = new Battle({ provider, hearts: config.hearts, rules: config.rules });
+  activeBattle = battle;
   screen.hidden = true;
   $('#battle').hidden = false;
   $('#answer-row').hidden = true;
@@ -186,7 +210,7 @@ async function fight() {
   scene.showBoss(true);
   battleOn = true;
   try {
-    for (const line of boss.lines.intro) await say(line);
+    await introduce();
     $('#answer-row').hidden = false;
     if (await rounds(battle)) return results(battle, false);
   } catch (error) {
@@ -201,6 +225,27 @@ async function fight() {
   scene.dissolve();
   await sleep(2400);
   results(battle, true);
+}
+
+/** The boss's entrance, then (in a tower) a card explaining the floor's skill. */
+async function introduce() {
+  const met = loadMet();
+  const floor = setup.tower?.floors[setup.index];
+  const lines = floor?.intro ?? (met.includes(setup.bossId) ? [pick('again')] : boss.lines.intro);
+  for (const line of lines) await say(line);
+  if (!met.includes(setup.bossId)) saveMet([...met, setup.bossId]);
+  if (!floor) return;
+  miss.innerHTML = `<p class="card-title">FLOOR ${setup.index + 1}  ·  ${escapeHtml(floor.name)}</p>
+    <p class="card-tip">${escapeHtml(floor.tip)}</p><div class="hint">Press Enter to start.</div>`;
+  miss.hidden = false;
+  await pressed();
+  miss.hidden = true;
+}
+
+const bosses = new Map();
+async function loadBossData(id) {
+  if (!bosses.has(id)) bosses.set(id, await getJson(`bosses/${id}.json`));
+  return bosses.get(id);
 }
 
 /** Question after question until the boss falls (false) or the player does (true). */
@@ -264,12 +309,13 @@ async function ranAway(battle) {
   input.value = '';
   input.disabled = true;
   if (battle.attempted.size) {
-    saveBattle({ date: new Date().toISOString(), list: list.id, boss: boss.name, rules: config.rules, ...battle.summary(false), result: 'Ran away' });
+    saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...battle.summary(false), result: 'Ran away' });
   }
   escape = new AbortController();
   scene.setFace('smug');
   await say(pick('flee'));
-  title();
+  activeBattle = null;
+  setup.back();
 }
 
 async function landHit(battle, result) {
@@ -375,29 +421,129 @@ function show(html, buttons, tall = false) {
 addEventListener('keydown', (e) => {
   if (screen.hidden || screen.contains(document.activeElement) || !/^(Enter|Arrow)/.test(e.key)) return;
   e.preventDefault();
-  screen.querySelector('.menu button')?.focus();
+  screen.querySelector('[data-default], .menu button')?.focus();
 });
 
 function title() {
   scene.showBoss(false);
   const letters = [...'UNDERSPELL'].map((c, i) => `<i style="transform:translateY(${[0, 3, -2, 4, 0, 14, 8, 12, 9, 16][i]}px)${i > 4 ? ';color:var(--yellow)' : ''}">${c}</i>`).join('');
-  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['PRESS ENTER TO START', fight], ['PAST SCORES', scores]], true);
+  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WEEKLY WORDS', weekly], ['MASTERY TOWERS', towers], ['PAST SCORES', scores]], true);
 }
 
+function weekly() {
+  fight({ words: list.words, bossId: config.boss, label: list.id, back: title, retry: weekly });
+}
+
+// ------------------------------------------------------------- mastery towers
+const towerProgress = (tower) => loadProgress()[tower.id] ?? {};
+const cleared = (tower) => tower.floors.filter((f) => towerProgress(tower)[f.id]).length;
+
+function towers() {
+  scene.showBoss(false);
+  show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Pick a tower, then climb it one floor at a time.<br>Each floor opens when you beat the one below it.</p>
+      <p class="dim more">More towers coming soon.</p></div>`,
+  [...manifest.towers.map((t) => [`${t.name} (${t.grade})  ${cleared(t)}/${t.floors.length}`, () => towerScreen(t)]), ['BACK', title]], true);
+}
+
+/** preview: opened from review.html, so a win isn't saved as tower progress. */
+function startFloor(tower, index, preview = false) {
+  fight({
+    words: floorWords(tower, index),
+    bossId: tower.floors[index].boss,
+    label: `${tower.id.toUpperCase()} floor ${index + 1}: ${tower.floors[index].name}`,
+    tower,
+    index,
+    preview,
+    back: () => towerScreen(tower, index),
+    retry: () => startFloor(tower, index, preview),
+  });
+}
+
+/** The floors, bottom to top. Locked floors can't be chosen. */
+function towerScreen(tower, focus) {
+  const progress = towerProgress(tower);
+  focus ??= highestUnlocked(tower, progress);
+  $('#battle').hidden = true;
+  scene.showBoss(false);
+  screen.hidden = false;
+  screen.innerHTML = `<div class="tower">
+      <h2>${escapeHtml(tower.name)}</h2>
+      <p class="dim">${escapeHtml(tower.grade)}  ·  ${cleared(tower)} of ${tower.floors.length} floors cleared</p>
+      <nav class="floors"></nav>
+      <aside class="floor-info"></aside>
+      <nav class="menu"><button type="button">BACK</button></nav>
+    </div>`;
+  const floorList = screen.querySelector('.floors');
+  const info = screen.querySelector('.floor-info');
+  tower.floors.forEach((floor, i) => {
+    const open = isUnlocked(tower, progress, i);
+    const stars = progress[floor.id]?.stars ?? 0;
+    const b = Object.assign(document.createElement('button'), { type: 'button', disabled: !open });
+    b.innerHTML = `<span class="num">${i + 1}</span>${open
+      ? `<span class="name">${escapeHtml(floor.name)}</span><span class="stars">${progress[floor.id] ? starText(stars) : 'NEW'}</span>`
+      : '<span class="name">· · · locked · · ·</span>'}`;
+    b.onfocus = () => showFloorInfo(info, floor, i);
+    b.onclick = () => { sfx.select(); startFloor(tower, i); };
+    if (i === focus) b.dataset.default = '';
+    floorList.prepend(b); // floor 1 at the bottom
+  });
+  screen.querySelector('.menu button').onclick = () => { sfx.select(); towers(); };
+  screen.querySelector('.tower').onkeydown = (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); towers(); return; }
+    const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const all = [...screen.querySelectorAll('.floors button:not(:disabled), .menu button')];
+    const next = all[all.indexOf(document.activeElement) + step];
+    next?.focus();
+  };
+  const start = floorList.querySelector('[data-default]');
+  start.focus();
+  start.scrollIntoView({ block: 'center' });
+}
+
+async function showFloorInfo(info, floor, i) {
+  const data = await loadBossData(floor.boss);
+  info.innerHTML = `<div class="art">${data.layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${floor.boss}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>
+    <p class="boss">${escapeHtml(data.name)}</p>
+    <p class="skill">Floor ${i + 1}: ${escapeHtml(floor.name)}</p>
+    <p class="tip">${escapeHtml(floor.tip)}</p>`;
+}
+// ------------------------------------------------------------- results
 function results(battle, won) {
   const s = battle.summary(won);
-  saveBattle({ date: new Date().toISOString(), list: list.id, boss: boss.name, rules: config.rules, ...s });
+  saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...s });
   scene.showBoss(false);
   if (!won) sfx.lose();
+  const { tower, index } = setup;
+  let heading = won ? 'YOU WON!' : 'THE WORDS SLIP AWAY...';
+  let unlockedLine = '';
+  let buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['TITLE', title]];
+  if (tower) {
+    const next = tower.floors[index + 1];
+    if (won) {
+      const all = loadProgress();
+      const before = all[tower.id] ?? {};
+      if (!setup.preview) saveProgress({ ...all, [tower.id]: recordClear(before, tower.floors[index].id, s.stars) });
+      heading = next ? `FLOOR ${index + 1} CLEARED!` : 'TOWER CLEARED!';
+      if (setup.preview) unlockedLine = '<p class="dim">Preview from the options page: not saved to the tower.</p>';
+      else if (next && !before[tower.floors[index].id]) unlockedLine = `<p class="unlocked">Floor ${index + 2} is open: ${escapeHtml(next.name)}</p>`;
+      buttons = next ? [['NEXT FLOOR', () => startFloor(tower, index + 1, setup.preview)], ['TOWER', () => towerScreen(tower, index + 1)]] : [['TOWER', () => towerScreen(tower, index)], ['TITLE', title]];
+    } else {
+      buttons = [['TRY AGAIN', setup.retry], ['TOWER', () => towerScreen(tower, index)]];
+    }
+  }
+  activeBattle = null;
   const practice = s.missedWords.length
     ? `<p class="dim">${won ? 'Tricky words you came back and beat:' : 'Words to practice before the rematch:'}</p><p class="practice">${s.missedWords.map(escapeHtml).join('  ·  ')}</p>`
     : '<p class="practice">Not a single miss!</p>';
   show(`<div class="results">
-      <h2>${won ? 'YOU WON!' : 'THE WORDS SLIP AWAY...'}</h2>
+      <h2>${heading}</h2>
       ${won ? `<div class="stars">${starText(s.stars)}</div>` : '<p>But no word is lost for good.</p>'}
+      ${unlockedLine}
       <p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>
       ${practice}
-    </div>`, [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', fight], ['TITLE', title]]);
+    </div>`, buttons);
 }
 
 function scores() {
@@ -425,14 +571,16 @@ try {
   if (Number(params.get('hearts')) > 0) config.hearts = Math.min(12, Math.floor(Number(params.get('hearts'))));
   if (params.has('sentence')) config.exampleSentence = params.get('sentence') === '1';
 
-  const [manifest, bossData] = await Promise.all([getJson('audio/manifest.json'), getJson(`bosses/${config.boss}.json`)]);
-  boss = bossData;
+  manifest = await getJson('audio/manifest.json');
   list = config.list === 'newest' ? manifest.lists.at(-1) : manifest.lists.find((l) => l.id === config.list);
   if (!list) throw new Error(`No word list called ${config.list}. Run: npm run audio`);
-  stage.style.setProperty('--accent', boss.accent);
-  const clips = list.words.flatMap((w) => [w.audio, config.exampleSentence && w.sentenceAudio]).filter(Boolean);
-  await Promise.all([loadClips(clips), scene.loadBoss(config.boss, boss), document.fonts.load('28px VT323')]);
-  title();
+  manifest.towers ??= [];
+  await document.fonts.load('28px VT323');
+  // review.html can open any floor directly, locked or not: ?tower=k1&floor=12
+  const tower = manifest.towers.find((t) => t.id === params.get('tower'));
+  const floor = Number(params.get('floor'));
+  if (tower && floor >= 1 && floor <= tower.floors.length) startFloor(tower, floor - 1, true);
+  else title();
 } catch (error) {
   console.error(error);
   screen.hidden = false;

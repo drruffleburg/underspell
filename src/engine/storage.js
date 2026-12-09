@@ -1,21 +1,46 @@
-// Past battles, kept in this browser's local storage.
-const KEY = 'underspell';
-const VERSION = 1;
+// Everything saved in this browser's local storage. Each key holds a version
+// number, so later versions of the game can upgrade old saves.
+const store = () => globalThis.localStorage;
 
-export function loadBattles(store = globalThis.localStorage) {
+function load(key, version, fallback, from = store()) {
   try {
-    const data = JSON.parse(store.getItem(KEY));
-    return data?.version === VERSION ? data.battles : [];
+    const data = JSON.parse(from.getItem(key));
+    return data?.version === version ? data.value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key, version, value, to = store()) {
+  try {
+    to.setItem(key, JSON.stringify({ version, value }));
+  } catch (error) {
+    console.warn(`Not saved: ${key}`, error);
+  }
+}
+
+// Past battles. (Kept in the original { version, battles } shape so existing saves still load.)
+export function loadBattles(from = store()) {
+  try {
+    const data = JSON.parse(from.getItem('underspell'));
+    return data?.version === 1 ? data.battles : [];
   } catch {
     return [];
   }
 }
 
-export function saveBattle(battle, store = globalThis.localStorage) {
-  const battles = [...loadBattles(store), battle];
+export function saveBattle(battle, to = store()) {
   try {
-    store.setItem(KEY, JSON.stringify({ version: VERSION, battles }));
+    to.setItem('underspell', JSON.stringify({ version: 1, battles: [...loadBattles(to), battle] }));
   } catch (error) {
     console.warn('Score not saved', error);
   }
 }
+
+/** Tower progress: { [towerId]: { [floorId]: { stars } } } */
+export const loadProgress = (from) => load('underspell.towers', 1, {}, from);
+export const saveProgress = (progress, to) => save('underspell.towers', 1, progress, to);
+
+/** Bosses already met get a short hello instead of their full introduction. */
+export const loadMet = (from) => load('underspell.met', 1, [], from);
+export const saveMet = (met, to) => save('underspell.met', 1, met, to);

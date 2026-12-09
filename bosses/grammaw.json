@@ -41,7 +41,9 @@
       "* The red pen loses some ink!",
       "* \"Ooh! Right in the cardigan!\"",
       "* \"Nothing to circle! How DARE you!\"",
-      "* Grammaw drops a stitch."
+      "* Grammaw drops a stitch.",
+      "* Grammaw drops her knitting needles!",
+      "* \"Goodness gracious! That stung!\""
     ],
     "comeback": [
       "* \"You fixed it! Now THAT'S what I like to see.\"",
@@ -62,6 +64,12 @@
     "flee": [
       "* \"Off you hop, dearie. The pen will be waiting.\"",
       "* \"Leaving? Take a cookie for the road. It's only a little bit pond.\""
+    ],
+    "again": [
+      "* \"Back again, dearie? Pull up a lily pad.\"",
+      "* Grammaw adjusts her spectacles.",
+      "* \"Oh good, a visitor. The pen was getting bored.\""
     ]
-  }
+  },
+  "attackColor": "#ff3b47"
 }

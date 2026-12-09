@@ -13,6 +13,16 @@ Each has a default in place, so nothing is blocked. Compare options in `review.h
 | 7 | ~~Show the player's name in the game?~~ | Decided: no, it shows "YOU" since the site is public | |
 | 8 | Should old words come back in later weeks? | No | Yes, next iteration: a few tricky words from past weeks in each battle |
 
+## Mastery towers (added Dec 9, 2026)
+
+| # | Question | Default for now | Suggestion |
+| --- | --- | --- | --- |
+| 9 | Should a kid be able to skip floors he already knows? | **Decided: strict order.** Every floor must be beaten in order; a kid who's past a level starts a higher tower instead. Revisit after play-testing. | (Considered: a test-out, beating a chapter's review boss early to open that whole chapter.) |
+| 10 | How many words per floor? | 8 new + 2 review from lower floors; review floors 10 to 15 | Short floors (about 5 minutes) keep each session winnable |
+| 11 | Should cleared floors come back for review over the weeks? | Only as the 2 review words per floor | A "refresh" boss that pulls from floors cleared a week or more ago |
+| 12 | Same hearts in towers as in weekly words? | Yes, 5 | Fine to start; watch whether early floors feel too easy |
+| 13 | Start the tower with single letter sounds? | No, it starts at short-vowel words | The Mac voice can't reliably say a lone sound like the a in apple. Recorded human audio would make that possible. |
+
 ## Why I suggest word repair
 
 Restarting is hardest on the kid who knows the fewest words. Simulated chance of finishing 15 words without running out of hearts:

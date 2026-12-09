@@ -29,10 +29,14 @@ const loadImage = (src) => new Promise((resolve, reject) => {
   img.src = src;
 });
 
+const loadedBosses = new Map();
 export async function loadBoss(id, data) {
-  const names = [...new Set(data.layers.map((l) => l.image).filter((n) => n !== 'face')), 'idle', 'smug', 'hurt', 'beaten'];
-  const loaded = await Promise.all(names.map((n) => loadImage(`assets/bosses/${id}/${n}.png`)));
-  images = Object.fromEntries(names.map((n, i) => [n, loaded[i]]));
+  if (!loadedBosses.has(id)) {
+    const names = [...new Set(data.layers.map((l) => l.image).filter((n) => n !== 'face')), 'idle', 'smug', 'hurt', 'beaten'];
+    const loaded = await Promise.all(names.map((n) => loadImage(`assets/bosses/${id}/${n}.png`)));
+    loadedBosses.set(id, Object.fromEntries(names.map((n, i) => [n, loaded[i]])));
+  }
+  images = loadedBosses.get(id);
   boss = data;
 }
 
@@ -42,6 +46,7 @@ export function setFace(name) { face = name; }
 export function dissolve() { dissolving = true; }
 
 const burst = (n, make) => { for (let i = 0; i < (calm ? n / 4 : n); i++) bits.push({ life: 1, g: 60, size: 2, ...make(i) }); };
+const pickColor = (colors) => colors[Math.floor(Math.random() * colors.length)];
 const spread = (n) => (Math.random() - 0.5) * 2 * n;
 
 export function bossHit(power = 1) {
@@ -56,7 +61,7 @@ export function bossAttack() {
   } else if (boss.attack === 'pen') {
     marks.push({ type: 'pen', from: [70, 118], to: [250, 205], life: 1.3, wait: 0 }, { type: 'pen', from: [250, 118], to: [70, 205], life: 1.3, wait: 0.2 });
   } else {
-    burst(120, () => ({ x: 160 + spread(60), y: 60 + spread(20), vx: spread(170), vy: 60 + Math.random() * 110, g: 0, life: 1.4, color: ['#c9b3f5', '#8d6fd1', '#ffd84a'][Math.floor(Math.random() * 3)] }));
+    burst(120, () => ({ x: 160 + spread(60), y: 60 + spread(20), vx: spread(170), vy: 60 + Math.random() * 110, g: 0, life: 1.4, color: pickColor(boss.attackColors ?? ['#c9b3f5', '#8d6fd1', '#ffd84a']) }));
   }
 }
 
@@ -65,6 +70,7 @@ function drawLayer(layer, t) {
   const s = calm ? 0 : Math.sin(t * 2.4);
   let x = 0, y = 0, sx = layer.mirror ? -1 : 1, sy = 1;
   if (layer.motion === 'bob') y = s * 2;
+  if (layer.motion === 'float') y = (calm ? 0 : Math.sin(t * 1.6)) * 5;
   if (layer.motion === 'bobLate') y = (calm ? 0 : Math.sin(t * 2.4 - 0.6)) * 3;
   if (layer.motion === 'flap') { sx *= 0.92 + (calm ? 0 : Math.sin(t * 5)) * 0.08; y = s * 2; }
   if (layer.motion === 'squash') { sx *= 1 + s * 0.025; sy = 1 - s * 0.035; }
@@ -115,11 +121,11 @@ function frame(now) {
     if (a <= 0) continue;
     front.globalAlpha = Math.ceil(a * 4) / 4;
     if (m.type === 'ink') {
-      front.fillStyle = '#1c3fd6';
+      front.fillStyle = boss.attackColor ?? '#1c3fd6';
       for (let y = -m.r; y <= m.r; y++) { const w = Math.round(Math.sqrt(m.r * m.r - y * y)); front.fillRect(Math.round(m.x) - w, Math.round(m.y + y), w * 2, 1); }
       front.fillRect(Math.round(m.x) - 2, Math.round(m.y), 4, Math.round(m.r + (1.5 - m.life) * 22));
     } else {
-      front.fillStyle = '#ff3b47';
+      front.fillStyle = boss.attackColor ?? '#ff3b47';
       const grown = Math.min(1, (1.3 - m.life) * 6);
       for (let i = 0; i <= 120 * grown; i++) front.fillRect(Math.round(m.from[0] + ((m.to[0] - m.from[0]) * i) / 120), Math.round(m.from[1] + ((m.to[1] - m.from[1]) * i) / 120), 5, 4);
     }

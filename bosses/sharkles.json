@@ -1,0 +1,74 @@
+{
+  "name": "SHARKLES",
+  "title": "Head Librarian of the Deep",
+  "accent": "#7d9fcc",
+  "attack": "dust",
+  "attackColors": [
+    "#f4f1e4",
+    "#7d9fcc",
+    "#a8324a"
+  ],
+  "voice": 220,
+  "layers": [
+    {
+      "image": "books",
+      "motion": "still"
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "sign",
+      "motion": "sway"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A fin glides between the bookshelves.",
+      "* \"SHHH! I am SHARKLES, Head Librarian. This is a QUIET floor.\"",
+      "* \"Spell softly, please. On this floor, some letters team up to make one sound.\""
+    ],
+    "again": [
+      "* \"SHHH! Welcome back. Inside voice.\"",
+      "* Sharkles peers over her glasses.",
+      "* \"Back again? Your library card is in good standing.\""
+    ],
+    "turn": [
+      "* Sharkles stamps a due date.",
+      "* \"Take your time. Libraries are for thinking.\"",
+      "* Somewhere, a page turns."
+    ],
+    "hit": [
+      "* \"Oh! Excellent spelling! ...SHHH. I mean, excellent spelling.\"",
+      "* Sharkles stamps it: CHECKED OUT!",
+      "* \"My shelves! You're emptying my shelves!\"",
+      "* \"Hmph. Correct. I suppose.\"",
+      "* Sharkles nearly cheers. Then remembers where she is."
+    ],
+    "comeback": [
+      "* \"Overdue, but returned in perfect condition!\"",
+      "* \"You came back for it, like a library book!\""
+    ],
+    "miss": [
+      "* A storm of overdue notices! That word goes back on the shelf.",
+      "* \"Hmm. I'll reshelve that one for later.\"",
+      "* Sharkles flaps her fin. Papers everywhere!"
+    ],
+    "half": "* \"Half my shelves are bare! This is very... noisy news.\"",
+    "last": "* \"One word left... my last precious book.\"",
+    "win": [
+      "* \"Fine! FINE! All my words, checked out!\"",
+      "* \"...Do bring them back sometime. SHHH.\""
+    ],
+    "rest": "* \"Here. Sit in the reading nook for a moment.\"",
+    "flee": [
+      "* \"Leaving? Mind the late fees.\"",
+      "* \"SHHH... see you next chapter.\""
+    ]
+  }
+}

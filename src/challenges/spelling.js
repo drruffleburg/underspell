@@ -13,13 +13,22 @@ export function normalize(text) {
 
 const BLANK = '_____';
 
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * True if the text shows the word, or a word starting with it ("bag" in
+ * "bags"). Used to keep answers from appearing on screen before they're asked.
+ */
+export function mentions(text, word) {
+  return new RegExp(`(?<![\\w'])${escapeRegExp(word)}`, 'i').test(text);
+}
+
 /**
  * The sentence with the word replaced by a blank of fixed length, so the
  * blank doesn't give away how many letters the word has.
  */
 export function blankOut(sentence, word) {
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return sentence.replace(new RegExp(`(?<![\\w'])${escaped}(?![\\w'])`, 'gi'), BLANK);
+  return sentence.replace(new RegExp(`(?<![\\w'])${escapeRegExp(word)}(?![\\w'])`, 'gi'), BLANK);
 }
 
 export function shuffle(items, random = Math.random) {

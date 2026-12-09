@@ -1,0 +1,66 @@
+{
+  "name": "YESTERBOT",
+  "title": "Lives in the Past",
+  "accent": "#d98a4e",
+  "attack": "pen",
+  "attackColor": "#6ff0ff",
+  "voice": 240,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A robot clanks in. The clock on its chest runs backwards.",
+      "* \"GREETINGS. I am YESTERBOT. I come from yesterday.\"",
+      "* \"On this floor, words grow endings. Endings change everything.\""
+    ],
+    "again": [
+      "* \"I remember you. From earlier. My favorite time.\"",
+      "* Yesterbot's clock ticks the wrong way.",
+      "* \"Welcome back. Or, as I say, welcome forward.\""
+    ],
+    "turn": [
+      "* Yesterbot's gears whir.",
+      "* \"Take all the time you need. I have plenty of yesterdays.\"",
+      "* Tick. Tock. Tock. Tick."
+    ],
+    "hit": [
+      "* \"Systems... damaged! Yesterday I was fine!\"",
+      "* Yesterbot's clock spins wildly.",
+      "* \"That is a problem for tomorrow-me.\"",
+      "* \"Ow. Past me would never.\"",
+      "* A gear rolls away."
+    ],
+    "comeback": [
+      "* \"You fixed the past! That is MY job!\"",
+      "* \"Earlier, a miss. Now, a hit. Time works!\""
+    ],
+    "miss": [
+      "* The clock hands strike! That word gets rewound.",
+      "* \"We shall go back in time and try that one again.\"",
+      "* Yesterbot's alarm rings!"
+    ],
+    "half": "* \"Half my words are history. Which is where I live, so... hmm.\"",
+    "last": "* \"One word left. I can see it from here. And from yesterday.\"",
+    "win": [
+      "* \"Defeated! It will have been a great battle!\"",
+      "* \"See you yesterday!\""
+    ],
+    "rest": "* \"Let us pause time. Just for a moment.\"",
+    "flee": [
+      "* \"Leaving? I knew it. I saw it yesterday.\"",
+      "* \"Until last time!\""
+    ]
+  }
+}

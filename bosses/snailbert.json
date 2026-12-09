@@ -1,0 +1,70 @@
+{
+  "name": "SNAILBERT",
+  "title": "Slowest Mail in the Underspell",
+  "accent": "#62c9a5",
+  "attack": "ink",
+  "attackColor": "#8fe08f",
+  "voice": 300,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "shell",
+      "motion": "bob"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* Something is coming. Very... very... slowly.",
+      "* \"Good day! I am SNAILBERT, letter carrier. I have a delivery for you.\"",
+      "* \"I'm afraid I can only hand over each letter if you can spell the word it goes in.\""
+    ],
+    "again": [
+      "* \"Ah, you again! I have only just finished my last route.\"",
+      "* Snailbert arrives. Eventually.",
+      "* \"More letters! Sign here. Oh, wait. Spell here.\""
+    ],
+    "turn": [
+      "* Snailbert checks his mail sack.",
+      "* \"No rush. Rushing is for rabbits.\"",
+      "* Snailbert licks a stamp."
+    ],
+    "hit": [
+      "* \"Delivered! Most satisfying.\"",
+      "* \"Well done! That's going on the fridge.\"",
+      "* Snailbert's eye stalks spin with joy.",
+      "* \"Oof! Signed, sealed, delivered!\"",
+      "* \"My shell! A dent! Worth it.\""
+    ],
+    "comeback": [
+      "* \"Second delivery attempt: success!\"",
+      "* \"Return to sender, and back again! Splendid!\""
+    ],
+    "miss": [
+      "* Slime splatter! That letter goes back in the sack.",
+      "* \"Hmm, wrong address. We'll try that one again.\"",
+      "* Snailbert sneezes. It is mostly slime."
+    ],
+    "half": "* \"Half my sack is empty! I may finish my route by Tuesday!\"",
+    "last": "* \"Just one letter left in the sack... the most important one.\"",
+    "win": [
+      "* \"Every letter delivered! My sack is so light!\"",
+      "* \"I shall rest now. For about three weeks.\""
+    ],
+    "rest": "* \"Take a breather. I'll sort the letters.\"",
+    "flee": [
+      "* \"Off you go! I'll hold your letters.\"",
+      "* \"Leaving already? I only just got here.\""
+    ]
+  }
+}

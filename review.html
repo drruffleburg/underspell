@@ -23,6 +23,8 @@
   .art img { position: absolute; inset: 0; width: 100%; image-rendering: pixelated; }
   .art .flip { transform: scaleX(-1); }
   .play { display: inline-block; margin-top: 28px; padding: 8px 28px; font-size: 36px; color: #000; background: #ffe14a; text-decoration: none; }
+  .play.small { margin: 0 0 0 12px; padding: 2px 16px; font-size: 26px; }
+  select { font: inherit; padding: 4px; background: #111; color: #eee; border: 2px solid #555; }
   .voices { display: grid; grid-template-columns: max-content minmax(0, 340px); gap: 8px 20px; align-items: center; }
   audio { width: 100%; height: 36px; }
   code { color: #ffe14a; }
@@ -30,10 +32,10 @@
 </head>
 <body>
 <h1>UNDERSPELL: design options</h1>
-<p>Pick a boss and a set of rules, then play. Try getting a few words wrong on purpose, because that is where the rules differ. The open questions are in <code>QUESTIONS.md</code>.</p>
+<p>For the weekly words: pick a boss and a set of rules, then play. Try getting a few words wrong on purpose, because that is where the rules differ. The open questions are in <code>QUESTIONS.md</code>.</p>
 
 <form id="options">
-  <fieldset><legend>1. Boss</legend><div class="cards" id="bosses"></div></fieldset>
+  <fieldset><legend>1. Boss for the weekly words</legend><div class="cards" id="bosses"></div></fieldset>
   <fieldset><legend>2. What happens on a miss</legend>
     <div class="cards">
       <label class="card"><input type="radio" name="rules" value="rules=classic&hearts=5" checked> <strong>A. Classic, 5 hearts</strong><p>Your requirements as written. A miss costs a heart. At zero, the battle starts over.</p></label>
@@ -47,12 +49,18 @@
   <a class="play" id="play" href="./">PLAY THIS ONE</a>
 </form>
 
+<h2>Jump to a tower floor</h2>
+<p>Opens any floor straight away, even a locked one, so you can check its words. Floors played from here don't count toward tower progress.</p>
+<p><select id="floor"></select> <a class="play small" id="play-floor" href="./">PLAY FLOOR</a></p>
+
 <h2>Voices</h2>
 <p>Each says "iris, siren, violent". These are the standard voices already on this Mac. Better ones are a free download: System Settings, Accessibility, Spoken Content. Then run <code>npm run voices</code> to add them here.</p>
 <div class="voices" id="voices"></div>
 
 <script type="module">
-  const bosses = [['mothew', 'A pompous moth who has eaten the library.'], ['blotch', 'A loud puddle of ink who thinks he is royalty.'], ['grammaw', 'A 400-year-old toad who just wants to retire.']];
+  const bosses = [['mothew', 'A pompous moth who has eaten the library.'], ['blotch', 'A loud puddle of ink who thinks he is royalty.'], ['grammaw', 'A 400-year-old toad who just wants to retire.'],
+    ['snailbert', 'The slowest mail carrier in the Underspell.'], ['sharkles', 'A librarian shark. SHHH.'], ['buzzwell', 'A bee who loves everything in twos.'],
+    ['blendo', 'A kitchen blender with big ambitions.'], ['yesterbot', 'A robot who lives in the past tense.'], ['edna', 'The shy ghost of silent e.'], ['arrgyle', 'A pirate octopus in a knitted sweater.']];
   const data = await Promise.all(bosses.map(([id]) => fetch(`bosses/${id}.json`).then((r) => r.json())));
   document.querySelector('#bosses').innerHTML = bosses.map(([id, text], i) => `
     <label class="card"><div class="art">${data[i].layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${id}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>
@@ -61,6 +69,12 @@
   const update = () => { document.querySelector('#play').href = `./?boss=${form.boss.value}&${form.rules.value}&sentence=${form.sentence.checked ? 1 : 0}`; };
   form.addEventListener('change', update);
   update();
+  const manifest = await fetch('audio/manifest.json').then((r) => r.json());
+  const select = document.querySelector('#floor');
+  select.innerHTML = (manifest.towers ?? []).map((t) => `<optgroup label="${t.name}">${t.floors.map((f, i) => `<option value="tower=${t.id}&floor=${i + 1}">Floor ${i + 1}: ${f.name} (${f.boss})</option>`).join('')}</optgroup>`).join('');
+  const updateFloor = () => { document.querySelector('#play-floor').href = `./?${select.value}`; };
+  select.addEventListener('change', updateFloor);
+  updateFloor();
   const voices = await fetch('audio/voices/voices.json').then((r) => r.json());
   document.querySelector('#voices').innerHTML = voices.map((v) => `<span>${v.voice}</span><audio controls preload="none" src="${v.file}"></audio>`).join('');
 </script>

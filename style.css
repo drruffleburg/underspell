@@ -86,3 +86,33 @@ button { background: #000; cursor: pointer; }
 
 #mute { position: absolute; right: 12px; top: 10px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
 .fly { position: absolute; font-size: 48px; color: var(--yellow); pointer-events: none; text-shadow: 2px 2px 0 #000; }
+
+/* Floor lesson card, shown at the start of a tower battle (reuses the #miss box) */
+#miss .card-title { margin: 4px 0 10px; color: var(--yellow); font-size: 34px; }
+#miss .card-tip { margin: 0; font-size: 30px; line-height: 32px; }
+
+/* Mastery towers */
+.towers h2, .tower h2 { margin: 26px 0 4px; font-size: 52px; font-weight: normal; }
+.towers p { margin: 6px 40px; line-height: 28px; }
+.towers .more { margin-top: 24px; font-size: 22px; }
+.tower { position: absolute; inset: 0; text-align: left; padding: 0 32px; }
+.tower h2 { margin-top: 14px; font-size: 44px; }
+.tower > .dim { margin: 0; font-size: 22px; }
+.floors { position: absolute; left: 24px; top: 92px; width: 352px; height: 318px; overflow-y: auto; display: flex; flex-direction: column; border: 4px solid #fff; padding: 4px; scrollbar-width: thin; }
+.floors button { display: flex; align-items: baseline; gap: 10px; flex: none; border: 0; padding: 3px 8px; text-align: left; font-size: 24px; outline: none; }
+.floors button .num { width: 28px; text-align: right; color: var(--dim); }
+.floors button .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.floors button .stars { color: var(--yellow); font-size: 20px; letter-spacing: 1px; }
+.floors button .stars span { color: #3a3a44; }
+.floors button:focus { background: #222232; color: var(--yellow); }
+.floors button:disabled { color: #4a4a58; cursor: default; }
+.floor-info { position: absolute; left: 396px; top: 92px; width: 220px; height: 318px; text-align: center; }
+.floor-info .art { position: relative; width: 216px; height: 156px; margin: 0 auto; }
+.floor-info .art img { position: absolute; inset: 0; width: 216px; image-rendering: pixelated; }
+.floor-info .art .flip { transform: scaleX(-1); }
+.floor-info p { margin: 2px 0; }
+.floor-info .boss { font-size: 26px; }
+.floor-info .skill { color: var(--yellow); font-size: 22px; }
+.floor-info .tip { color: var(--dim); font-size: 19px; line-height: 20px; }
+.tower .menu { position: absolute; bottom: 14px; left: 0; width: 100%; display: flex; justify-content: center; }
+.results .unlocked { color: var(--green); font-size: 30px; }

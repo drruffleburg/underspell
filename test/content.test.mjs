@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+// The dialogue box holds two lines of about 47 characters.
+const FITS = 92;
+const bosses = readdirSync(new URL('../bosses/', import.meta.url)).filter((f) => f.endsWith('.json'));
+
+test('every boss line fits in the dialogue box', () => {
+  const tooLong = [];
+  for (const file of bosses) {
+    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
+    for (const line of Object.values(boss.lines).flat()) if (line.length > FITS) tooLong.push(`${file}: (${line.length}) ${line}`);
+  }
+  assert.deepEqual(tooLong, []);
+});
+
+test('every boss has the lines and art the game uses', () => {
+  for (const file of bosses) {
+    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
+    for (const kind of ['intro', 'again', 'hit', 'comeback', 'miss', 'half', 'last', 'win', 'rest', 'flee']) assert.ok(boss.lines[kind], `${file} needs "${kind}" lines`);
+    const id = file.replace('.json', '');
+    for (const image of [...boss.layers.map((l) => l.image).filter((n) => n !== 'face'), 'idle', 'smug', 'hurt', 'beaten']) {
+      assert.ok(readdirSync(new URL(`../assets/bosses/${id}/`, import.meta.url)).includes(`${image}.png`), `${id}/${image}.png`);
+    }
+  }
+});
+
+test('every tower floor has a boss that exists, and sentences fit on screen', () => {
+  for (const file of readdirSync(new URL('../towers/', import.meta.url))) {
+    const tower = JSON.parse(readFileSync(new URL(`../towers/${file}`, import.meta.url)));
+    for (const floor of tower.floors) {
+      assert.ok(bosses.includes(`${floor.boss}.json`), `${floor.id}: no boss called ${floor.boss}`);
+      for (const line of floor.intro ?? []) assert.ok(line.length <= FITS, `${floor.id} intro too long: ${line}`);
+      for (const w of floor.words ?? []) assert.ok(w.length < FITS, `${floor.id}: sentence too long: ${w}`);
+    }
+  }
+});

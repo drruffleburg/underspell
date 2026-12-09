@@ -1,0 +1,66 @@
+{
+  "name": "EDNA",
+  "title": "Ghost of Silent E",
+  "accent": "#c4f5e6",
+  "attack": "dust",
+  "attackColors": [
+    "#c4f5e6",
+    "#ffffff",
+    "#7fd6bd"
+  ],
+  "voice": 640,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "float"
+    },
+    {
+      "image": "face",
+      "motion": "float"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A shy little ghost floats out from behind a candle.",
+      "* (This is EDNA. She never speaks. She just waits at the end of words.)",
+      "* (When Edna is there, the vowel before her says itself out loud. She is so proud.)"
+    ],
+    "again": [
+      "* Edna waves. Silently.",
+      "* (Edna is happy to see you. You can tell by her candle.)",
+      "* Edna floats closer. ...Closer. Okay, that's close enough."
+    ],
+    "turn": [
+      "* (Edna is waiting quietly.)",
+      "* Edna's candle flickers.",
+      "* (Edna hums. Silently.)"
+    ],
+    "hit": [
+      "* Edna gasps. Silently.",
+      "* (Edna is impressed. Her bow wiggles.)",
+      "* Edna's candle flickers!",
+      "* (Ouch, says Edna. Silently.)",
+      "* Edna turns a little see-through."
+    ],
+    "comeback": [
+      "* (Edna claps. You can't hear it, but she does.)",
+      "* Edna does a happy twirl!"
+    ],
+    "miss": [
+      "* A chilly gust! (That word will float back later.)",
+      "* Edna whooshes past! (She feels a little bad about it.)",
+      "* (Edna writes on a tiny chalkboard: TRY AGAIN SOON.)"
+    ],
+    "half": "* (Half her words are gone. Edna is getting nervous. Silently.)",
+    "last": "* (One word left. Edna peeks out from behind her candle.)",
+    "win": [
+      "* (Edna beams. Then she fades away, slowly, like the e at the end of a word.)",
+      "* (Thank you, she would say. If she said things.)"
+    ],
+    "rest": "* (Edna lights a second candle for you. Cozy.)",
+    "flee": [
+      "* Edna waves goodbye. Silently.",
+      "* (Edna will wait right here. At the end.)"
+    ]
+  }
+}

@@ -79,6 +79,16 @@
       "* \"Leaving so soon? I'll keep your words warm. In my tummy.\"",
       "* \"Flee, then! More snacks for Mothew!\"",
       "* Mothew waves a wing. \"Same time tomorrow? I'll be here. Digesting.\""
+    ],
+    "again": [
+      "* \"Ah, my favorite snack provider returns!\"",
+      "* Mothew flutters down, crumbs on his bow tie.",
+      "* \"Back again! I've been saving my appetite.\""
     ]
-  }
+  },
+  "attackColors": [
+    "#c9b3f5",
+    "#8d6fd1",
+    "#ffd84a"
+  ]
 }

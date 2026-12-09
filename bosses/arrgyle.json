@@ -1,0 +1,66 @@
+{
+  "name": "CAPTAIN ARRGYLE",
+  "title": "Terror of the Seven Seas",
+  "accent": "#9a5fd1",
+  "attack": "ink",
+  "attackColor": "#5f3196",
+  "voice": 140,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "hat",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A ship's bell rings. Eight arms climb over the railing.",
+      "* \"ARRR! I am CAPTAIN ARRGYLE, terror of the seven seas!\"",
+      "* \"My mum knitted this sweater. Laugh, and you walk the plank!\""
+    ],
+    "again": [
+      "* \"ARRR! Back for more, are you?\"",
+      "* The Captain straightens his sweater.",
+      "* \"Ahoy again, matey! Mind the deck. It's slippery.\""
+    ],
+    "turn": [
+      "* The Captain polishes his hook. He doesn't have a hook.",
+      "* \"Take your time, matey. The sea is patient.\"",
+      "* Waves slosh against the hull."
+    ],
+    "hit": [
+      "* \"Blow me down!\"",
+      "* \"Shiver my tentacles!\"",
+      "* \"ARRRGH! Right in the argyle!\"",
+      "* The Captain's hat spins around twice.",
+      "* \"You spell like a true sailor!\""
+    ],
+    "comeback": [
+      "* \"You came back for that one like buried treasure!\"",
+      "* \"A comeback worthy of a pirate legend!\""
+    ],
+    "miss": [
+      "* SPLOOSH! An ink cloud! That word sails back later.",
+      "* \"ARRR! Not quite! Back into the treasure chest it goes!\"",
+      "* The Captain swings all eight arms at once!"
+    ],
+    "half": "* \"Half my treasure is gone! The crew will mutiny!\"",
+    "last": "* \"Just one word left in my chest... you wouldn't...\"",
+    "win": [
+      "* \"You've sunk me! Fair and square!\"",
+      "* \"Take the treasure, matey. You earned every word.\""
+    ],
+    "rest": "* \"You need a rest. Have a ship's biscuit. Careful, it's very hard.\"",
+    "flee": [
+      "* \"Abandon ship, eh? We'll meet again, matey!\"",
+      "* \"ARRR! Fair winds until next time!\""
+    ]
+  }
+}

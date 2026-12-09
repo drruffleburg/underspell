@@ -13,6 +13,18 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 2. Run `npm run audio`. It uses the voice set in System Settings > Accessibility > Spoken Content > System voice (a Siri voice, chosen Dec 2026). Changing that setting changes future recordings. To use another voice: `npm run audio -- --voice Daniel`.
 3. Play through once to check the audio.
 
+## Mastery towers
+
+Each tower is a file in `towers/`, for example `towers/k1.json`. A tower is a list of floors climbed in order:
+
+- **A skill floor** has a `tip` (shown on a card before the battle) and `words`, written like a weekly list: `"word | sentence"`. Each battle also mixes in `reviewWords` (default 2) from floors below.
+- **A review floor** has `review` (the floor ids to mix, or `"all"`) and a `count`.
+- `boss` is a file name from `bosses/`. A floor can have its own `intro` lines.
+
+`npm run audio` checks every list and tower before recording: each sentence must use its word exactly, and must not show any other word from the same floor. Only new or changed words get recorded.
+
+Progress is saved per browser, like scores. `review.html` can open any floor directly, for checking; those plays don't count as progress.
+
 ## Settings: `config.json`
 
 | Setting | Meaning |
@@ -33,6 +45,8 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 | `src/challenges/spelling.js` | Supplies and checks questions. Math would be a sibling of this file. |
 | `src/main.js` | The flow of the game, screen by screen. Start reading here. |
 | `src/ui/` | Pixel drawing and sound |
+| `src/engine/towers.js` | Which words a tower floor uses, and which floors are unlocked |
+| `towers/*.json` | Mastery tower floors and words |
 | `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor. |
 | `scripts/` | Local server, audio, art generator, balance simulator |
 

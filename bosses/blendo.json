@@ -1,0 +1,70 @@
+{
+  "name": "BLENDO 3000",
+  "title": "Appliance of Doom",
+  "accent": "#ff7fae",
+  "attack": "ink",
+  "attackColor": "#ff7fae",
+  "voice": 180,
+  "layers": [
+    {
+      "image": "base",
+      "motion": "still"
+    },
+    {
+      "image": "jar",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "lid",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A blender rolls in. Its lid rattles menacingly.",
+      "* \"I AM BLENDO 3000. I BLEND LETTERS TOGETHER.\"",
+      "* \"CAN YOU HEAR EVERY SOUND IN MY SMOOTHIE? I THINK NOT.\""
+    ],
+    "again": [
+      "* \"BLENDO 3000 IS BACK. NOW WITH EXTRA PULSE MODE.\"",
+      "* Blendo's lid pops off. He puts it back on.",
+      "* \"WELCOME BACK. PLEASE ENJOY A FREE SAMPLE.\""
+    ],
+    "turn": [
+      "* Blendo whirs quietly.",
+      "* \"PROCESSING. NO HURRY.\"",
+      "* A single blueberry rolls across the floor."
+    ],
+    "hit": [
+      "* \"ERROR! ERROR! SMOOTHIE LEVEL DROPPING!\"",
+      "* Blendo's lights flicker.",
+      "* \"HOW DID YOU UNBLEND THAT?!\"",
+      "* \"WARRANTY VOID!\"",
+      "* \"BEEP. BOOP. OUCH.\""
+    ],
+    "comeback": [
+      "* \"YOU... REMEMBERED. RECALCULATING.\"",
+      "* \"THAT INGREDIENT WAS SUPPOSED TO STAY BLENDED!\""
+    ],
+    "miss": [
+      "* SPLORT! Smoothie everywhere! That word goes back in the blender.",
+      "* \"PULSE MODE ACTIVATED. TRY THAT ONE AGAIN LATER.\"",
+      "* Blendo spins so fast the floor shakes!"
+    ],
+    "half": "* \"SMOOTHIE AT 50 PERCENT. THIS IS NOT IN THE MANUAL.\"",
+    "last": "* \"ONE INGREDIENT REMAINS. PLEASE BE GENTLE WITH MY BLADES.\"",
+    "win": [
+      "* \"POWERING... DOWN... YOU HAVE BEEN... SMOOTH.\"",
+      "* \"PLEASE RATE BLENDO 3000 FIVE STARS.\""
+    ],
+    "rest": "* \"COOLDOWN MODE. HAVE A SIP.\"",
+    "flee": [
+      "* \"UNPLUGGING? FINE. BLENDO WILL WAIT.\"",
+      "* \"COME BACK FOR A REFILL.\""
+    ]
+  }
+}
