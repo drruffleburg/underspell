@@ -1,0 +1,78 @@
+{
+  "name": "MR. MOUSERTON",
+  "title": "Definitely Just One Mouse",
+  "accent": "#c9a070",
+  "attack": "dust",
+  "voice": 640,
+  "layers": [
+    {
+      "image": "coat",
+      "motion": "wobble"
+    },
+    {
+      "image": "snack",
+      "motion": "wobble"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A very tall mouse in a coat walks in. The coat wobbles. A lot.",
+      "* \"Good day. I am MR. MOUSERTON. I am one normal, tall mouse.\"",
+      "* A tiny voice from the pocket: \"Spell our words! I mean MY words!\""
+    ],
+    "again": [
+      "* \"Ah, hello again. It is me. One mouse. As usual.\"",
+      "* The coat wobbles. Someone giggles inside.",
+      "* \"Welcome back. We... I mean I... have missed you.\""
+    ],
+    "turn": [
+      "* The coat wobbles to the left. Then to the right.",
+      "* \"Take your time. I am in no hurry. None of me.\"",
+      "* A tail swishes out from under the coat. It goes back in.",
+      "* \"Ahem. Lovely weather for a single mouse.\"",
+      "* Something inside the coat sneezes. \"Bless you.\" \"Thanks.\"",
+      "* Mr. Mouserton nibbles a corner of his cheese."
+    ],
+    "hit": [
+      "* \"Ow! Ow! Ow!\" ...three voices say at once.",
+      "* The coat nearly falls over!",
+      "* \"Very good spelling. Says me. Just me.\"",
+      "* A mouse almost tumbles out of the pocket!",
+      "* \"Hey, quit pushing!\" \"I'm not pushing!\"",
+      "* \"Well done! Squeak! I mean, ahem.\""
+    ],
+    "comeback": [
+      "* \"You got that one! All of us, I mean ME, am impressed!\"",
+      "* \"That one came back and you knew it! Hooray!\" says the pocket."
+    ],
+    "miss": [
+      "* Cheese crumbs everywhere! That word scurries back for later.",
+      "* \"Not quite. We... I will ask that one again soon.\"",
+      "* The coat spins around! \"Try again soon!\""
+    ],
+    "half": "* \"Half my words are gone! I feel about... two mice tall now.\"",
+    "last": "* \"One word left. Hold steady, everybody. I mean, me!\"",
+    "win": [
+      "* The coat falls over! Three little mice tumble out!",
+      "* \"Okay, okay! We're three mice! You won fair and square!\""
+    ],
+    "rest": "* \"Cheese break! We... I always share.\"",
+    "flee": [
+      "* \"Goodbye! We'll... I'll be right here.\"",
+      "* The coat waddles off. \"See you later!\" say three voices."
+    ]
+  },
+  "attackColors": [
+    "#ffd23f",
+    "#d69a12",
+    "#b6b0c6"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "CACTILDA",
+  "title": "Prickliest Voice in the West",
+  "accent": "#5fc27a",
+  "attack": "notes",
+  "voice": 700,
+  "layers": [
+    {
+      "image": "pot",
+      "motion": "still"
+    },
+    {
+      "image": "body",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "flower",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A cactus in a flowerpot takes a deep breath. \"Mi mi mi mi MIII!\"",
+      "* \"Darling! I am CACTILDA, the greatest singer in the whole desert!\"",
+      "* \"Spell my words, and I shall stop singing. Many people want that.\""
+    ],
+    "again": [
+      "* \"My fan returns! Shall I sing for you? Yes. Yes I shall.\"",
+      "* Cactilda bows. Her flower wobbles.",
+      "* \"Darling! You're back for an encore!\""
+    ],
+    "turn": [
+      "* Cactilda warms up her voice. La la la la la.",
+      "* \"Take your time, darling. Art cannot be rushed.\"",
+      "* Cactilda practices her bow.",
+      "* \"Do you know any good desert songs? I know four hundred.\"",
+      "* A tumbleweed rolls by. Cactilda waves.",
+      "* \"My flower is new. Do you like it? Of course you do.\""
+    ],
+    "hit": [
+      "* \"OH! That note was too high!\"",
+      "* Cactilda's flower flops over!",
+      "* \"Bravo! Bravissimo!\"",
+      "* \"A standing ovation! For YOU?\"",
+      "* She hits a wrong note! \"Ahem. On purpose.\"",
+      "* \"Darling, that was magnificent!\""
+    ],
+    "comeback": [
+      "* \"An encore! You learned it! How marvelous!\"",
+      "* \"That word came back, and you sang it perfectly!\""
+    ],
+    "miss": [
+      "* \"LA LA LAAA!\" That word floats away on a high note. It will be back.",
+      "* \"Not quite, darling. We'll rehearse it again soon.\"",
+      "* Musical notes everywhere! \"Again soon!\""
+    ],
+    "half": "* \"Half my show is over! Intermission!\"",
+    "last": "* \"My grand finale! One word left. Be gentle, darling.\"",
+    "win": [
+      "* Cactilda takes a big bow. \"The show is OVER! You were the star!\"",
+      "* \"Flowers for you, darling! Well, just one. It's mine.\""
+    ],
+    "rest": "* \"Intermission, darling! Get a snack.\"",
+    "flee": [
+      "* \"Leaving before the finale?! I will save you a seat.\"",
+      "* \"Goodnight, darling! You've been a wonderful audience!\""
+    ]
+  },
+  "attackColors": [
+    "#ff7fae",
+    "#ffd84a",
+    "#9fe0a8"
+  ]
+}

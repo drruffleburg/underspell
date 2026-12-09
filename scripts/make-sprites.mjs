@@ -1,12 +1,15 @@
 // Draws the placeholder boss art. Usage: npm run sprites
 // Every layer of a boss is a 144x104 PNG, stacked by the game. You can skip this
 // script and paint over the PNGs in any pixel editor. Re-running OVERWRITES them.
+// To redraw only some bosses: npm run sprites -- oinkley ottoline
 import { mkdirSync } from 'node:fs';
 import { Pix } from './png.mjs';
 
 const W = 144, H = 104;
 const pix = () => new Pix(W, H);
+const only = process.argv.slice(2);
 function save(boss, layers) {
+  if (only.length && !only.includes(boss)) return;
   const dir = new URL(`../assets/bosses/${boss}/`, import.meta.url).pathname;
   mkdirSync(dir, { recursive: true });
   for (const [name, p] of Object.entries(layers)) p.save(`${dir}${name}.png`);
@@ -336,6 +339,632 @@ const K = '#000000', WH = '#ffffff';
     smug: face((p) => { p.ellipse(59, 39, 6, 5, WH).ellipse(61, 40, 3, 3, K); p.line(50, 30, 66, 33, K, 2); patch(p); p.poly([[56, 48], [88, 48], [80, 58], [62, 58]], K).rect(66, 48, 4, 4, gold); }),
     hurt: face((p) => { p.path([[54, 34], [61, 38], [54, 42]], WH, 2); patch(p); p.ellipse(71.5, 53, 5, 4, K); }),
     beaten: face((p) => { p.path([[54, 40], [59, 36], [64, 40]], WH, 2); patch(p); p.path([[62, 50], [71.5, 54], [81, 50]], K, 2); p.rect(48, 46, 6, 2, '#ff9fc0'); }),
+  });
+}
+
+
+// ================================================================ TOWER BOSSES
+// Twenty more, so a 30-floor tower can have a different boss on every floor.
+const face = (draw) => { const p = pix(); draw(p); return p; };
+const blush = (p, x1, x2, y, c = '#ff9fc0') => p.rect(x1, y, 6, 2, c).rect(x2, y, 6, 2, c);
+const happyEyes = (p, xs, y, c = K) => { for (const x of xs) p.path([[x - 5, y + 2], [x - 2, y - 2], [x + 2, y - 2], [x + 5, y + 2]], c, 2); };
+const ouchEyes = (p, xs, y, c = K) => { const [l, r] = xs; p.path([[l - 5, y - 5], [l + 3, y], [l - 5, y + 5]], c, 2).path([[r + 5, y - 5], [r - 3, y], [r + 5, y + 5]], c, 2); };
+const dotEyes = (p, xs, y, rx = 4, ry = 5, c = K) => { for (const x of xs) p.ellipse(x, y, rx, ry, c).rect(x - Math.ceil(rx / 2), y - Math.ceil(ry / 2), 2, 2, WH); };
+
+// ---------------------------------------------------------------- JUDGE OINKLEY (pig judge)
+{
+  const pink = '#ffb3c8', pinkD = '#e07a9a', snout = '#ff8fb0', robe = '#2a2438', robeL = '#4a4060', wig = '#f4f1e4', wigD = '#c9c3ae', wood = '#b97a46', woodD = '#7a4a24', gold = '#ffd84a';
+  const body = pix();
+  body.poly([[40, 64], [104, 64], [118, 104], [26, 104]], robe);
+  body.shade(robe, robeL, (x, y) => (x + y) % 2 === 0 && (x < 44 || x > 99));
+  body.poly([[62, 64], [82, 64], [77, 88], [67, 88]], WH);
+  for (const y of [70, 76, 82]) body.line(65, y, 79, y, wigD);
+  body.ellipse(34, 94, 8, 6, pink);
+  body.outline(WH);
+  const head = pix();
+  for (let y = 28; y <= 68; y += 8) head.ellipse(38, y, 9, 6, wig).ellipse(105, y, 9, 6, wig);
+  head.ellipse(71.5, 42, 29, 25, pink);
+  head.poly([[46, 26], [40, 8], [60, 20]], pinkD).poly([[97, 26], [103, 8], [83, 20]], pinkD);
+  head.ellipse(71.5, 20, 30, 10, wig);
+  for (let x = 46; x <= 98; x += 9) head.ellipse(x, 14, 6, 5, wig);
+  head.shade(wig, wigD, (x, y) => (x * 3 + y * 2) % 9 === 0);
+  head.shade(pink, pinkD, (x, y) => ((x - 71.5) / 29) ** 2 + ((y - 42) / 25) ** 2 > 0.75 && y > 44 && (x + y) % 2 === 0);
+  head.ellipse(71.5, 50, 12, 8, snout).ellipse(67, 50, 2, 3, '#8a3a5a').ellipse(76, 50, 2, 3, '#8a3a5a');
+  head.outline(K);
+  const gavel = pix();
+  gavel.line(124, 88, 126, 48, woodD, 4).rect(112, 36, 28, 13, wood).rect(116, 36, 3, 13, gold).rect(133, 36, 3, 13, gold);
+  gavel.shade(wood, woodD, (x, y) => y > 45);
+  gavel.ellipse(124, 80, 7, 6, pink);
+  gavel.outline(WH);
+  save('oinkley', {
+    body, head, gavel,
+    idle: face((p) => { dotEyes(p, [60, 83], 36); p.path([[63, 61], [71.5, 64], [80, 61]], K, 2); blush(p, 48, 89, 44); }),
+    smug: face((p) => { for (const x of [60, 83]) p.ellipse(x, 37, 4, 3, K); p.line(52, 28, 65, 32, K, 2).line(91, 28, 78, 32, K, 2); p.poly([[60, 59], [83, 59], [78, 66], [65, 66]], K).rect(64, 59, 15, 2, WH); }),
+    hurt: face((p) => { ouchEyes(p, [60, 83], 36); p.ellipse(71.5, 62, 4, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [60, 83], 36); p.path([[65, 61], [71.5, 63], [78, 61]], K, 1); blush(p, 48, 89, 44); }),
+  });
+}
+
+// ---------------------------------------------------------------- OTTOLINE (bathtub otter)
+{
+  const fur = '#a8703f', furD = '#6e4424', furL = '#e8c79a', tub = '#f4f1e4', tubD = '#b9c3d6', water = '#6fc6ff', waterL = '#c8f0fb', duck = '#ffd23f', cap = '#ff7fae';
+  const tubLayer = pix();
+  tubLayer.poly([[16, 66], [128, 66], [120, 96], [24, 96]], tub).rect(14, 62, 116, 6, tubD);
+  tubLayer.shade(tub, tubD, (x, y) => y > 88 || x > 118);
+  tubLayer.rect(30, 96, 6, 8, '#d9b23a').rect(108, 96, 6, 8, '#d9b23a');
+  tubLayer.outline(WH);
+  const bubbles = pix();
+  for (const [x, y, r] of [[22, 58, 7], [34, 54, 9], [48, 59, 6], [118, 58, 6], [129, 55, 7], [18, 46, 3], [130, 42, 4], [40, 40, 2], [96, 60, 3]]) bubbles.ellipse(x, y, r, r, WH).ellipse(x - r / 3, y - r / 3, Math.max(1, r / 3), Math.max(1, r / 3), waterL);
+  bubbles.outline(water);
+  const body = pix();
+  body.ellipse(71.5, 70, 26, 20, fur);
+  body.ellipse(71.5, 38, 26, 22, fur).ellipse(48, 22, 6, 6, fur).ellipse(95, 22, 6, 6, fur).ellipse(48, 22, 3, 3, furD).ellipse(95, 22, 3, 3, furD);
+  body.ellipse(71.5, 48, 17, 11, furL).ellipse(71.5, 70, 15, 16, furL);
+  body.ellipse(71.5, 41, 5, 3, '#3a2418');
+  for (const [d] of [[-1], [1]]) for (const k of [0, 3]) body.line(71.5 + d * 8, 44 + k, 71.5 + d * 20, 42 + k * 1.5, furD);
+  body.rect(54, 14, 36, 5, cap).ellipse(71.5, 14, 18, 8, cap).ellipse(71.5, 5, 4, 4, WH);
+  body.shade(cap, '#d9497f', (x, y) => (x + y) % 4 === 0);
+  body.ellipse(44, 60, 7, 6, fur).ellipse(99, 60, 7, 6, fur);
+  body.rect(92, 50, 14, 10, duck).ellipse(104, 48, 6, 6, duck).poly([[109, 48], [115, 50], [109, 51]], '#ff8a5c').rect(104, 46, 2, 2, K);
+  body.shade(fur, furD, (x, y) => ((x - 71.5) / 26) ** 2 + ((y - 38) / 22) ** 2 > 0.8 && y > 40 && (x + y) % 2 === 0);
+  body.each((x, y) => { if (y > 70) body.set(x, y, null); });
+  body.outline(K);
+  const waterLayer = pix();
+  waterLayer.rect(18, 68, 108, 6, water);
+  for (let x = 18; x < 126; x += 8) waterLayer.ellipse(x + 4, 68, 4, 2, waterL);
+  save('ottoline', {
+    tub: tubLayer, bubbles, body, water: waterLayer,
+    idle: face((p) => { dotEyes(p, [62, 81], 34, 3, 4); p.path([[66, 48], [71.5, 51], [77, 48]], K, 1); blush(p, 52, 86, 40); }),
+    smug: face((p) => { for (const x of [62, 81]) p.rect(x - 4, 34, 8, 2, K); p.line(56, 27, 66, 29, K, 2).line(87, 27, 77, 29, K, 2); p.path([[64, 47], [71.5, 52], [80, 46]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [62, 81], 34); p.ellipse(71.5, 50, 3, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [62, 81], 35); p.path([[66, 48], [71.5, 51], [77, 48]], K, 1); blush(p, 52, 86, 40); }),
+  });
+}
+
+// ---------------------------------------------------------------- DRIZZELDA (rain cloud queen)
+{
+  const cloud = '#d8e2f2', cloudD = '#9aaac4', drop = '#5fb4ff', gold = '#ffd84a', red = '#ff4d5e', umb = '#d94f8a', umbD = '#8f2a5a';
+  const rain = pix();
+  for (const [x, y] of [[36, 76], [52, 88], [66, 80], [80, 92], [94, 78], [108, 88], [44, 98], [100, 100], [60, 100]]) rain.ellipse(x, y, 2, 3, drop).rect(x, y - 5, 1, 3, drop);
+  const body = pix();
+  for (const [x, y, r] of [[40, 52, 18], [58, 38, 22], [84, 36, 24], [104, 50, 18], [71.5, 58, 30]]) body.ellipse(x, y, r, r * 0.85, cloud);
+  body.rect(26, 54, 92, 12, cloud).ellipse(71.5, 64, 46, 8, cloud);
+  body.shade(cloud, cloudD, (x, y) => y > 62 && (x + y) % 2 === 0);
+  body.shade(cloud, cloudD, (x, y) => y > 67);
+  body.poly([[58, 18], [54, 4], [64, 12], [71.5, 0], [79, 12], [89, 4], [85, 18]], gold).ellipse(71.5, 3, 2, 2, red);
+  // Her own little umbrella, which she holds over herself.
+  body.line(116, 40, 116, 70, '#3a3048', 2).path([[116, 70], [116, 73], [113, 73]], '#3a3048', 2);
+  body.poly([[100, 40], [116, 26], [132, 40]], umb).shade(umb, umbD, (x) => (x - 100) % 8 < 3);
+  body.ellipse(112, 66, 5, 4, cloud);
+  body.outline(WH);
+  save('drizzelda', {
+    rain, body,
+    idle: face((p) => { dotEyes(p, [60, 84], 44); p.path([[66, 56], [72, 59], [78, 56]], K, 2); blush(p, 48, 92, 52, '#a9c4ff'); }),
+    smug: face((p) => { for (const x of [60, 84]) p.ellipse(x, 45, 4, 3, K); p.line(52, 37, 65, 40, K, 2).line(92, 37, 79, 40, K, 2); p.ellipse(72, 57, 6, 3, K); }),
+    hurt: face((p) => { ouchEyes(p, [60, 84], 44); p.ring(72, 58, 4, 4, K); p.ellipse(52, 52, 2, 3, drop); }),
+    beaten: face((p) => { happyEyes(p, [60, 84], 45); p.path([[66, 56], [72, 59], [78, 56]], K, 2); blush(p, 48, 92, 52, '#a9c4ff'); }),
+  });
+}
+
+// ---------------------------------------------------------------- LOOMINA (knitting spider)
+{
+  const body0 = '#4fb3a8', bodyD = '#2a7a72', leg = '#2f3e56', scarf = '#ff7fae', scarfD = '#d9497f', yarn = '#ffd84a', yarnD = '#c98a12', needle = '#c9d1e0';
+  const legs = pix();
+  for (const [d, k] of [[-1, 0], [-1, 1], [-1, 2], [-1, 3], [1, 0], [1, 1], [1, 2], [1, 3]]) {
+    const sx = 71.5 + d * 22, sy = 52 + k * 8;
+    legs.path([[sx, sy], [sx + d * (22 + k * 2), sy - 18 + k * 6], [sx + d * (30 + k * 4), 100 - k * 2]], leg, 3);
+  }
+  legs.outline(WH);
+  const body = pix();
+  body.ellipse(71.5, 62, 28, 26, body0).ellipse(71.5, 36, 20, 18, body0);
+  body.shade(body0, bodyD, (x, y) => ((x - 71.5) / 28) ** 2 + ((y - 62) / 26) ** 2 > 0.7 && y > 58 && (x + y) % 2 === 0);
+  // A half-knitted scarf she is wearing already.
+  body.poly([[52, 48], [92, 48], [90, 56], [54, 56]], scarf).poly([[80, 54], [90, 54], [94, 80], [84, 80]], scarf);
+  body.shade(scarf, scarfD, (x, y) => (x + y * 2) % 6 < 2);
+  body.outline(K);
+  const yarnLayer = pix();
+  yarnLayer.ellipse(30, 86, 13, 12, yarn);
+  for (let i = -2; i <= 2; i++) yarnLayer.line(20, 80 + i * 4, 40, 86 + i * 4, yarnD);
+  yarnLayer.path([[38, 80], [50, 70], [60, 74]], yarn, 1);
+  yarnLayer.line(48, 60, 66, 80, needle, 2).line(96, 60, 78, 80, needle, 2).ellipse(48, 60, 2, 2, scarf).ellipse(96, 60, 2, 2, scarf);
+  yarnLayer.rect(62, 74, 20, 8, scarf).shade(scarf, scarfD, (x) => x % 3 === 0);
+  yarnLayer.outline(WH);
+  const eyes4 = (p, c = K) => { for (const [x, y, r] of [[61, 32, 4], [82, 32, 4], [66, 24, 2], [77, 24, 2]]) p.ellipse(x, y, r, r + 1, c); };
+  save('loomina', {
+    legs, body, yarn: yarnLayer,
+    idle: face((p) => { eyes4(p); p.rect(59, 29, 2, 2, WH).rect(80, 29, 2, 2, WH); p.path([[66, 42], [71.5, 45], [77, 42]], K, 1); blush(p, 52, 87, 38); }),
+    smug: face((p) => { eyes4(p); p.rect(56, 28, 10, 3, body0).rect(77, 28, 10, 3, body0); p.line(55, 25, 66, 28, K, 2).line(88, 25, 77, 28, K, 2); p.path([[64, 41], [71.5, 45], [79, 40]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [61, 82], 32); p.ellipse(71.5, 43, 3, 2, K); }),
+    beaten: face((p) => { happyEyes(p, [61, 82], 33); p.rect(65, 23, 3, 2, K).rect(76, 23, 3, 2, K); p.path([[66, 42], [71.5, 45], [77, 42]], K, 1); blush(p, 52, 87, 38); }),
+  });
+}
+
+// ---------------------------------------------------------------- CHEF MUSTACHIO (walrus chef)
+{
+  const skin = '#b98a6a', skinD = '#7a5240', tusk = '#fff8e0', stache = '#5a3a2a', hat = '#ffffff', hatD = '#c9d1e0', apron = '#f4f1e4', red = '#ff4d5e', ladle = '#9aa6bb';
+  const body = pix();
+  body.ellipse(71.5, 92, 50, 26, skin).rect(22, 92, 100, 12, skin);
+  body.poly([[48, 74], [96, 74], [100, 104], [44, 104]], apron).rect(48, 74, 48, 3, red);
+  body.shade(apron, hatD, (x, y) => (x + y) % 9 === 0);
+  body.ellipse(26, 90, 9, 7, skinD).ellipse(118, 90, 9, 7, skinD);
+  body.shade(skin, skinD, (x, y) => (x + y) % 2 === 0 && y > 84);
+  body.outline(WH);
+  const head = pix();
+  head.ellipse(71.5, 52, 34, 28, skin);
+  head.shade(skin, skinD, (x, y) => ((x - 71.5) / 34) ** 2 + ((y - 52) / 28) ** 2 > 0.75 && (x + y) % 2 === 0);
+  head.rect(60, 66, 5, 16, tusk).rect(79, 66, 5, 16, tusk).rect(60, 80, 5, 2, hatD).rect(79, 80, 5, 2, hatD);
+  head.ellipse(60, 62, 14, 8, stache).ellipse(83, 62, 14, 8, stache).poly([[46, 62], [36, 54], [44, 66]], stache).poly([[97, 62], [107, 54], [99, 66]], stache);
+  for (const x of [52, 58, 64, 79, 85, 91]) head.line(x, 58, x, 68, '#3a2418');
+  head.ellipse(71.5, 55, 6, 4, '#3a2418');
+  head.outline(WH);
+  const hatLayer = pix();
+  hatLayer.rect(50, 18, 44, 10, hat).ellipse(56, 12, 10, 9, hat).ellipse(71.5, 8, 12, 9, hat).ellipse(87, 12, 10, 9, hat);
+  hatLayer.shade(hat, hatD, (x, y) => y > 24 || x > 90);
+  hatLayer.outline(K);
+  const spoon = pix();
+  spoon.line(118, 86, 128, 36, ladle, 3).ellipse(130, 30, 7, 6, ladle).ellipse(130, 28, 4, 3, '#ffd84a');
+  spoon.ellipse(118, 86, 7, 6, skinD);
+  spoon.outline(WH);
+  save('mustachio', {
+    body, spoon, head, hat: hatLayer,
+    idle: face((p) => { dotEyes(p, [58, 85], 42, 3, 4); blush(p, 44, 94, 50); }),
+    smug: face((p) => { for (const x of [58, 85]) p.rect(x - 4, 42, 8, 2, K); p.line(50, 34, 63, 38, K, 2).line(93, 34, 80, 38, K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [58, 85], 42); }),
+    beaten: face((p) => { happyEyes(p, [58, 85], 43); blush(p, 44, 94, 50); }),
+  });
+}
+
+// ---------------------------------------------------------------- QUILLIAM (pencil porcupine)
+{
+  const fur = '#8a6a5a', furD = '#5a4038', face0 = '#e8c79a', faceD = '#c9a070', wood = '#ffd23f', woodD = '#d69a12', tip = '#f4d6a8', lead = '#3a3048', eraser = '#ff8fb0', band = '#9aa6bb';
+  const quills = pix();
+  for (let i = 0; i < 11; i++) {
+    const a = Math.PI * (1.05 + (i / 10) * 0.9), cx = 71.5, cy = 66, r0 = 26, r1 = 56;
+    const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1 * 0.95;
+    const x2 = cx + Math.cos(a) * (r1 + 6), y2 = cy + Math.sin(a) * (r1 + 6) * 0.95;
+    quills.line(x0, y0, x1, y1, i % 3 === 1 ? '#7fd6bd' : i % 3 === 2 ? '#ff9a5c' : wood, 5);
+    quills.line(x1, y1, x2, y2, tip, 3).set(x2, y2, lead).set(x2 + Math.cos(a), y2 + Math.sin(a), lead);
+  }
+  quills.outline(K);
+  const body = pix();
+  body.ellipse(71.5, 70, 36, 30, fur);
+  body.shade(fur, furD, (x, y) => (x * 2 + y) % 5 === 0);
+  body.ellipse(71.5, 70, 24, 24, face0);
+  body.shade(face0, faceD, (x, y) => y > 84 && (x + y) % 2 === 0);
+  body.ellipse(71.5, 76, 5, 4, '#3a2418');
+  body.ellipse(50, 48, 6, 5, face0).ellipse(93, 48, 6, 5, face0);
+  body.ellipse(48, 96, 8, 5, furD).ellipse(95, 96, 8, 5, furD);
+  // A pencil behind one ear, eraser end out.
+  body.line(96, 40, 112, 30, eraser, 4).rect(97, 37, 3, 4, band);
+  body.outline(WH);
+  save('quilliam', {
+    quills, body,
+    idle: face((p) => { dotEyes(p, [62, 81], 64, 3, 4); p.path([[66, 83], [71.5, 86], [77, 83]], K, 1); blush(p, 52, 86, 72); }),
+    smug: face((p) => { for (const x of [62, 81]) p.rect(x - 4, 64, 8, 2, K); p.line(56, 57, 66, 60, K, 2).line(87, 57, 77, 60, K, 2); p.path([[64, 82], [71.5, 87], [79, 81]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [62, 81], 64); p.ellipse(71.5, 85, 3, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [62, 81], 65); p.path([[66, 83], [71.5, 86], [77, 83]], K, 1); blush(p, 52, 86, 72); }),
+  });
+}
+
+// ---------------------------------------------------------------- GRUMBLEROCK (mossy rock giant)
+{
+  const rock = '#8d8a9c', rockD = '#5c596b', rockL = '#b9b6c6', moss = '#6fc25a', mossD = '#3c8a3f', flower = '#ff9fc0', gold = '#ffd84a';
+  const body = pix();
+  body.poly([[30, 104], [24, 70], [40, 48], [62, 40], [88, 42], [108, 52], [120, 76], [114, 104]], rock);
+  body.ellipse(20, 86, 12, 14, rock).ellipse(124, 86, 12, 14, rock);
+  body.shade(rock, rockD, (x, y) => (x > 104 || y > 92) && (x + y) % 2 === 0);
+  body.shade(rock, rockL, (x, y) => x < 44 && y < 70 && (x + y) % 2 === 0);
+  for (const [a, b] of [[[44, 76], [52, 88]], [[94, 70], [100, 84]], [[70, 92], [78, 100]], [[14, 82], [20, 90]]]) body.line(...a, ...b, rockD);
+  body.ellipse(71.5, 44, 22, 6, moss).ellipse(52, 47, 10, 4, moss).ellipse(94, 47, 10, 4, moss);
+  body.shade(moss, mossD, (x, y) => (x + y) % 3 === 0);
+  for (const x of [58, 66, 80, 90]) body.rect(x, 48, 1, 4 + (x % 3), mossD);
+  body.outline(WH);
+  const head = pix();
+  head.poly([[46, 46], [52, 24], [70, 16], [92, 22], [100, 44], [92, 58], [52, 58]], rock);
+  head.shade(rock, rockL, (x, y) => y < 28 && (x + y) % 2 === 0);
+  head.shade(rock, rockD, (x, y) => x > 94 && (x + y) % 2 === 0);
+  head.ellipse(72, 18, 14, 5, moss).ellipse(80, 14, 3, 3, flower).ellipse(80, 14, 1, 1, gold).ellipse(64, 15, 2, 2, flower);
+  head.line(56, 34, 64, 34, rockD, 2).line(80, 34, 88, 34, rockD, 2);
+  head.outline(WH);
+  save('grumblerock', {
+    body, head,
+    idle: face((p) => { for (const x of [60, 84]) p.rect(x - 3, 38, 6, 6, K).rect(x - 2, 38, 2, 2, gold); p.line(64, 51, 80, 51, K, 2); }),
+    smug: face((p) => { for (const x of [60, 84]) p.rect(x - 3, 40, 6, 3, K); p.line(52, 32, 66, 36, rockD, 3).line(92, 32, 78, 36, rockD, 3); p.path([[62, 50], [72, 53], [82, 49]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [60, 84], 40); p.rect(67, 49, 10, 5, K); }),
+    beaten: face((p) => { happyEyes(p, [60, 84], 41); p.path([[64, 50], [72, 53], [80, 50]], K, 2); blush(p, 50, 88, 46); }),
+  });
+}
+
+// ---------------------------------------------------------------- GUMBLE (gumball machine)
+{
+  const red = '#ff4d5e', redD = '#a3121f', glass = '#dff6ff', glassD = '#a9d9ec', metal = '#c9d1e0', metalD = '#7a8296', balls = ['#ffd23f', '#7fd6bd', '#ff7fae', '#6f97ff', '#ff9a5c', '#c9a3f5'];
+  const base = pix();
+  base.poly([[48, 64], [96, 64], [104, 100], [40, 100]], red).rect(36, 98, 72, 6, redD);
+  base.shade(red, redD, (x, y) => x > 96 && (x + y) % 2 === 0);
+  base.rect(64, 90, 16, 8, redD).rect(66, 92, 12, 4, K).ellipse(72, 94, 2, 2, balls[2]);
+  base.ellipse(100, 80, 5, 5, metal).rect(98, 76, 10, 3, metalD);
+  base.outline(WH);
+  const globe = pix();
+  globe.ellipse(71.5, 38, 34, 30, glass);
+  let n = 0;
+  for (let y = 30; y < 66; y += 9) for (let x = 42; x < 104; x += 9) { const gx = x + (y % 2 ? 4 : 0); if (((gx - 71.5) / 30) ** 2 + ((y - 40) / 26) ** 2 < 1) globe.ellipse(gx, y, 4, 4, balls[n++ % balls.length]); }
+  globe.shade(glass, glassD, (x, y) => (x + y) % 7 === 0);
+  globe.rect(48, 22, 3, 12, WH).rect(52, 16, 3, 4, WH);
+  globe.rect(52, 62, 40, 4, metalD);
+  globe.outline(WH);
+  const cap = pix();
+  cap.ellipse(71.5, 8, 14, 6, red).rect(68, 0, 8, 4, redD);
+  cap.outline(WH);
+  save('gumble', {
+    base, globe, cap,
+    idle: face((p) => { dotEyes(p, [62, 82], 75, 3, 4, WH); p.ellipse(62, 76, 2, 2, K).ellipse(82, 76, 2, 2, K); p.path([[67, 83], [72, 86], [77, 83]], WH, 2); }),
+    smug: face((p) => { for (const x of [62, 82]) p.rect(x - 4, 75, 8, 3, WH); p.line(55, 69, 66, 72, redD, 2).line(89, 69, 78, 72, redD, 2); p.poly([[64, 81], [80, 81], [76, 87], [68, 87]], K).rect(70, 81, 4, 2, WH); }),
+    hurt: face((p) => { ouchEyes(p, [62, 82], 76, WH); p.ellipse(72, 84, 3, 2, K); }),
+    beaten: face((p) => { happyEyes(p, [62, 82], 76, WH); p.path([[67, 83], [72, 86], [77, 83]], WH, 2); blush(p, 52, 86, 81, '#ffb3c8'); }),
+  });
+}
+
+// ---------------------------------------------------------------- SIR CRUMBLEWICK (cookie knight)
+{
+  const dough = '#e0a868', doughD = '#a86a30', chip = '#4a2a1a', steel = '#c9d1e0', steelD = '#7a8296', plume = '#ff4d5e', salt = '#ffffff', pretz = '#a8642a';
+  const body = pix();
+  body.ellipse(71.5, 64, 38, 36, dough);
+  body.shade(dough, doughD, (x, y) => ((x - 71.5) / 38) ** 2 + ((y - 64) / 36) ** 2 > 0.82);
+  body.shade(dough, doughD, (x, y) => (x * 7 + y * 13) % 41 === 0);
+  for (const [x, y] of [[48, 50], [94, 46], [56, 84], [88, 82], [40, 70], [104, 68], [72, 94]]) body.rect(x - 3, y - 2, 6, 5, chip).rect(x - 2, y - 3, 3, 1, chip);
+  body.rect(44, 98, 8, 6, doughD).rect(92, 98, 8, 6, doughD);
+  body.outline(WH);
+  const helmet = pix();
+  helmet.ellipse(71.5, 30, 30, 18, steel).rect(41, 30, 61, 8, steel);
+  helmet.shade(steel, steelD, (x, y) => x > 92 || y > 34);
+  helmet.rect(70, 12, 4, 26, steelD);
+  helmet.ellipse(72, 6, 8, 6, plume).ellipse(80, 8, 6, 4, plume).ellipse(86, 12, 4, 3, plume);
+  helmet.each((x, y) => { if (y > 37) helmet.set(x, y, null); });
+  helmet.outline(K);
+  const sword = pix();
+  // A pretzel-stick sword and a cracker shield.
+  sword.line(118, 92, 128, 24, pretz, 4);
+  for (let y = 30; y < 88; y += 7) sword.set(124 - (y - 30) / 8, y, salt).set(126 - (y - 30) / 8, y + 3, salt);
+  sword.rect(112, 80, 18, 4, steelD).ellipse(119, 88, 6, 5, dough);
+  sword.rect(8, 56, 30, 34, '#ffd08a').shade('#ffd08a', '#e0a868', (x, y) => (x + y) % 2 === 0 && (x < 11 || x > 34 || y < 59 || y > 86));
+  for (let y = 62; y < 88; y += 8) for (let x = 14; x < 36; x += 8) sword.rect(x, y, 2, 2, doughD);
+  sword.outline(WH);
+  save('crumblewick', {
+    body, sword, helmet,
+    idle: face((p) => { dotEyes(p, [60, 83], 52); p.path([[65, 66], [71.5, 69], [78, 66]], K, 2); blush(p, 48, 89, 58); }),
+    smug: face((p) => { for (const x of [60, 83]) p.ellipse(x, 53, 4, 3, K); p.line(52, 44, 65, 48, K, 2).line(91, 44, 78, 48, K, 2); p.poly([[62, 63], [82, 63], [76, 70], [68, 70]], K); }),
+    hurt: face((p) => { ouchEyes(p, [60, 83], 52); p.ellipse(71.5, 67, 4, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [60, 83], 53); p.path([[65, 66], [71.5, 69], [78, 66]], K, 2); blush(p, 48, 89, 58); }),
+  });
+}
+
+// ---------------------------------------------------------------- CACTILDA (opera cactus)
+{
+  const green = '#5fc27a', greenD = '#2f8a4c', greenL = '#9fe0a8', pot = '#d9774a', potD = '#8f3f22', flower = '#ff7fae', gold = '#ffd84a', pearl = '#f4f1e4';
+  const potLayer = pix();
+  potLayer.poly([[44, 80], [100, 80], [94, 104], [50, 104]], pot).rect(40, 76, 64, 8, potD);
+  potLayer.shade(pot, potD, (x, y) => x > 90 && (x + y) % 2 === 0);
+  for (let x = 54; x < 92; x += 10) potLayer.rect(x, 90, 6, 6, gold);
+  potLayer.outline(WH);
+  const body = pix();
+  body.ellipse(71.5, 44, 22, 38, green).rect(50, 44, 44, 34, green);
+  body.ellipse(34, 48, 8, 16, green).rect(34, 56, 18, 9, green).ellipse(110, 40, 8, 16, green).rect(92, 48, 18, 9, green);
+  body.shade(green, greenL, (x, y) => (x - 52) % 10 === 0 || (x - 52) % 10 === 1);
+  body.shade(green, greenD, (x, y) => x > 88 && (x + y) % 2 === 0);
+  for (let y = 12; y < 76; y += 9) for (const x of [56, 66, 77, 87]) if (((x - 71.5) / 22) ** 2 + ((y - 44) / 38) ** 2 < 0.95 || y > 44) body.set(x, y + (x % 2) * 4, WH);
+  // A string of pearls for the big performance.
+  for (let x = 52; x <= 92; x += 4) body.ellipse(x, 66 + Math.round(Math.sin(((x - 52) / 40) * Math.PI) * 5), 2, 2, pearl);
+  body.outline(K);
+  const flowerLayer = pix();
+  for (let i = 0; i < 6; i++) { const t = (i / 6) * Math.PI * 2; flowerLayer.ellipse(78 + Math.cos(t) * 7, 8 + Math.sin(t) * 5, 5, 4, flower); }
+  flowerLayer.ellipse(78, 8, 4, 3, gold);
+  flowerLayer.outline(K);
+  save('cactilda', {
+    pot: potLayer, body, flower: flowerLayer,
+    idle: face((p) => { for (const x of [62, 82]) p.path([[x - 5, 30], [x, 27], [x + 5, 30]], K, 2).rect(x - 5, 31, 2, 3, K); p.ellipse(72, 44, 4, 5, K).ellipse(72, 46, 2, 2, '#ff4d5e'); blush(p, 52, 86, 36); }),
+    smug: face((p) => { for (const x of [62, 82]) p.rect(x - 4, 30, 8, 3, K); p.line(54, 22, 68, 26, K, 2).line(90, 22, 76, 26, K, 2); p.ellipse(72, 45, 7, 7, K).ellipse(72, 49, 4, 2, '#ff4d5e'); }),
+    hurt: face((p) => { ouchEyes(p, [62, 82], 30); p.ellipse(72, 44, 3, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [62, 82], 31); p.path([[66, 43], [72, 46], [78, 43]], K, 2); blush(p, 52, 86, 36); }),
+  });
+}
+
+// ---------------------------------------------------------------- PROFESSOR HOOTENBERG (owl)
+{
+  const feath = '#a8784a', feathD = '#6e4424', belly = '#f2e2c0', bellyD = '#d0b88a', cap = '#26222e', tassel = '#ffd84a', beak = '#ff9a5c', book = '#3d6fd1', paper = '#f4f1e4';
+  const body = pix();
+  body.ellipse(71.5, 64, 38, 38, feath);
+  body.ellipse(71.5, 72, 24, 28, belly);
+  for (let y = 60; y < 98; y += 6) for (let x = 52; x < 92; x += 6) body.shade(belly, bellyD, (a, b) => b === y + ((x / 6) % 2) * 3 && Math.abs(a - x) < 2);
+  body.ellipse(52, 52, 18, 16, belly).ellipse(91, 52, 18, 16, belly);
+  body.poly([[38, 34], [34, 16], [50, 28]], feath).poly([[105, 34], [109, 16], [93, 28]], feath);
+  body.poly([[67, 58], [76, 58], [71.5, 68]], beak);
+  body.ellipse(32, 72, 9, 22, feathD).ellipse(111, 72, 9, 22, feathD);
+  body.rect(54, 98, 8, 6, beak).rect(82, 98, 8, 6, beak);
+  // An open book in one wing.
+  body.poly([[96, 82], [120, 76], [120, 96], [96, 100]], paper).poly([[96, 82], [74, 76], [74, 96], [96, 100]], paper).line(96, 82, 96, 100, book, 2);
+  for (const y of [84, 88, 92]) body.line(100, y - 2, 116, y - 5, bellyD).line(78, y - 5, 92, y - 2, bellyD);
+  body.outline(WH);
+  const capLayer = pix();
+  capLayer.poly([[38, 22], [71.5, 10], [105, 22], [71.5, 32]], cap).rect(56, 22, 32, 8, cap);
+  capLayer.line(71.5, 20, 100, 24, tassel).line(100, 24, 100, 38, tassel, 2).rect(98, 36, 5, 5, tassel);
+  capLayer.outline(WH);
+  const specs = (p) => p.ring(52, 52, 13, 12, '#ffd84a', 2).ring(91, 52, 13, 12, '#ffd84a', 2).rect(64, 50, 15, 2, '#ffd84a');
+  save('hootenberg', {
+    body, cap: capLayer,
+    idle: face((p) => { for (const x of [52, 91]) p.ellipse(x, 52, 6, 6, K).rect(x - 3, 48, 2, 2, WH); specs(p); }),
+    smug: face((p) => { for (const x of [52, 91]) p.ellipse(x, 54, 6, 4, K).rect(x - 7, 46, 14, 4, feath); specs(p); }),
+    hurt: face((p) => { ouchEyes(p, [52, 91], 52); p.ring(52, 46, 13, 12, '#ffd84a', 2).ring(91, 56, 13, 12, '#ffd84a', 2); }),
+    beaten: face((p) => { happyEyes(p, [52, 91], 53); specs(p); blush(p, 40, 98, 64); }),
+  });
+}
+
+// ---------------------------------------------------------------- WAFFLEDRAKE (breakfast dragon)
+{
+  const waf = '#f0b45a', wafD = '#b8782a', wafL = '#ffd89a', syrup = '#c9641a', butter = '#fff1a0', wing = '#ff9fc0', wingD = '#d9497f', berry = '#6f97ff';
+  const wingLayer = pix();
+  wingLayer.poly([[60, 50], [30, 18], [14, 22], [20, 34], [8, 40], [22, 50], [14, 60], [40, 62]], wing);
+  wingLayer.shade(wing, wingD, (x, y) => (x * 2 + y) % 9 < 2);
+  wingLayer.path([[58, 50], [30, 18]], wingD, 2).path([[54, 54], [20, 34]], wingD).path([[50, 58], [22, 50]], wingD);
+  wingLayer.outline(WH);
+  const body = pix();
+  body.path([[96, 88], [116, 92], [128, 82], [134, 70]], waf, 7).poly([[132, 60], [140, 70], [128, 72]], syrup);
+  body.rect(40, 42, 64, 58, waf);
+  body.shade(waf, wafD, (x, y) => (x - 40) % 8 < 2 || (y - 42) % 8 < 2);
+  body.shade(waf, wafL, (x, y) => (x - 40) % 8 === 2 && (y - 42) % 8 > 2);
+  body.rect(40, 42, 64, 3, wafD).rect(40, 97, 64, 3, wafD);
+  // Syrup drips and a pat of butter on top
+  body.rect(40, 40, 64, 6, syrup).rect(46, 46, 4, 10, syrup).rect(66, 46, 4, 16, syrup).rect(90, 46, 4, 8, syrup).ellipse(68, 62, 3, 3, syrup);
+  body.rect(60, 30, 24, 10, butter).rect(60, 38, 24, 2, '#e0cf70');
+  body.poly([[48, 40], [44, 28], [56, 36]], waf).poly([[96, 40], [100, 28], [88, 36]], waf);
+  body.ellipse(110, 46, 4, 4, berry).ellipse(36, 98, 4, 4, berry);
+  body.rect(46, 100, 10, 4, wafD).rect(88, 100, 10, 4, wafD);
+  body.outline(WH);
+  const panel = (p) => p.rect(52, 52, 40, 30, waf).rect(66, 52, 4, 10, syrup);
+  save('waffledrake', {
+    wing: wingLayer, body,
+    idle: face((p) => { panel(p); dotEyes(p, [60, 84], 62); p.path([[64, 74], [72, 77], [80, 74]], K, 2); p.rect(70, 75, 3, 3, WH); blush(p, 50, 88, 68); }),
+    smug: face((p) => { panel(p); for (const x of [60, 84]) p.ellipse(x, 63, 4, 3, K); p.line(52, 55, 65, 58, K, 2).line(92, 55, 79, 58, K, 2); p.poly([[62, 72], [82, 72], [76, 79], [68, 79]], K).rect(64, 72, 3, 3, WH).rect(77, 72, 3, 3, WH); }),
+    hurt: face((p) => { panel(p); ouchEyes(p, [60, 84], 62); p.ellipse(72, 76, 4, 3, K); }),
+    beaten: face((p) => { panel(p); happyEyes(p, [60, 84], 63); p.path([[64, 74], [72, 77], [80, 74]], K, 2); blush(p, 50, 88, 68); }),
+  });
+}
+
+// ---------------------------------------------------------------- MR. MOUSERTON (three mice in a coat)
+{
+  const coat = '#c9a070', coatD = '#8a6a3c', fur = '#b6b0c6', furD = '#7a748e', pinkE = '#ffb3cf', hat = '#3a3048', hatB = '#d94f8a', cheese = '#ffd23f';
+  const coatLayer = pix();
+  coatLayer.poly([[44, 44], [100, 44], [108, 100], [36, 100]], coat);
+  coatLayer.poly([[60, 44], [71.5, 64], [84, 44]], '#f4f1e4').poly([[56, 44], [71.5, 72], [64, 44]], coatD).poly([[88, 44], [71.5, 72], [80, 44]], coatD);
+  coatLayer.line(71.5, 64, 71.5, 100, coatD);
+  for (const y of [72, 82, 92]) coatLayer.ellipse(76, y, 1.5, 1.5, K);
+  coatLayer.rect(36, 52, 10, 34, coat).rect(98, 52, 10, 34, coat).ellipse(40, 88, 5, 4, fur).ellipse(104, 88, 5, 4, fur);
+  coatLayer.shade(coat, coatD, (x, y) => (x < 46 || x > 98) && (x + y) % 2 === 0);
+  // The pocket, with the middle mouse peeking out, and a tail at the hem.
+  coatLayer.rect(48, 74, 16, 12, coatD).ellipse(56, 72, 6, 5, fur).ellipse(52, 67, 3, 3, fur).ellipse(60, 67, 3, 3, fur).rect(54, 71, 1, 2, K).rect(58, 71, 1, 2, K).ellipse(56, 75, 1, 1, pinkE);
+  coatLayer.path([[96, 100], [108, 102], [118, 96], [122, 88]], '#ffb3cf', 2);
+  coatLayer.rect(48, 100, 12, 4, K).rect(84, 100, 12, 4, K);
+  coatLayer.outline(WH);
+  const head = pix();
+  head.ellipse(71.5, 34, 18, 15, fur).ellipse(52, 22, 9, 9, fur).ellipse(91, 22, 9, 9, fur).ellipse(52, 22, 5, 5, pinkE).ellipse(91, 22, 5, 5, pinkE);
+  head.ellipse(71.5, 42, 4, 3, pinkE);
+  for (const d of [-1, 1]) for (const k of [0, 3]) head.line(71.5 + d * 6, 42 + k, 71.5 + d * 20, 40 + k * 1.5, furD);
+  head.rect(52, 14, 40, 4, hat).rect(58, 2, 28, 13, hat).rect(58, 10, 28, 3, hatB);
+  head.outline(K);
+  const snack = pix();
+  snack.poly([[110, 60], [128, 52], [128, 66], [110, 66]], cheese).ellipse(118, 62, 2, 2, '#d69a12').ellipse(124, 58, 1, 1, '#d69a12');
+  snack.outline(WH);
+  save('mouserton', {
+    coat: coatLayer, snack, head,
+    idle: face((p) => { dotEyes(p, [64, 79], 33, 3, 3); p.path([[68, 47], [71.5, 49], [75, 47]], K, 1); }),
+    smug: face((p) => { for (const x of [64, 79]) p.rect(x - 3, 33, 6, 2, K); p.line(58, 27, 66, 29, K, 2).line(85, 27, 77, 29, K, 2); p.path([[67, 47], [71.5, 50], [77, 46]], K, 1); }),
+    hurt: face((p) => { ouchEyes(p, [64, 79], 33); p.ellipse(71.5, 48, 2, 2, K); }),
+    beaten: face((p) => { happyEyes(p, [64, 79], 34); p.path([[68, 47], [71.5, 49], [75, 47]], K, 1); blush(p, 56, 82, 38); }),
+  });
+}
+
+// ---------------------------------------------------------------- BOINGO (bouncing kangaroo)
+{
+  const fur = '#e0955a', furD = '#a8602a', belly = '#ffd8b0', band = '#7fd6bd', shoe = '#ff4d5e', laces = '#ffffff';
+  const body = pix();
+  body.path([[86, 92], [112, 98], [134, 90]], fur, 7);
+  body.ellipse(71.5, 70, 24, 26, fur).ellipse(71.5, 74, 15, 18, belly);
+  // A little one peeking out of the pouch.
+  body.poly([[66, 70], [64, 62], [69, 67]], fur).poly([[77, 70], [79, 62], [74, 67]], fur).ellipse(71.5, 74, 7, 6, fur);
+  body.rect(70, 70, 1, 2, K).rect(73, 70, 1, 2, K).ellipse(71.5, 75, 2, 1, '#3a2418');
+  body.ellipse(71.5, 84, 14, 8, furD).ellipse(71.5, 86, 12, 6, belly);
+  body.path([[57, 80], [64, 78], [79, 78], [86, 80]], furD, 2);
+  body.ellipse(52, 96, 16, 6, fur).ellipse(91, 96, 16, 6, fur);
+  body.rect(36, 96, 20, 6, shoe).rect(88, 96, 20, 6, shoe).rect(40, 96, 10, 2, laces).rect(94, 96, 10, 2, laces);
+  body.path([[54, 56], [44, 66], [50, 74]], fur, 5).path([[89, 56], [99, 66], [93, 74]], fur, 5);
+  body.shade(fur, furD, (x, y) => (x + y) % 2 === 0 && y > 88);
+  body.outline(WH);
+  const head = pix();
+  head.poly([[58, 22], [50, 0], [64, 16]], fur).poly([[85, 22], [93, 0], [79, 16]], fur).poly([[57, 16], [53, 4], [62, 14]], belly).poly([[86, 16], [90, 4], [81, 14]], belly);
+  head.ellipse(71.5, 34, 20, 17, fur).ellipse(71.5, 44, 11, 7, belly);
+  head.ellipse(71.5, 40, 4, 3, '#3a2418');
+  head.rect(50, 18, 44, 5, band).rect(50, 20, 44, 1, WH);
+  head.outline(K);
+  save('boingo', {
+    body, head,
+    idle: face((p) => { dotEyes(p, [63, 80], 30, 3, 4); p.path([[67, 47], [71.5, 49], [76, 47]], K, 1); blush(p, 53, 85, 37); }),
+    smug: face((p) => { for (const x of [63, 80]) p.rect(x - 3, 30, 7, 2, K); p.line(57, 25, 66, 27, K, 2).line(86, 25, 77, 27, K, 2); p.path([[66, 46], [71.5, 50], [78, 45]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [63, 80], 30); p.ellipse(71.5, 48, 2, 2, K); }),
+    beaten: face((p) => { happyEyes(p, [63, 80], 31); p.path([[67, 47], [71.5, 49], [76, 47]], K, 1); blush(p, 53, 85, 37); }),
+  });
+}
+
+// ---------------------------------------------------------------- LANTERNA (sky jellyfish)
+{
+  const dome = '#c9a3f5', domeD = '#8d6fd1', domeL = '#efe2ff', glow = '#fff1a0', tent = '#ff9fc0', tentD = '#d9497f';
+  const tentacles = pix();
+  for (const [x0, ph] of [[50, 0], [60, 1.5], [71, 3], [82, 4.5], [93, 6]]) {
+    const pts = []; for (let i = 0; i <= 10; i++) pts.push([x0 + Math.sin(i * 0.8 + ph) * 4, 52 + i * 5]);
+    tentacles.path(pts, x0 === 71 ? tentD : tent, x0 === 71 ? 3 : 2);
+  }
+  for (const [x, y] of [[44, 70], [100, 76], [56, 94], [88, 98]]) tentacles.rect(x, y, 2, 2, glow);
+  const dome0 = pix();
+  dome0.ellipse(71.5, 40, 36, 30, dome);
+  dome0.each((x, y) => { if (y > 52) dome0.set(x, y, null); });
+  for (let x = 38; x <= 106; x += 8) dome0.ellipse(x, 52, 4, 3, dome);
+  dome0.shade(dome, domeD, (x, y) => y > 46 && (x + y) % 2 === 0);
+  dome0.shade(dome, domeL, (x, y) => ((x - 56) / 10) ** 2 + ((y - 22) / 6) ** 2 < 1);
+  // A little lantern glowing inside her.
+  dome0.rect(66, 2, 12, 4, '#3a3048').ellipse(72, 13, 6, 7, glow).rect(68, 6, 8, 2, '#3a3048');
+  dome0.outline(WH);
+  save('lanterna', {
+    tentacles, dome: dome0,
+    idle: face((p) => { dotEyes(p, [60, 84], 36); p.path([[67, 45], [72, 48], [77, 45]], K, 2); blush(p, 48, 92, 42); }),
+    smug: face((p) => { for (const x of [60, 84]) p.ellipse(x, 37, 4, 3, K); p.line(52, 29, 65, 32, K, 2).line(92, 29, 79, 32, K, 2); p.ellipse(72, 46, 5, 3, K); }),
+    hurt: face((p) => { ouchEyes(p, [60, 84], 36); p.ring(72, 46, 3, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [60, 84], 37); p.path([[67, 45], [72, 48], [77, 45]], K, 2); blush(p, 48, 92, 42); }),
+  });
+}
+
+// ---------------------------------------------------------------- DOLLOP (ice cream cone)
+{
+  const cone = '#e0a868', coneD = '#a86a30', mint = '#9ff0c8', mintD = '#4fc29a', straw = '#ffb3cf', strawD = '#e07a9a', chip = '#4a2a1a', cherry = '#ff3b47', sprink = ['#ffd84a', '#6f97ff', '#ff7fae', '#ffffff'];
+  const coneLayer = pix();
+  coneLayer.poly([[44, 66], [100, 66], [72, 104]], cone);
+  coneLayer.shade(cone, coneD, (x, y) => (x + y) % 8 === 0 || (x - y + 200) % 8 === 0);
+  coneLayer.outline(WH);
+  const scoops = pix();
+  scoops.ellipse(71.5, 58, 34, 16, mint);
+  for (const x of [42, 54, 66, 78, 90, 100]) scoops.ellipse(x, 70, 7, 6, mint);
+  for (const [x, y] of [[44, 60], [98, 58], [48, 70], [94, 70]]) scoops.rect(x, y, 3, 2, chip);
+  scoops.shade(mint, mintD, (x, y) => y > 66 && (x + y) % 2 === 0);
+  scoops.ellipse(71.5, 30, 26, 18, straw);
+  for (const x of [52, 64, 78, 90]) scoops.ellipse(x, 42, 6, 5, straw);
+  scoops.shade(straw, strawD, (x, y) => y > 40 && (x + y) % 2 === 0);
+  let i = 0;
+  for (const [x, y] of [[56, 20], [66, 16], [80, 18], [90, 26], [52, 30], [86, 36], [62, 38]]) scoops.rect(x, y, 3, 1, sprink[i++ % 4]);
+  scoops.outline(WH);
+  const cherryLayer = pix();
+  cherryLayer.ellipse(74, 9, 6, 6, cherry).rect(72, 5, 2, 2, WH).path([[74, 3], [78, 0], [84, 0]], '#3c8a3f', 1);
+  cherryLayer.outline(WH);
+  save('dollop', {
+    cone: coneLayer, scoops, cherry: cherryLayer,
+    idle: face((p) => { dotEyes(p, [62, 82], 56); p.path([[67, 63], [72, 66], [77, 63]], K, 2); blush(p, 50, 88, 60, strawD); }),
+    smug: face((p) => { for (const x of [62, 82]) p.ellipse(x, 57, 4, 3, K); p.line(54, 49, 66, 52, K, 2).line(90, 49, 78, 52, K, 2); p.path([[65, 62], [72, 66], [80, 61]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [62, 82], 56); p.ellipse(72, 64, 3, 3, K); p.ellipse(94, 70, 2, 3, mint); }),
+    beaten: face((p) => { happyEyes(p, [62, 82], 57); p.path([[67, 63], [72, 66], [77, 63]], K, 2); blush(p, 50, 88, 60, strawD); }),
+  });
+}
+
+// ---------------------------------------------------------------- OLD BARKLEY (grumpy old tree)
+{
+  const bark = '#8a5a3c', barkD = '#5a3622', barkL = '#b98a5a', leaf = '#5fc27a', leafD = '#2f8a4c', leafL = '#9fe0a8', nest = '#c9a070', egg = '#cfeeff', apple = '#ff4d5e';
+  const trunk = pix();
+  trunk.poly([[48, 104], [54, 40], [90, 40], [96, 104]], bark).poly([[40, 104], [52, 92], [56, 104]], bark).poly([[104, 104], [92, 92], [88, 104]], bark);
+  trunk.shade(bark, barkD, (x, y) => (x * 5 + Math.floor(y / 3)) % 11 === 0 || x > 88);
+  trunk.shade(bark, barkL, (x, y) => x < 58 && (x + y) % 3 === 0);
+  trunk.path([[56, 56], [36, 44], [26, 48]], bark, 5).path([[88, 52], [108, 40], [116, 44]], bark, 5);
+  trunk.ellipse(71.5, 86, 6, 8, barkD);
+  trunk.outline(WH);
+  const leaves = pix();
+  for (const [x, y, r] of [[44, 32, 20], [71.5, 22, 24], [100, 32, 20], [56, 14, 14], [88, 14, 14], [30, 44, 10], [114, 44, 10]]) leaves.ellipse(x, y, r, r * 0.8, leaf);
+  leaves.shade(leaf, leafD, (x, y) => (x * 3 + y * 5) % 7 === 0 || y > 42);
+  leaves.shade(leaf, leafL, (x, y) => y < 14 && (x + y) % 2 === 0);
+  for (const [x, y] of [[40, 24], [96, 22], [64, 34], [110, 38]]) leaves.ellipse(x, y, 3, 3, apple).rect(x - 1, y - 2, 1, 1, WH);
+  // A bird's nest with one egg, which he is secretly very proud of.
+  leaves.ellipse(112, 40, 10, 4, nest).rect(102, 36, 20, 3, nest).ellipse(110, 34, 3, 4, egg);
+  leaves.outline(WH);
+  save('barkley', {
+    trunk, leaves,
+    idle: face((p) => { for (const x of [62, 82]) p.rect(x - 4, 55, 8, 6, K).rect(x - 3, 55, 2, 2, WH); p.line(56, 50, 68, 52, barkD, 3).line(88, 50, 76, 52, barkD, 3); p.path([[64, 72], [72, 70], [80, 72]], K, 2); }),
+    smug: face((p) => { for (const x of [62, 82]) p.rect(x - 4, 57, 8, 3, K); p.line(56, 50, 68, 54, barkD, 3).line(88, 50, 76, 54, barkD, 3); p.path([[64, 70], [72, 73], [80, 70]], K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [62, 82], 57); p.ellipse(72, 72, 4, 3, K); }),
+    beaten: face((p) => { happyEyes(p, [62, 82], 58); p.path([[64, 70], [72, 73], [80, 70]], K, 2); blush(p, 52, 86, 64, '#d97a5a'); }),
+  });
+}
+
+// ---------------------------------------------------------------- HUEGO (painter chameleon)
+{
+  const skin = '#7fd65a', skinD = '#3c8a3f', belly = '#e4f7b0', beret = '#d94f8a', beretD = '#8f2a5a', wood = '#d0a070', paints = ['#ff4d5e', '#ffd84a', '#6f97ff', '#ffffff', '#c9a3f5'];
+  const body = pix();
+  body.ellipse(68, 70, 30, 22, skin);
+  body.path([[96, 76], [112, 86], [124, 82], [126, 72], [118, 66], [112, 72], [116, 76]], skin, 5);
+  body.ellipse(64, 78, 20, 12, belly);
+  for (let x = 44; x < 96; x += 6) body.shade(skin, skinD, (a, b) => Math.abs(a - x) < 1 && b < 62);
+  body.ellipse(44, 92, 8, 6, skin).ellipse(86, 92, 8, 6, skin);
+  body.ellipse(46, 40, 26, 20, skin).poly([[22, 44], [12, 50], [24, 54]], skin);
+  body.ellipse(46, 40, 20, 14, skin).ellipse(36, 50, 10, 4, belly);
+  body.ellipse(54, 36, 10, 10, skinD).ellipse(54, 36, 8, 8, skin);
+  body.shade(skin, skinD, (x, y) => (x + y) % 2 === 0 && y > 86);
+  body.ellipse(42, 18, 20, 7, beret).rect(40, 8, 4, 4, beretD);
+  body.shade(beret, beretD, (x, y) => y > 21);
+  body.outline(K);
+  const palette = pix();
+  palette.ellipse(110, 46, 20, 14, wood).ellipse(116, 52, 4, 4, null);
+  palette.each((x, y) => { if (((x - 116) / 4) ** 2 + ((y - 52) / 4) ** 2 <= 1) palette.set(x, y, null); });
+  [[100, 40], [110, 37], [120, 41], [102, 50], [124, 48]].forEach(([x, y], i) => palette.ellipse(x, y, 3, 3, paints[i]));
+  palette.line(84, 82, 106, 60, '#b98a5a', 2).rect(104, 56, 5, 5, '#3a3048').ellipse(108, 56, 2, 2, paints[0]);
+  palette.outline(WH);
+  save('huego', {
+    body, palette,
+    idle: face((p) => { p.ellipse(55, 36, 4, 4, K).rect(54, 34, 2, 2, WH); p.path([[24, 50], [36, 53], [44, 50]], K, 1); }),
+    smug: face((p) => { p.ellipse(56, 37, 4, 3, K); p.line(46, 28, 60, 31, K, 2); p.path([[24, 49], [36, 54], [46, 48]], K, 2); }),
+    hurt: face((p) => { p.path([[51, 32], [58, 36], [51, 40]], K, 2); p.ellipse(32, 52, 3, 2, K); }),
+    beaten: face((p) => { p.path([[50, 38], [55, 34], [60, 38]], K, 2); p.path([[24, 50], [36, 53], [44, 50]], K, 1); p.rect(40, 44, 6, 2, '#ff9fc0'); }),
+  });
+}
+
+// ---------------------------------------------------------------- DUCHESS PURRINGTON (bossy cat)
+{
+  const fur = '#f4f1e4', furD = '#c9c3ae', ear = '#ffb3cf', cush = '#7a4ad1', cushD = '#4a2a8a', tassel = '#ffd84a', gem = '#6ff0ff', ruff = '#ffffff';
+  const cushion = pix();
+  cushion.ellipse(71.5, 94, 56, 10, cush).rect(16, 88, 112, 8, cush);
+  cushion.shade(cush, cushD, (x, y) => y > 96 || (x + y) % 9 === 0);
+  for (const x of [16, 127]) cushion.rect(x - 2, 94, 4, 8, tassel);
+  cushion.outline(WH);
+  const body = pix();
+  body.ellipse(71.5, 70, 32, 24, fur);
+  body.path([[100, 82], [120, 78], [126, 60], [120, 50]], fur, 7);
+  body.ellipse(52, 90, 10, 6, fur).ellipse(91, 90, 10, 6, fur);
+  for (let a = 0; a < 18; a++) { const t = Math.PI * (0.05 + (a / 17) * 0.9); body.ellipse(71.5 + Math.cos(t) * 24, 54 + Math.sin(t) * 6, 5, 4, ruff); }
+  body.shade(fur, furD, (x, y) => (x + y) % 2 === 0 && y > 80);
+  body.outline(K);
+  const head = pix();
+  head.poly([[46, 30], [44, 8], [62, 22]], fur).poly([[97, 30], [99, 8], [81, 22]], fur).poly([[48, 24], [47, 13], [57, 21]], ear).poly([[95, 24], [96, 13], [86, 21]], ear);
+  head.ellipse(71.5, 36, 28, 20, fur).ellipse(50, 42, 8, 6, fur).ellipse(93, 42, 8, 6, fur);
+  head.shade(fur, furD, (x, y) => y > 48 && (x + y) % 2 === 0);
+  head.poly([[68, 42], [75, 42], [71.5, 46]], ear);
+  for (const d of [-1, 1]) for (const k of [0, 3]) head.line(71.5 + d * 9, 46 + k, 71.5 + d * 26, 43 + k * 2, furD);
+  head.outline(K);
+  const tiara = pix();
+  tiara.poly([[58, 18], [62, 8], [66, 14], [71.5, 4], [77, 14], [81, 8], [85, 18]], tassel).ellipse(71.5, 11, 2, 2, gem);
+  tiara.outline(K);
+  save('purrington', {
+    cushion, body, head, tiara,
+    idle: face((p) => { for (const x of [60, 83]) p.ellipse(x, 34, 5, 5, '#7fd6bd').rect(x - 1, 31, 2, 7, K); p.path([[66, 48], [71.5, 50], [77, 48]], K, 1); }),
+    smug: face((p) => { for (const x of [60, 83]) p.ellipse(x, 35, 5, 3, '#7fd6bd').rect(x - 1, 33, 2, 4, K).rect(x - 6, 31, 12, 2, K); p.path([[64, 48], [68, 50], [71.5, 48], [75, 50], [79, 48]], K, 1); }),
+    hurt: face((p) => { ouchEyes(p, [60, 83], 34); p.ellipse(71.5, 50, 3, 2, K); }),
+    beaten: face((p) => { happyEyes(p, [60, 83], 35); p.path([[66, 48], [71.5, 50], [77, 48]], K, 1); blush(p, 48, 90, 41); }),
+  });
+}
+
+// ---------------------------------------------------------------- CHEEKS (vowel-hoarding hamster)
+{
+  const fur = '#f0a860', furD = '#b8702a', white = '#fff4e0', whiteD = '#e0cfae', ear = '#ffb3cf', tile = '#f4e2b0', tileD = '#c9a070';
+  const body = pix();
+  body.ellipse(71.5, 64, 40, 36, fur);
+  body.ellipse(71.5, 74, 30, 26, white);
+  // The famous cheeks, stuffed with letter tiles.
+  body.ellipse(38, 60, 16, 14, white).ellipse(105, 60, 16, 14, white);
+  body.shade(white, whiteD, (x, y) => (x < 50 || x > 93) && (x + y) % 2 === 0);
+  body.ellipse(42, 32, 8, 8, fur).ellipse(101, 32, 8, 8, fur).ellipse(42, 32, 4, 4, ear).ellipse(101, 32, 4, 4, ear);
+  body.ellipse(71.5, 56, 4, 3, ear);
+  body.rect(66, 60, 4, 5, WH).rect(73, 60, 4, 5, WH);
+  body.ellipse(50, 98, 8, 5, ear).ellipse(93, 98, 8, 5, ear);
+  // Holding one tile it hasn't eaten yet: a blank one, so it never spoils a word.
+  body.rect(62, 76, 20, 18, tile).rect(62, 92, 20, 2, tileD).ellipse(58, 84, 5, 4, ear).ellipse(86, 84, 5, 4, ear);
+  body.shade(fur, furD, (x, y) => ((x - 71.5) / 40) ** 2 + ((y - 64) / 36) ** 2 > 0.8 && (x + y) % 2 === 0);
+  body.outline(K);
+  save('cheeks', {
+    body,
+    idle: face((p) => { dotEyes(p, [58, 85], 44, 4, 5); p.rect(52, 52, 5, 2, '#ff9fc0').rect(87, 52, 5, 2, '#ff9fc0'); }),
+    smug: face((p) => { for (const x of [58, 85]) p.ellipse(x, 45, 4, 3, K); p.line(50, 37, 63, 40, K, 2).line(93, 37, 80, 40, K, 2); }),
+    hurt: face((p) => { ouchEyes(p, [58, 85], 44); }),
+    beaten: face((p) => { happyEyes(p, [58, 85], 45); p.rect(50, 52, 6, 2, '#ff9fc0').rect(88, 52, 6, 2, '#ff9fc0'); }),
   });
 }
 

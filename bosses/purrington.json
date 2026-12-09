@@ -1,0 +1,78 @@
+{
+  "name": "DUCHESS PURRINGTON",
+  "title": "Bossiest Cat in the Castle",
+  "accent": "#c9a3f5",
+  "attack": "pen",
+  "attackColor": "#ff9fc0",
+  "voice": 500,
+  "layers": [
+    {
+      "image": "cushion",
+      "motion": "still"
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    },
+    {
+      "image": "tiara",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A fluffy white cat in a tiara sits on a purple cushion.",
+      "* \"I am DUCHESS PURRINGTON. You may bow. ...I said, you may BOW.\"",
+      "* \"Spell the words I command, or no one gets any treats!\""
+    ],
+    "again": [
+      "* \"You again. Well. You may stay. I suppose.\"",
+      "* Duchess Purrington flicks her tail. She is secretly glad.",
+      "* \"Ah. The speller returns. Fetch my cushion. Oh, I'm on it.\""
+    ],
+    "turn": [
+      "* Duchess Purrington licks her paw.",
+      "* \"Take your time. I shall have a nap.\"",
+      "* She knocks a cup off the table. Just because.",
+      "* \"Do you have treats? No? Hmph.\"",
+      "* Duchess Purrington purrs very quietly.",
+      "* \"I am the boss of this castle. And that castle.\""
+    ],
+    "hit": [
+      "* \"MROWR! How rude! How CORRECT!\"",
+      "* Her tiara tips sideways!",
+      "* \"Hmph. Fine. That was good.\"",
+      "* Duchess Purrington's fur puffs up!",
+      "* \"You may have ONE treat for that.\"",
+      "* She falls off her cushion! \"I meant to do that.\""
+    ],
+    "comeback": [
+      "* \"You learned it?! Purrrr... I mean, hmph.\"",
+      "* \"That one came back, and you knew it. Acceptable. Very acceptable.\""
+    ],
+    "miss": [
+      "* SCRATCH! That word goes back on the list for later.",
+      "* \"Not yet. I command that word to return soon.\"",
+      "* She swishes her tail. \"Again soon, speller.\""
+    ],
+    "half": "* \"Half my words are gone! This is most un-cat-like.\"",
+    "last": "* \"One word left. I command you to... be nice to it.\"",
+    "win": [
+      "* Duchess Purrington rolls over. \"Fine! You win! Pet my tummy.\"",
+      "* \"...I shall allow you to be my favorite. Purrrr.\""
+    ],
+    "rest": "* \"Nap time. Wake me if anything interesting happens.\"",
+    "flee": [
+      "* \"Leaving? I did not say you could. ...Fine. Come back soon.\"",
+      "* \"Goodbye. I shall knock things over until you return.\""
+    ]
+  }
+}

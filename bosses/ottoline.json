@@ -1,0 +1,82 @@
+{
+  "name": "OTTOLINE",
+  "title": "Splashiest Otter in the River",
+  "accent": "#6fc6ff",
+  "attack": "bubble",
+  "voice": 560,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "tub",
+      "motion": "still"
+    },
+    {
+      "image": "water",
+      "motion": "still"
+    },
+    {
+      "image": "bubbles",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A bathtub slides in on little gold feet. Something is splashing.",
+      "* \"Hiya! I'm OTTOLINE! I live in this tub. It's the best tub.\"",
+      "* \"Spell my words and I'll pull the plug! That's the deal!\""
+    ],
+    "again": [
+      "* \"You're back! The water is still warm! Mostly!\"",
+      "* Ottoline pops up out of the bubbles. \"Splash time!\"",
+      "* \"Hi again! I saved you a bubble.\""
+    ],
+    "turn": [
+      "* Ottoline floats on her back, very relaxed.",
+      "* \"Take your time! I'm making a bubble beard.\"",
+      "* The rubber duck squeaks. Ottoline squeaks back.",
+      "* Ottoline scrubs behind her ears.",
+      "* \"Blub blub blub. That's otter for good luck.\"",
+      "* A bubble drifts by. Ottoline boops it."
+    ],
+    "hit": [
+      "* \"Glub! That one sank me!\"",
+      "* SPLOOSH! Ottoline goes under!",
+      "* \"Wow! Slippery AND correct!\"",
+      "* Bubbles pop everywhere! Pop! Pop!",
+      "* \"Hey, you spelled that like a pro!\"",
+      "* The rubber duck looks very impressed."
+    ],
+    "comeback": [
+      "* \"You got it this time! Swimming lessons paid off!\"",
+      "* \"That one floated right back and you caught it!\""
+    ],
+    "miss": [
+      "* Big bubbles! That word floats away, but it will drift back soon.",
+      "* \"Whoops, splashy! We'll try that one again.\"",
+      "* Ottoline does a cannonball! Everyone is wet."
+    ],
+    "half": "* \"The tub is half empty! Or half full? I can never tell.\"",
+    "last": "* \"One word left! I can hear the drain gurgling...\"",
+    "win": [
+      "* GLUG GLUG GLUG! The water swirls down the drain!",
+      "* \"That was the BEST bath! Same time tomorrow?\""
+    ],
+    "rest": "* \"Bubble break! Here, have a towel.\"",
+    "flee": [
+      "* \"Okay! I'll keep the water warm for you!\"",
+      "* Ottoline waves a wet paw. \"Bye! Don't forget your duck!\""
+    ]
+  },
+  "attackColors": [
+    "#c8f0fb",
+    "#6fc6ff",
+    "#ffffff"
+  ]
+}

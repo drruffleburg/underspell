@@ -1,0 +1,74 @@
+{
+  "name": "GRUMBLEROCK",
+  "title": "Mountain That Grumbles",
+  "accent": "#b9b6c6",
+  "attack": "rocks",
+  "voice": 110,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "head",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* The ground shakes. A big mossy rock opens one eye.",
+      "* \"Hrrrm. I am GRUMBLEROCK. I have been asleep for a thousand years.\"",
+      "* \"Spell the words carved in my stone... and maybe I'll get more sleep.\""
+    ],
+    "again": [
+      "* \"Hrrm. You again. I was just getting comfy.\"",
+      "* Grumblerock yawns. A pebble falls out.",
+      "* \"Back? Fine. One more round. Then nap.\""
+    ],
+    "turn": [
+      "* Grumblerock grumbles quietly.",
+      "* A small bird lands on his head. He lets it stay.",
+      "* \"Take your time. Rocks are very patient.\"",
+      "* The moss on his head wiggles in the breeze.",
+      "* \"Hrrrm. Hrrrrrrm.\"",
+      "* Grumblerock checks on his flower. Still there. Good."
+    ],
+    "hit": [
+      "* CRACK! A chip flies off!",
+      "* \"Hrrm! That one rattled my pebbles!\"",
+      "* \"Hmph. Not bad. For a small one.\"",
+      "* The whole rock wobbles!",
+      "* \"Ow. My moss.\"",
+      "* \"Rocks do not say 'wow'. ...Wow.\""
+    ],
+    "comeback": [
+      "* \"Hrrm! You tried that one again. Stubborn. Like a rock.\"",
+      "* \"That one rolled around again and you got it. Good.\""
+    ],
+    "miss": [
+      "* RUMBLE RUMBLE! Pebbles fall. That word rolls back for later.",
+      "* \"Hrrm. Not yet. It will roll around again soon.\"",
+      "* Grumblerock stomps. \"Again later!\""
+    ],
+    "half": "* \"Half my stones are gone. I feel... lighter. Hrrm.\"",
+    "last": "* \"One word left. Just one. Then I nap. Hrrm.\"",
+    "win": [
+      "* Grumblerock crumbles into a nice pile of gravel!",
+      "* \"Hrrm... good job. Wake me up next time too.\""
+    ],
+    "rest": "* \"Rest. Rocks are good at resting. Watch me.\"",
+    "flee": [
+      "* \"Leaving? Good. Nap time. Hrrrm...\"",
+      "* \"Come back later. I'll be here. I'm a rock.\""
+    ]
+  },
+  "attackColors": [
+    "#8d8a9c",
+    "#5c596b",
+    "#6fc25a"
+  ]
+}

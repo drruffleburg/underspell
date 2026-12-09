@@ -1,0 +1,74 @@
+{
+  "name": "OLD BARKLEY",
+  "title": "Oldest Grump in the Woods",
+  "accent": "#5fc27a",
+  "attack": "dust",
+  "voice": 100,
+  "layers": [
+    {
+      "image": "trunk",
+      "motion": "still"
+    },
+    {
+      "image": "face",
+      "motion": "still"
+    },
+    {
+      "image": "leaves",
+      "motion": "sway"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* Something big and woody creaks and opens its eyes.",
+      "* \"Eh? Who's there? I'm OLD BARKLEY. Get off my roots.\"",
+      "* \"Spell my words, and maybe I'll stop grumbling. Maybe.\""
+    ],
+    "again": [
+      "* \"You again? Hmph. ...The bird says hello.\"",
+      "* Old Barkley creaks. It might be a smile.",
+      "* \"Back again? Well, don't just stand there. Spell.\""
+    ],
+    "turn": [
+      "* Old Barkley rustles his leaves.",
+      "* \"Take your time. I'm three hundred years old.\"",
+      "* The bird in his nest chirps. He shushes it. Gently.",
+      "* \"In my day, we spelled with acorns.\"",
+      "* A squirrel runs up his trunk. He pretends not to notice.",
+      "* \"Hmph. Mmm. Creak.\""
+    ],
+    "hit": [
+      "* \"Ow! My bark!\"",
+      "* Leaves fall everywhere!",
+      "* \"Hmph. That was... good. Very good.\"",
+      "* An apple bonks him on the head!",
+      "* \"Eh? You spelled that? Well, I'll be.\"",
+      "* Old Barkley creaks loudly!"
+    ],
+    "comeback": [
+      "* \"Eh! You remembered that one! Good memory. Like a tree.\"",
+      "* \"That one came back and you got it. Hmph. Proud of you.\""
+    ],
+    "miss": [
+      "* WHOOSH! Leaves blow around! That word goes back up the tree.",
+      "* \"Not quite. It'll come back around, like spring.\"",
+      "* Old Barkley shakes his branches. \"Again soon!\""
+    ],
+    "half": "* \"Half my leaves are gone! It's like autumn in here!\"",
+    "last": "* \"Only one word left, like an old acorn. Eh. Go ahead.\"",
+    "win": [
+      "* All of Old Barkley's leaves fall. He smiles a creaky smile.",
+      "* \"Hmph. Good job. Come back in spring. ...Or tomorrow. Either way.\""
+    ],
+    "rest": "* \"Sit in my shade a while. It's nice here.\"",
+    "flee": [
+      "* \"Leaving? Good. Quiet time. ...Come back soon, though.\"",
+      "* \"Off you go. I'll be right here. Trees don't move.\""
+    ]
+  },
+  "attackColors": [
+    "#5fc27a",
+    "#ffd84a",
+    "#ff9a5c"
+  ]
+}

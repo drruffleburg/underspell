@@ -1,0 +1,70 @@
+{
+  "name": "CHEEKS",
+  "title": "Hoarder of Vowels",
+  "accent": "#f0a860",
+  "attack": "dust",
+  "voice": 680,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A round hamster rolls in. Its cheeks are VERY full.",
+      "* \"Hmmf! Mmf mmf! I mean... hi! I'm CHEEKS! I hoard vowels!\"",
+      "* \"I stuffed all the a, e, i, o and u in my cheeks! Spell to get them back!\""
+    ],
+    "again": [
+      "* \"Mmf! You're back! My cheeks are full again!\"",
+      "* Cheeks waves a tiny paw. \"Hi hi hi!\"",
+      "* \"Welcome back! I saved some vowels just for you!\""
+    ],
+    "turn": [
+      "* Cheeks runs in a tiny circle.",
+      "* \"Mmf. Take your time. I'm snacking.\"",
+      "* Cheeks pats her cheeks. Still full.",
+      "* \"Do you want a sunflower seed? No? More for me!\"",
+      "* Cheeks yawns a big yawn. Nothing falls out. Phew.",
+      "* \"I keep my vowels safe and warm in here.\""
+    ],
+    "hit": [
+      "* \"PTOO!\" A vowel pops out of her cheek!",
+      "* \"Hey! That was my favorite one!\"",
+      "* Her cheeks get a little smaller!",
+      "* \"Mmf! Wow! Nice spelling!\"",
+      "* Cheeks squeaks in surprise!",
+      "* \"You found the one I hid in the back!\""
+    ],
+    "comeback": [
+      "* \"You remembered! Mmf! That was a good hiding spot, too!\"",
+      "* \"That one came back and you got it! Wow!\""
+    ],
+    "miss": [
+      "* Sunflower seeds everywhere! That word goes back in her cheeks.",
+      "* \"Mmf! Still in my cheeks! We'll try it again soon.\"",
+      "* Cheeks stuffs it back in. \"Again soon!\""
+    ],
+    "half": "* \"My cheeks are half empty! I look so skinny!\"",
+    "last": "* \"One vowel left in my cheek... it's nice and cozy in there.\"",
+    "win": [
+      "* \"PTOOO!\" All the vowels pop out! Cheeks is just a little hamster now.",
+      "* \"You win! You can have all the vowels! I'll eat seeds instead.\""
+    ],
+    "rest": "* \"Snack break! Want a seed?\"",
+    "flee": [
+      "* \"Bye! I'll keep your vowels warm!\"",
+      "* Cheeks rolls away. \"Come back soon! Mmf!\""
+    ]
+  },
+  "attackColors": [
+    "#f4e2b0",
+    "#c9a070",
+    "#ffffff"
+  ]
+}
