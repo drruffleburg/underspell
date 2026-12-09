@@ -1,0 +1,70 @@
+{
+  "name": "LANTERNA",
+  "title": "Lamp of the Night Sky",
+  "accent": "#c9a3f5",
+  "attack": "zap",
+  "attackColor": "#fff1a0",
+  "voice": 620,
+  "layers": [
+    {
+      "image": "tentacles",
+      "motion": "sway"
+    },
+    {
+      "image": "dome",
+      "motion": "float"
+    },
+    {
+      "image": "face",
+      "motion": "float"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A jellyfish floats down from the night sky, glowing softly.",
+      "* \"Hello, little light. I am LANTERNA. I light up the dark.\"",
+      "* \"Spell my words, and my glow will fade. Let's begin.\""
+    ],
+    "again": [
+      "* \"You came back to see me. My glow is brighter already.\"",
+      "* Lanterna drifts down slowly. \"Hello again, little light.\"",
+      "* \"Welcome back. The stars said you would come.\""
+    ],
+    "turn": [
+      "* Lanterna drifts gently in the air.",
+      "* \"Take your time. The night is very long.\"",
+      "* Her tentacles sway like seaweed.",
+      "* \"Do you see that star? It's my cousin.\"",
+      "* Lanterna glows a little brighter, then dimmer.",
+      "* \"Shhh. Listen. The stars are humming.\""
+    ],
+    "hit": [
+      "* ZZT! Lanterna's glow flickers!",
+      "* \"Oh! That one was bright!\"",
+      "* \"What a shining spelling!\"",
+      "* Sparkles fall from her tentacles!",
+      "* \"You glow brighter than me!\"",
+      "* Lanterna spins around in surprise!"
+    ],
+    "comeback": [
+      "* \"You found that one in the dark! Wonderful.\"",
+      "* \"That word came back, and you shone right through it.\""
+    ],
+    "miss": [
+      "* ZAP! A little spark! That word floats back up for later.",
+      "* \"That one drifts away for now. It will float back soon.\"",
+      "* Lanterna crackles softly. \"Try again soon.\""
+    ],
+    "half": "* \"My light is half gone. It's getting cozy and dim.\"",
+    "last": "* \"One word left. My glow is almost out.\"",
+    "win": [
+      "* Lanterna's glow fades into a gentle twinkle.",
+      "* \"Thank you, little light. Now I can rest among the stars.\""
+    ],
+    "rest": "* \"Rest a while. I'll keep the dark away.\"",
+    "flee": [
+      "* \"Goodnight, little light. I'll be glowing here.\"",
+      "* \"Go on. The stars will still be here.\""
+    ]
+  }
+}

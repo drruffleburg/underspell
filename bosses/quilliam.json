@@ -1,0 +1,70 @@
+{
+  "name": "QUILLIAM",
+  "title": "Point Guard of the Pencil Cup",
+  "accent": "#ffd23f",
+  "attack": "pen",
+  "attackColor": "#ffd23f",
+  "voice": 380,
+  "layers": [
+    {
+      "image": "quills",
+      "motion": "bobLate"
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A porcupine waddles in. His quills are all colored pencils.",
+      "* \"Name's QUILLIAM. I'm sharp. Get it? Because of the pencils.\"",
+      "* \"Spell it right, and I'll lose a pencil. Let's do this.\""
+    ],
+    "again": [
+      "* \"You're back! I sharpened all my quills for you.\"",
+      "* Quilliam rattles his pencils. \"Ready when you are!\"",
+      "* \"Oh hey! Back for another round?\""
+    ],
+    "turn": [
+      "* Quilliam sharpens a quill. Scritch scritch.",
+      "* \"No rush. I'm doodling.\"",
+      "* Quilliam draws a little cat on the floor.",
+      "* \"Did you know I have 31 colors? I only like 30.\"",
+      "* Quilliam chews on an eraser. Don't tell anyone.",
+      "* \"Take your time. Good spellers think first.\""
+    ],
+    "hit": [
+      "* \"Yowch! That was pointed!\"",
+      "* A pencil pops off his back!",
+      "* \"Hey! Who erased my favorite quill?\"",
+      "* \"Oof! You're sharper than me!\"",
+      "* Quilliam rolls up in a ball. Then unrolls. \"Nice one.\"",
+      "* \"That was a gold-star spelling!\""
+    ],
+    "comeback": [
+      "* \"You remembered! I should have used a pen!\"",
+      "* \"That one came back and you nailed it! Ugh! Good job!\""
+    ],
+    "miss": [
+      "* SCRIBBLE! That word gets scribbled back on the list for later.",
+      "* \"Close! That one gets one more try soon.\"",
+      "* Quilliam doodles a big swirly. \"It'll be back!\""
+    ],
+    "half": "* \"Half my pencils are gone! I only have the boring colors left.\"",
+    "last": "* \"One pencil left... and it's my favorite. Please?\"",
+    "win": [
+      "* All the pencils clatter to the floor! Quilliam is just fluff now!",
+      "* \"Okay, okay. You're the sharpest one here. I'm proud of you.\""
+    ],
+    "rest": "* \"Pencils down! Quick break.\"",
+    "flee": [
+      "* \"Leaving? I'll keep the pencils sharp.\"",
+      "* \"See ya! Practice makes pointy!\""
+    ]
+  }
+}

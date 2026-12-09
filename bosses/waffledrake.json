@@ -1,0 +1,75 @@
+{
+  "name": "WAFFLEDRAKE",
+  "title": "Breakfast Dragon",
+  "accent": "#f0b45a",
+  "attack": "ink",
+  "attackColor": "#c9641a",
+  "voice": 200,
+  "layers": [
+    {
+      "image": "wing",
+      "motion": "flap"
+    },
+    {
+      "image": "wing",
+      "motion": "flap",
+      "mirror": true
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A waffle with wings flies in. It smells like breakfast.",
+      "* \"RAWR! I am WAFFLEDRAKE! I breathe hot, sticky syrup!\"",
+      "* \"Spell my words, or I will make you... a delicious breakfast. RAWR!\""
+    ],
+    "again": [
+      "* \"RAWR! You're back! I buttered myself for the occasion.\"",
+      "* Waffledrake flaps in a circle. \"Breakfast time again!\"",
+      "* \"Good morning! Even if it is not morning!\""
+    ],
+    "turn": [
+      "* Waffledrake flaps his little pink wings.",
+      "* \"Take your time. I'm toasting.\"",
+      "* A blueberry rolls off his head.",
+      "* \"Do you like pancakes? We do NOT talk about pancakes.\"",
+      "* Waffledrake drips a little syrup. Oops.",
+      "* \"RAWR. That's dragon for 'good luck.'\""
+    ],
+    "hit": [
+      "* \"RAWR! That one burned!\"",
+      "* A square of waffle cracks off!",
+      "* \"Whoa! Crispy spelling!\"",
+      "* Waffledrake flips upside down!",
+      "* \"My butter! It's melting from shock!\"",
+      "* \"Hey! That was my favorite square!\""
+    ],
+    "comeback": [
+      "* \"You remembered! RAWR! Good job!\"",
+      "* \"That one came back, and you toasted it!\""
+    ],
+    "miss": [
+      "* SPLORP! Syrup everywhere! That word goes back on the plate for later.",
+      "* \"RAWR! A sticky one! We'll do it again soon.\"",
+      "* Waffledrake breathes a big syrup cloud. \"Again later!\""
+    ],
+    "half": "* \"Half my squares are gone! I'm more of a waffle snack now!\"",
+    "last": "* \"One square left. It's the one with the most syrup.\"",
+    "win": [
+      "* Waffledrake falls flat on a plate. \"...I am breakfast now.\"",
+      "* \"That was the best battle ever. RAWR. Gently.\""
+    ],
+    "rest": "* \"Breakfast break! Have some juice.\"",
+    "flee": [
+      "* \"RAWR! Come back for second breakfast!\"",
+      "* \"Bye! I'll stay warm in the toaster.\""
+    ]
+  }
+}

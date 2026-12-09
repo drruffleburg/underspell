@@ -19,7 +19,7 @@ Each tower is a file in `towers/`, for example `towers/k1.json`. A tower is a li
 
 - **A skill floor** has a `tip` (shown on a card before the battle) and `words`, written like a weekly list: `"word | sentence"`. Each battle also mixes in `reviewWords` (default 2) from floors below.
 - **A review floor** has `review` (the floor ids to mix, or `"all"`) and a `count`.
-- `boss` is a file name from `bosses/`. A floor can have its own `intro` lines.
+- `boss` is a file name from `bosses/`. A floor can have its own `intro` lines. There are 30 bosses, so a tower of up to 30 floors can give every floor its own.
 
 `npm run audio` checks every list and tower before recording: each sentence must use its word exactly, and must not show any other word from the same floor. Only new or changed words get recorded.
 
@@ -30,7 +30,7 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 | Setting | Meaning |
 | --- | --- |
 | `list` | `"newest"`, or a list name such as `"2026-12-07"` |
-| `boss` | `mothew`, `blotch` or `grammaw` |
+| `boss` | Any file name from `bosses/`, such as `mothew`, `blotch` or `grammaw` |
 | `rules` | `classic` or `repair` (explained in `src/engine/battle.js`) |
 | `hearts` | Starting hearts |
 | `requeueAfter` | A missed word returns after this many others, `[min, max]` |
@@ -51,6 +51,6 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 | `scripts/` | Local server, audio, art generator, balance simulator |
 
 Other commands: `npm test`, `npm run simulate` (win-rate estimates), `npm run voices` (voice samples).
-`npm run sprites` redraws the boss art and **overwrites** any hand edits to the PNGs.
+`npm run sprites` redraws the boss art and **overwrites** any hand edits to the PNGs. `npm run sprites -- cheeks dollop` redraws only those bosses.
 
 The font is VT323 (SIL Open Font License, in `assets/fonts/`).
