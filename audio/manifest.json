@@ -163,7 +163,7 @@
         {
           "id": "short-i",
           "name": "Short i",
-          "boss": "snailbert",
+          "boss": "oinkley",
           "tip": "Short i sounds like the start of itch: i, i, itch.",
           "words": [
             {
@@ -219,7 +219,7 @@
         {
           "id": "short-o",
           "name": "Short o",
-          "boss": "snailbert",
+          "boss": "ottoline",
           "tip": "Short o sounds like the start of octopus: o, o, octopus.",
           "words": [
             {
@@ -287,7 +287,7 @@
         {
           "id": "short-u",
           "name": "Short u",
-          "boss": "snailbert",
+          "boss": "drizzelda",
           "tip": "Short u sounds like the start of up: u, u, up.",
           "words": [
             {
@@ -343,7 +343,7 @@
         {
           "id": "short-e",
           "name": "Short e",
-          "boss": "snailbert",
+          "boss": "loomina",
           "tip": "Short e sounds like the start of egg: e, e, egg. Careful: it is easy to mix up with short i.",
           "words": [
             {
@@ -455,7 +455,7 @@
         {
           "id": "review-short",
           "name": "Review: all short vowels",
-          "boss": "mothew",
+          "boss": "cheeks",
           "review": [
             "short-a",
             "short-i",
@@ -525,7 +525,7 @@
         {
           "id": "ch-th-wh",
           "name": "ch, th and wh",
-          "boss": "sharkles",
+          "boss": "mustachio",
           "tip": "More letter teams: ch as in chip, th as in thumb, wh as in whale.",
           "words": [
             {
@@ -581,7 +581,7 @@
         {
           "id": "ck-qu",
           "name": "ck and qu",
-          "boss": "sharkles",
+          "boss": "quilliam",
           "tip": "Right after a short vowel, the k sound is spelled ck: duck, sock. And q always brings u along: qu.",
           "words": [
             {
@@ -693,7 +693,7 @@
         {
           "id": "review-digraphs",
           "name": "Review: letter teams",
-          "boss": "blotch",
+          "boss": "grumblerock",
           "review": [
             "sh",
             "ch-th-wh",
@@ -762,7 +762,7 @@
         {
           "id": "blends-r",
           "name": "Blends with r",
-          "boss": "blendo",
+          "boss": "gumble",
           "tip": "r blends: f-r, frog. d-r, drum. Say each sound slowly.",
           "words": [
             {
@@ -818,7 +818,7 @@
         {
           "id": "blends-end",
           "name": "Blends at the end",
-          "boss": "blendo",
+          "boss": "crumblewick",
           "tip": "Some blends come at the end of a word: ha-nd, te-nt, ju-mp.",
           "words": [
             {
@@ -874,7 +874,7 @@
         {
           "id": "ng-nk",
           "name": "ng and nk",
-          "boss": "buzzwell",
+          "boss": "cactilda",
           "tip": "ng sounds like the end of ring. nk sounds like the end of pink.",
           "words": [
             {
@@ -930,7 +930,7 @@
         {
           "id": "heart-2",
           "name": "Heart words 2",
-          "boss": "grammaw",
+          "boss": "hootenberg",
           "tip": "More heart words. They break the rules, so learn each one by heart.",
           "words": [
             {
@@ -986,7 +986,7 @@
         {
           "id": "review-blends",
           "name": "Review: blends",
-          "boss": "mothew",
+          "boss": "waffledrake",
           "review": [
             "blends-ls",
             "blends-r",
@@ -999,7 +999,7 @@
         {
           "id": "plurals",
           "name": "Adding -s and -es",
-          "boss": "yesterbot",
+          "boss": "mouserton",
           "tip": "More than one? Add -s. If the word ends in s, x, sh or ch, add -es: boxes, dishes.",
           "words": [
             {
@@ -1055,7 +1055,7 @@
         {
           "id": "ing",
           "name": "Adding -ing",
-          "boss": "yesterbot",
+          "boss": "boingo",
           "tip": "Add -ing to show something is happening right now: jump, jumping.",
           "words": [
             {
@@ -1223,7 +1223,7 @@
         {
           "id": "i-e",
           "name": "Silent e: i_e",
-          "boss": "edna",
+          "boss": "lanterna",
           "tip": "Silent e works on i too: kit becomes kite.",
           "words": [
             {
@@ -1279,7 +1279,7 @@
         {
           "id": "o-e-u-e",
           "name": "Silent e: o_e and u_e",
-          "boss": "edna",
+          "boss": "dollop",
           "tip": "Silent e works on o and u as well: hop becomes hope, cub becomes cube.",
           "words": [
             {
@@ -1335,7 +1335,7 @@
         {
           "id": "ee-ea",
           "name": "ee and ea",
-          "boss": "buzzwell",
+          "boss": "barkley",
           "tip": "ee and ea both say long e, as in bee. You have to learn which one each word uses.",
           "words": [
             {
@@ -1391,7 +1391,7 @@
         {
           "id": "ai-ay",
           "name": "ai and ay",
-          "boss": "snailbert",
+          "boss": "huego",
           "tip": "ai and ay both say long a. ai goes in the middle of a word, ay goes at the end.",
           "words": [
             {
@@ -1503,7 +1503,7 @@
         {
           "id": "bossy-r",
           "name": "Bossy r",
-          "boss": "arrgyle",
+          "boss": "purrington",
           "tip": "When r comes after a vowel, r is the boss: ar as in car, or as in fork. er, ir and ur all sound the same: her, bird, turn.",
           "words": [
             {

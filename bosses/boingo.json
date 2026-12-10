@@ -1,0 +1,74 @@
+{
+  "name": "BOINGO",
+  "title": "Champion of the Big Bounce",
+  "accent": "#e0955a",
+  "attack": "rocks",
+  "voice": 480,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "hop"
+    },
+    {
+      "image": "head",
+      "motion": "hop"
+    },
+    {
+      "image": "face",
+      "motion": "hop"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* BOING! BOING! A kangaroo in a headband bounces in.",
+      "* \"Hiya! I'm BOINGO! I never stop bouncing! Ever!\"",
+      "* \"Spell my words and I'll finally sit down! Ready? BOING!\""
+    ],
+    "again": [
+      "* \"BOING! You're back! Let's bounce!\"",
+      "* Boingo hops in a happy circle.",
+      "* \"Hey hey! Ready for round two? BOING!\""
+    ],
+    "turn": [
+      "* Boingo bounces. And bounces. And bounces.",
+      "* \"Take your time! I'll keep hopping.\"",
+      "* The little one in Boingo's pouch waves at you.",
+      "* Boingo does a jumping jack. With a jump.",
+      "* \"Bouncing is great for thinking! Try it!\"",
+      "* Boingo stretches before her next bounce."
+    ],
+    "hit": [
+      "* \"WHOA! That knocked my bounce right out!\"",
+      "* Boingo trips over her own tail!",
+      "* \"Wow! Big jump! Big spell!\"",
+      "* \"That one hopped right out of my pouch!\"",
+      "* Boingo bonks her head on the ceiling!",
+      "* The little one in the pouch claps!"
+    ],
+    "comeback": [
+      "* \"You jumped right back and got it! BOING!\"",
+      "* \"That one bounced back and you caught it!\""
+    ],
+    "miss": [
+      "* THUMP! A big stomp! That word bounces back for later.",
+      "* \"Bounce back! That one comes around again soon.\"",
+      "* Boingo hops away with the word. \"It'll be back!\""
+    ],
+    "half": "* \"Half my bounces are gone! I'm only hopping a little now!\"",
+    "last": "* \"One more word... I'm running out of boing!\"",
+    "win": [
+      "* Boingo flops down on her tail. \"Phew! I'm all bounced out!\"",
+      "* \"You win! Want a ride in my pouch? Just kidding! Maybe.\""
+    ],
+    "rest": "* \"Water break! Even bouncers need water.\"",
+    "flee": [
+      "* \"BOING! See you next time!\"",
+      "* Boingo bounces out the door. \"Come back soon!\""
+    ]
+  },
+  "attackColors": [
+    "#e0955a",
+    "#ffd8b0",
+    "#7fd6bd"
+  ]
+}

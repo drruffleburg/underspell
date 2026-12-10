@@ -1,0 +1,74 @@
+{
+  "name": "DOLLOP",
+  "title": "The Scoop of Doom",
+  "accent": "#9ff0c8",
+  "attack": "ink",
+  "attackColor": "#9ff0c8",
+  "voice": 540,
+  "layers": [
+    {
+      "image": "cone",
+      "motion": "still"
+    },
+    {
+      "image": "scoops",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "cherry",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A giant ice cream cone slides in. It's a little bit melty.",
+      "* \"Hey there! I'm DOLLOP! Two scoops of pure DOOM!\"",
+      "* \"Spell my words before I melt! Wait, that's bad for me. Never mind!\""
+    ],
+    "again": [
+      "* \"You're back! Quick, before I melt!\"",
+      "* Dollop's cherry bounces. \"Hiiii!\"",
+      "* \"Welcome back! Same flavors as always!\""
+    ],
+    "turn": [
+      "* Dollop drips a little.",
+      "* \"Take your time! Just not TOO much time. Melting.\"",
+      "* Dollop counts her sprinkles.",
+      "* \"Mint or strawberry? I'm BOTH! Lucky me.\"",
+      "* Her cherry wobbles.",
+      "* \"Brr! I love a chilly day.\""
+    ],
+    "hit": [
+      "* \"Brain freeze! BRAIN FREEZE!\"",
+      "* A big scoop wobbles!",
+      "* \"Sprinkles! You knocked off my sprinkles!\"",
+      "* \"Ooh, that was a cool one!\"",
+      "* Dollop's cherry pops up in the air!",
+      "* \"Sweet spelling!\""
+    ],
+    "comeback": [
+      "* \"You got that one this time! Sweet!\"",
+      "* \"That one came back, and you scooped it up!\""
+    ],
+    "miss": [
+      "* DRIP DROP! Ice cream splats! That word goes back in the freezer.",
+      "* \"A sticky one! We'll try it again soon.\"",
+      "* Dollop drips on the floor. \"Oops! Again soon!\""
+    ],
+    "half": "* \"I'm half melted! I'm more of a milkshake now!\"",
+    "last": "* \"One scoop left... and it's melting fast!\"",
+    "win": [
+      "* Dollop melts into a big happy puddle!",
+      "* \"You win! I'm a milkshake now! Want a straw?\""
+    ],
+    "rest": "* \"Cool down time! Have a napkin.\"",
+    "flee": [
+      "* \"Bye! I'll go chill in the freezer!\"",
+      "* \"See you later! Stay cool!\""
+    ]
+  }
+}

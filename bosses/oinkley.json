@@ -1,0 +1,74 @@
+{
+  "name": "JUDGE OINKLEY",
+  "title": "Honorable Judge of Mud",
+  "accent": "#ffb3c8",
+  "attack": "ink",
+  "attackColor": "#8a5a3c",
+  "voice": 190,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "head",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "gavel",
+      "motion": "sway"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A judge in curly white hair bangs a tiny wooden hammer. Oink.",
+      "* \"ORDER! ORDER IN THE COURT! I am JUDGE OINKLEY.\"",
+      "* \"You stand accused of... being able to spell. Prove it!\""
+    ],
+    "again": [
+      "* \"The court is back in session! All rise! Or don't. Sitting is fine.\"",
+      "* Judge Oinkley straightens his wig. It flops right back.",
+      "* \"Ah, the defendant returns. Let the spelling begin!\""
+    ],
+    "turn": [
+      "* Judge Oinkley reads a very long scroll.",
+      "* \"Take your time. The court is in no hurry.\"",
+      "* The wig slides over one eye. He pretends it didn't.",
+      "* Judge Oinkley snacks on a turnip. Very official.",
+      "* \"Hmm. Hmmmm. Yes. Indeed. Carry on.\"",
+      "* He taps the hammer softly. Tap. Tap."
+    ],
+    "hit": [
+      "* \"OBJECTION! ...Overruled. By me. Ow.\"",
+      "* Judge Oinkley's wig flies off!",
+      "* \"The court finds that spelling CORRECT!\"",
+      "* \"Hmph! Evidence accepted!\"",
+      "* He bangs the hammer on his own toe!",
+      "* \"Case closed! Well, that one is.\""
+    ],
+    "comeback": [
+      "* \"The court remembers that one! And now it's SOLVED!\"",
+      "* \"You came back and cracked the case! Most impressive.\""
+    ],
+    "miss": [
+      "* SPLAT! A mud puddle! That word goes back on the list for later.",
+      "* \"The court will hear that one again soon. No rush.\"",
+      "* Judge Oinkley stamps a muddy hoof. \"Next time!\""
+    ],
+    "half": "* \"Half my cases are closed?! I may need a bigger hammer.\"",
+    "last": "* \"One case left. The whole court is holding its breath. Oink.\"",
+    "win": [
+      "* \"The court rules... in YOUR favor! Case DISMISSED!\"",
+      "* Judge Oinkley tosses his wig in the air. \"Hooray for justice!\""
+    ],
+    "rest": "* \"The court takes a short recess. Juice box?\"",
+    "flee": [
+      "* \"Court is adjourned! Come back any time.\"",
+      "* \"The court will save your seat. It's the comfy one.\""
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "GUMBLE",
+  "title": "Chewer of Sounds",
+  "accent": "#ff4d5e",
+  "attack": "bubble",
+  "voice": 330,
+  "layers": [
+    {
+      "image": "base",
+      "motion": "still"
+    },
+    {
+      "image": "globe",
+      "motion": "squash"
+    },
+    {
+      "image": "face",
+      "motion": "squash"
+    },
+    {
+      "image": "cap",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A gumball machine rolls in. Its knob clicks all by itself.",
+      "* \"Hiii! I'm GUMBLE! Every gumball in me has a word inside!\"",
+      "* \"Spell the word, and you get the gumball! Ready? Chomp chomp!\""
+    ],
+    "again": [
+      "* \"You came back! I polished my glass!\"",
+      "* Gumble rattles happily. Clickety-clack!",
+      "* \"Welcome back! Insert one smile, please.\""
+    ],
+    "turn": [
+      "* Gumble rattles a little.",
+      "* \"No rush! I'm chewing.\"",
+      "* A gumball rolls around and around inside.",
+      "* Gumble blows a bubble. It pops. He looks surprised.",
+      "* \"Which flavor is the best? Trick question! All of them!\"",
+      "* Gumble hums a jingly tune."
+    ],
+    "hit": [
+      "* CLUNK! A gumball drops out!",
+      "* \"Hey! That was a cherry one!\"",
+      "* Gumble's glass rattles!",
+      "* \"Ooh, nice turn of the knob!\"",
+      "* \"Ding ding ding! A winner!\"",
+      "* POP! A big pink bubble bursts!"
+    ],
+    "comeback": [
+      "* \"You got it this time! I knew you would!\"",
+      "* \"That gumball came back and you caught it!\""
+    ],
+    "miss": [
+      "* BUBBLES! That gumball rolls back into the machine for later.",
+      "* \"Sticky one! We'll try it again soon.\"",
+      "* Gumble blows a giant bubble. \"It'll come back around!\""
+    ],
+    "half": "* \"I'm half empty! I can see my own bottom!\"",
+    "last": "* \"Last gumball... it's a blue one. My favorite.\"",
+    "win": [
+      "* Every gumball spills out! A rainbow on the floor!",
+      "* \"Wow! You got ALL of them! Don't eat them all at once!\""
+    ],
+    "rest": "* \"Gum break! Chew slowly.\"",
+    "flee": [
+      "* \"Bye! I'll refill while you're gone!\"",
+      "* \"Come back soon! I'll save you a green one.\""
+    ]
+  },
+  "attackColors": [
+    "#ff7fae",
+    "#ffd23f",
+    "#7fd6bd",
+    "#6f97ff"
+  ]
+}
