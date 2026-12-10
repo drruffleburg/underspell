@@ -2,6 +2,976 @@
   "voice": "system",
   "lists": [
     {
+      "id": "week-01",
+      "week": 1,
+      "boss": "blotch",
+      "words": [
+        {
+          "word": "anthem",
+          "audio": "audio/week-01/01.m4a",
+          "sentence": "We stood up for the national anthem.",
+          "sentenceAudio": "audio/week-01/01-sentence.m4a"
+        },
+        {
+          "word": "ballot",
+          "audio": "audio/week-01/02.m4a",
+          "sentence": "Each voter fills out a ballot.",
+          "sentenceAudio": "audio/week-01/02-sentence.m4a"
+        },
+        {
+          "word": "basket",
+          "audio": "audio/week-01/03.m4a",
+          "sentence": "Put the apples in the basket.",
+          "sentenceAudio": "audio/week-01/03-sentence.m4a"
+        },
+        {
+          "word": "cactus",
+          "audio": "audio/week-01/04.m4a",
+          "sentence": "Don't touch the spiky cactus.",
+          "sentenceAudio": "audio/week-01/04-sentence.m4a"
+        },
+        {
+          "word": "canyon",
+          "audio": "audio/week-01/05.m4a",
+          "sentence": "The river carved a deep canyon.",
+          "sentenceAudio": "audio/week-01/05-sentence.m4a"
+        },
+        {
+          "word": "gallon",
+          "audio": "audio/week-01/06.m4a",
+          "sentence": "We bought a gallon of milk.",
+          "sentenceAudio": "audio/week-01/06-sentence.m4a"
+        },
+        {
+          "word": "handsome",
+          "audio": "audio/week-01/07.m4a",
+          "sentence": "The prince was tall and handsome.",
+          "sentenceAudio": "audio/week-01/07-sentence.m4a"
+        },
+        {
+          "word": "happen",
+          "audio": "audio/week-01/08.m4a",
+          "sentence": "What will happen next in the story?",
+          "sentenceAudio": "audio/week-01/08-sentence.m4a"
+        },
+        {
+          "word": "magnet",
+          "audio": "audio/week-01/09.m4a",
+          "sentence": "The magnet stuck to the fridge.",
+          "sentenceAudio": "audio/week-01/09-sentence.m4a"
+        },
+        {
+          "word": "planet",
+          "audio": "audio/week-01/10.m4a",
+          "sentence": "Mars is the red planet.",
+          "sentenceAudio": "audio/week-01/10-sentence.m4a"
+        },
+        {
+          "word": "rabbit",
+          "audio": "audio/week-01/11.m4a",
+          "sentence": "The rabbit hopped across the yard.",
+          "sentenceAudio": "audio/week-01/11-sentence.m4a"
+        },
+        {
+          "word": "random",
+          "audio": "audio/week-01/12.m4a",
+          "sentence": "She picked a random card from the deck.",
+          "sentenceAudio": "audio/week-01/12-sentence.m4a"
+        },
+        {
+          "word": "salad",
+          "audio": "audio/week-01/13.m4a",
+          "sentence": "I had a salad with my lunch.",
+          "sentenceAudio": "audio/week-01/13-sentence.m4a"
+        },
+        {
+          "word": "tablet",
+          "audio": "audio/week-01/14.m4a",
+          "sentence": "I read a book on my tablet.",
+          "sentenceAudio": "audio/week-01/14-sentence.m4a"
+        },
+        {
+          "word": "talon",
+          "audio": "audio/week-01/15.m4a",
+          "sentence": "The eagle grabbed the fish with one sharp talon.",
+          "sentenceAudio": "audio/week-01/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-02",
+      "week": 2,
+      "boss": "gumble",
+      "words": [
+        {
+          "word": "chicken",
+          "audio": "audio/week-02/01.m4a",
+          "sentence": "We had chicken and rice for dinner.",
+          "sentenceAudio": "audio/week-02/01-sentence.m4a"
+        },
+        {
+          "word": "children",
+          "audio": "audio/week-02/02.m4a",
+          "sentence": "The children played on the swings.",
+          "sentenceAudio": "audio/week-02/02-sentence.m4a"
+        },
+        {
+          "word": "distant",
+          "audio": "audio/week-02/03.m4a",
+          "sentence": "We could hear distant thunder.",
+          "sentenceAudio": "audio/week-02/03-sentence.m4a"
+        },
+        {
+          "word": "instant",
+          "audio": "audio/week-02/04.m4a",
+          "sentence": "The lights came on in an instant.",
+          "sentenceAudio": "audio/week-02/04-sentence.m4a"
+        },
+        {
+          "word": "limit",
+          "audio": "audio/week-02/05.m4a",
+          "sentence": "The speed limit here is thirty.",
+          "sentenceAudio": "audio/week-02/05-sentence.m4a"
+        },
+        {
+          "word": "linen",
+          "audio": "audio/week-02/06.m4a",
+          "sentence": "Mom set the table with a white linen cloth.",
+          "sentenceAudio": "audio/week-02/06-sentence.m4a"
+        },
+        {
+          "word": "liquid",
+          "audio": "audio/week-02/07.m4a",
+          "sentence": "Water is a liquid.",
+          "sentenceAudio": "audio/week-02/07-sentence.m4a"
+        },
+        {
+          "word": "mitten",
+          "audio": "audio/week-02/08.m4a",
+          "sentence": "I lost one mitten in the snow.",
+          "sentenceAudio": "audio/week-02/08-sentence.m4a"
+        },
+        {
+          "word": "Pilgrim",
+          "audio": "audio/week-02/09.m4a",
+          "sentence": "The Pilgrim ships sailed across the ocean.",
+          "sentenceAudio": "audio/week-02/09-sentence.m4a"
+        },
+        {
+          "word": "prison",
+          "audio": "audio/week-02/10.m4a",
+          "sentence": "The robber was sent to prison.",
+          "sentenceAudio": "audio/week-02/10-sentence.m4a"
+        },
+        {
+          "word": "ribbon",
+          "audio": "audio/week-02/11.m4a",
+          "sentence": "She tied a ribbon in her hair.",
+          "sentenceAudio": "audio/week-02/11-sentence.m4a"
+        },
+        {
+          "word": "skillet",
+          "audio": "audio/week-02/12.m4a",
+          "sentence": "Dad cooked eggs in a skillet.",
+          "sentenceAudio": "audio/week-02/12-sentence.m4a"
+        },
+        {
+          "word": "timid",
+          "audio": "audio/week-02/13.m4a",
+          "sentence": "The timid kitten hid under the bed.",
+          "sentenceAudio": "audio/week-02/13-sentence.m4a"
+        },
+        {
+          "word": "visit",
+          "audio": "audio/week-02/14.m4a",
+          "sentence": "We will visit Grandma this weekend.",
+          "sentenceAudio": "audio/week-02/14-sentence.m4a"
+        },
+        {
+          "word": "wisdom",
+          "audio": "audio/week-02/15.m4a",
+          "sentence": "The old owl was full of wisdom.",
+          "sentenceAudio": "audio/week-02/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-03",
+      "week": 3,
+      "boss": "edna",
+      "words": [
+        {
+          "word": "breakfast",
+          "audio": "audio/week-03/01.m4a",
+          "sentence": "I eat cereal for breakfast.",
+          "sentenceAudio": "audio/week-03/01-sentence.m4a"
+        },
+        {
+          "word": "expense",
+          "audio": "audio/week-03/02.m4a",
+          "sentence": "A new bike is a big expense.",
+          "sentenceAudio": "audio/week-03/02-sentence.m4a"
+        },
+        {
+          "word": "friendly",
+          "audio": "audio/week-03/03.m4a",
+          "sentence": "Our new neighbor is very friendly.",
+          "sentenceAudio": "audio/week-03/03-sentence.m4a"
+        },
+        {
+          "word": "healthy",
+          "audio": "audio/week-03/04.m4a",
+          "sentence": "Eating fruit keeps you healthy.",
+          "sentenceAudio": "audio/week-03/04-sentence.m4a"
+        },
+        {
+          "word": "heaven",
+          "audio": "audio/week-03/05.m4a",
+          "sentence": "This chocolate cake tastes like heaven.",
+          "sentenceAudio": "audio/week-03/05-sentence.m4a"
+        },
+        {
+          "word": "helmet",
+          "audio": "audio/week-03/06.m4a",
+          "sentence": "Wear a helmet when you ride your bike.",
+          "sentenceAudio": "audio/week-03/06-sentence.m4a"
+        },
+        {
+          "word": "intense",
+          "audio": "audio/week-03/07.m4a",
+          "sentence": "The heat in the desert was intense.",
+          "sentenceAudio": "audio/week-03/07-sentence.m4a"
+        },
+        {
+          "word": "jealous",
+          "audio": "audio/week-03/08.m4a",
+          "sentence": "My little brother got jealous of my new toy.",
+          "sentenceAudio": "audio/week-03/08-sentence.m4a"
+        },
+        {
+          "word": "lemon",
+          "audio": "audio/week-03/09.m4a",
+          "sentence": "Squeeze a lemon into the water.",
+          "sentenceAudio": "audio/week-03/09-sentence.m4a"
+        },
+        {
+          "word": "lesson",
+          "audio": "audio/week-03/10.m4a",
+          "sentence": "We had a swimming lesson today.",
+          "sentenceAudio": "audio/week-03/10-sentence.m4a"
+        },
+        {
+          "word": "melon",
+          "audio": "audio/week-03/11.m4a",
+          "sentence": "We cut a juicy melon for the picnic.",
+          "sentenceAudio": "audio/week-03/11-sentence.m4a"
+        },
+        {
+          "word": "pleasant",
+          "audio": "audio/week-03/12.m4a",
+          "sentence": "We had a pleasant walk in the park.",
+          "sentenceAudio": "audio/week-03/12-sentence.m4a"
+        },
+        {
+          "word": "present",
+          "audio": "audio/week-03/13.m4a",
+          "sentence": "I wrapped a present for my friend.",
+          "sentenceAudio": "audio/week-03/13-sentence.m4a"
+        },
+        {
+          "word": "wealthy",
+          "audio": "audio/week-03/14.m4a",
+          "sentence": "The wealthy man owned three boats.",
+          "sentenceAudio": "audio/week-03/14-sentence.m4a"
+        },
+        {
+          "word": "weapon",
+          "audio": "audio/week-03/15.m4a",
+          "sentence": "The knight's only weapon was a wooden sword.",
+          "sentenceAudio": "audio/week-03/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-04",
+      "week": 4,
+      "boss": "sharkles",
+      "words": [
+        {
+          "word": "blossom",
+          "audio": "audio/week-04/01.m4a",
+          "sentence": "A pink blossom opened on the tree.",
+          "sentenceAudio": "audio/week-04/01-sentence.m4a"
+        },
+        {
+          "word": "bottom",
+          "audio": "audio/week-04/02.m4a",
+          "sentence": "The coin sank to the bottom of the pool.",
+          "sentenceAudio": "audio/week-04/02-sentence.m4a"
+        },
+        {
+          "word": "closet",
+          "audio": "audio/week-04/03.m4a",
+          "sentence": "Hang your coat in the closet.",
+          "sentenceAudio": "audio/week-04/03-sentence.m4a"
+        },
+        {
+          "word": "common",
+          "audio": "audio/week-04/04.m4a",
+          "sentence": "Sparrows are a common bird here.",
+          "sentenceAudio": "audio/week-04/04-sentence.m4a"
+        },
+        {
+          "word": "Congress",
+          "audio": "audio/week-04/05.m4a",
+          "sentence": "Congress makes laws for the country.",
+          "sentenceAudio": "audio/week-04/05-sentence.m4a"
+        },
+        {
+          "word": "constant",
+          "audio": "audio/week-04/06.m4a",
+          "sentence": "The baby needs constant care.",
+          "sentenceAudio": "audio/week-04/06-sentence.m4a"
+        },
+        {
+          "word": "cotton",
+          "audio": "audio/week-04/07.m4a",
+          "sentence": "My shirt is made of soft cotton.",
+          "sentenceAudio": "audio/week-04/07-sentence.m4a"
+        },
+        {
+          "word": "gossip",
+          "audio": "audio/week-04/08.m4a",
+          "sentence": "It's not kind to spread gossip.",
+          "sentenceAudio": "audio/week-04/08-sentence.m4a"
+        },
+        {
+          "word": "pollen",
+          "audio": "audio/week-04/09.m4a",
+          "sentence": "Bees carry pollen from flower to flower.",
+          "sentenceAudio": "audio/week-04/09-sentence.m4a"
+        },
+        {
+          "word": "problem",
+          "audio": "audio/week-04/10.m4a",
+          "sentence": "Can you solve this math problem?",
+          "sentenceAudio": "audio/week-04/10-sentence.m4a"
+        },
+        {
+          "word": "profit",
+          "audio": "audio/week-04/11.m4a",
+          "sentence": "The lemonade stand made a profit.",
+          "sentenceAudio": "audio/week-04/11-sentence.m4a"
+        },
+        {
+          "word": "response",
+          "audio": "audio/week-04/12.m4a",
+          "sentence": "I sent a response to her letter.",
+          "sentenceAudio": "audio/week-04/12-sentence.m4a"
+        },
+        {
+          "word": "robin",
+          "audio": "audio/week-04/13.m4a",
+          "sentence": "A robin built a nest in our tree.",
+          "sentenceAudio": "audio/week-04/13-sentence.m4a"
+        },
+        {
+          "word": "rotten",
+          "audio": "audio/week-04/14.m4a",
+          "sentence": "The old banana was rotten.",
+          "sentenceAudio": "audio/week-04/14-sentence.m4a"
+        },
+        {
+          "word": "solid",
+          "audio": "audio/week-04/15.m4a",
+          "sentence": "Ice is water in solid form.",
+          "sentenceAudio": "audio/week-04/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-05",
+      "week": 5,
+      "boss": "dollop",
+      "words": [
+        {
+          "word": "button",
+          "audio": "audio/week-05/01.m4a",
+          "sentence": "Press the button to start.",
+          "sentenceAudio": "audio/week-05/01-sentence.m4a"
+        },
+        {
+          "word": "compass",
+          "audio": "audio/week-05/02.m4a",
+          "sentence": "The compass points north.",
+          "sentenceAudio": "audio/week-05/02-sentence.m4a"
+        },
+        {
+          "word": "cousin",
+          "audio": "audio/week-05/03.m4a",
+          "sentence": "My cousin is coming to visit.",
+          "sentenceAudio": "audio/week-05/03-sentence.m4a"
+        },
+        {
+          "word": "custom",
+          "audio": "audio/week-05/04.m4a",
+          "sentence": "It is a custom to shake hands.",
+          "sentenceAudio": "audio/week-05/04-sentence.m4a"
+        },
+        {
+          "word": "disgust",
+          "audio": "audio/week-05/05.m4a",
+          "sentence": "He made a face of disgust at the slimy bug.",
+          "sentenceAudio": "audio/week-05/05-sentence.m4a"
+        },
+        {
+          "word": "dozen",
+          "audio": "audio/week-05/06.m4a",
+          "sentence": "We baked a dozen cookies.",
+          "sentenceAudio": "audio/week-05/06-sentence.m4a"
+        },
+        {
+          "word": "hundred",
+          "audio": "audio/week-05/07.m4a",
+          "sentence": "There are a hundred pennies in a dollar.",
+          "sentenceAudio": "audio/week-05/07-sentence.m4a"
+        },
+        {
+          "word": "husband",
+          "audio": "audio/week-05/08.m4a",
+          "sentence": "Her husband cooked dinner tonight.",
+          "sentenceAudio": "audio/week-05/08-sentence.m4a"
+        },
+        {
+          "word": "muffin",
+          "audio": "audio/week-05/09.m4a",
+          "sentence": "I ate a blueberry muffin.",
+          "sentenceAudio": "audio/week-05/09-sentence.m4a"
+        },
+        {
+          "word": "nugget",
+          "audio": "audio/week-05/10.m4a",
+          "sentence": "The miner found a gold nugget.",
+          "sentenceAudio": "audio/week-05/10-sentence.m4a"
+        },
+        {
+          "word": "oven",
+          "audio": "audio/week-05/11.m4a",
+          "sentence": "The pizza is baking in the oven.",
+          "sentenceAudio": "audio/week-05/11-sentence.m4a"
+        },
+        {
+          "word": "pumpkin",
+          "audio": "audio/week-05/12.m4a",
+          "sentence": "We carved a big orange pumpkin.",
+          "sentenceAudio": "audio/week-05/12-sentence.m4a"
+        },
+        {
+          "word": "sudden",
+          "audio": "audio/week-05/13.m4a",
+          "sentence": "The sudden noise made me jump.",
+          "sentenceAudio": "audio/week-05/13-sentence.m4a"
+        },
+        {
+          "word": "summit",
+          "audio": "audio/week-05/14.m4a",
+          "sentence": "We reached the summit of the hill.",
+          "sentenceAudio": "audio/week-05/14-sentence.m4a"
+        },
+        {
+          "word": "trumpet",
+          "audio": "audio/week-05/15.m4a",
+          "sentence": "He plays the trumpet in the band.",
+          "sentenceAudio": "audio/week-05/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-06",
+      "week": 6,
+      "boss": "hootenberg",
+      "words": [
+        {
+          "word": "attract",
+          "audio": "audio/week-06/01.m4a",
+          "sentence": "Bright flowers attract butterflies.",
+          "sentenceAudio": "audio/week-06/01-sentence.m4a"
+        },
+        {
+          "word": "collect",
+          "audio": "audio/week-06/02.m4a",
+          "sentence": "I collect shiny rocks.",
+          "sentenceAudio": "audio/week-06/02-sentence.m4a"
+        },
+        {
+          "word": "connect",
+          "audio": "audio/week-06/03.m4a",
+          "sentence": "Connect the dots to see the picture.",
+          "sentenceAudio": "audio/week-06/03-sentence.m4a"
+        },
+        {
+          "word": "contact",
+          "audio": "audio/week-06/04.m4a",
+          "sentence": "Keep in contact while you're away.",
+          "sentenceAudio": "audio/week-06/04-sentence.m4a"
+        },
+        {
+          "word": "contract",
+          "audio": "audio/week-06/05.m4a",
+          "sentence": "The player signed a contract with the team.",
+          "sentenceAudio": "audio/week-06/05-sentence.m4a"
+        },
+        {
+          "word": "distinct",
+          "audio": "audio/week-06/06.m4a",
+          "sentence": "Each bird has a distinct song.",
+          "sentenceAudio": "audio/week-06/06-sentence.m4a"
+        },
+        {
+          "word": "distract",
+          "audio": "audio/week-06/07.m4a",
+          "sentence": "Please don't distract the driver.",
+          "sentenceAudio": "audio/week-06/07-sentence.m4a"
+        },
+        {
+          "word": "effect",
+          "audio": "audio/week-06/08.m4a",
+          "sentence": "The medicine had a good effect.",
+          "sentenceAudio": "audio/week-06/08-sentence.m4a"
+        },
+        {
+          "word": "extinct",
+          "audio": "audio/week-06/09.m4a",
+          "sentence": "Dinosaurs are extinct.",
+          "sentenceAudio": "audio/week-06/09-sentence.m4a"
+        },
+        {
+          "word": "instinct",
+          "audio": "audio/week-06/10.m4a",
+          "sentence": "Birds know how to build nests by instinct.",
+          "sentenceAudio": "audio/week-06/10-sentence.m4a"
+        },
+        {
+          "word": "predict",
+          "audio": "audio/week-06/11.m4a",
+          "sentence": "Can you predict the weather?",
+          "sentenceAudio": "audio/week-06/11-sentence.m4a"
+        },
+        {
+          "word": "product",
+          "audio": "audio/week-06/12.m4a",
+          "sentence": "The store sells a new cleaning product.",
+          "sentenceAudio": "audio/week-06/12-sentence.m4a"
+        },
+        {
+          "word": "protect",
+          "audio": "audio/week-06/13.m4a",
+          "sentence": "Sunscreen will protect your skin.",
+          "sentenceAudio": "audio/week-06/13-sentence.m4a"
+        },
+        {
+          "word": "subject",
+          "audio": "audio/week-06/14.m4a",
+          "sentence": "Math is my favorite subject.",
+          "sentenceAudio": "audio/week-06/14-sentence.m4a"
+        },
+        {
+          "word": "subtract",
+          "audio": "audio/week-06/15.m4a",
+          "sentence": "Subtract three from ten.",
+          "sentenceAudio": "audio/week-06/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-07",
+      "week": 7,
+      "boss": "waffledrake",
+      "words": [
+        {
+          "word": "ailment",
+          "audio": "audio/week-07/01.m4a",
+          "sentence": "A cold is a common ailment in winter.",
+          "sentenceAudio": "audio/week-07/01-sentence.m4a"
+        },
+        {
+          "word": "apron",
+          "audio": "audio/week-07/02.m4a",
+          "sentence": "The baker wore a white apron.",
+          "sentenceAudio": "audio/week-07/02-sentence.m4a"
+        },
+        {
+          "word": "bacon",
+          "audio": "audio/week-07/03.m4a",
+          "sentence": "The bacon sizzled in the pan.",
+          "sentenceAudio": "audio/week-07/03-sentence.m4a"
+        },
+        {
+          "word": "banquet",
+          "audio": "audio/week-07/04.m4a",
+          "sentence": "The king held a banquet with lots of food.",
+          "sentenceAudio": "audio/week-07/04-sentence.m4a"
+        },
+        {
+          "word": "basin",
+          "audio": "audio/week-07/05.m4a",
+          "sentence": "Fill the basin with warm water.",
+          "sentenceAudio": "audio/week-07/05-sentence.m4a"
+        },
+        {
+          "word": "blanket",
+          "audio": "audio/week-07/06.m4a",
+          "sentence": "I curled up under a warm blanket.",
+          "sentenceAudio": "audio/week-07/06-sentence.m4a"
+        },
+        {
+          "word": "hatred",
+          "audio": "audio/week-07/07.m4a",
+          "sentence": "The villain was full of hatred.",
+          "sentenceAudio": "audio/week-07/07-sentence.m4a"
+        },
+        {
+          "word": "famous",
+          "audio": "audio/week-07/08.m4a",
+          "sentence": "She wants to be a famous singer.",
+          "sentenceAudio": "audio/week-07/08-sentence.m4a"
+        },
+        {
+          "word": "mason",
+          "audio": "audio/week-07/09.m4a",
+          "sentence": "The mason built a wall of bricks.",
+          "sentenceAudio": "audio/week-07/09-sentence.m4a"
+        },
+        {
+          "word": "patron",
+          "audio": "audio/week-07/10.m4a",
+          "sentence": "Every patron of the library gets a card.",
+          "sentenceAudio": "audio/week-07/10-sentence.m4a"
+        },
+        {
+          "word": "raisin",
+          "audio": "audio/week-07/11.m4a",
+          "sentence": "I found a raisin in my cereal.",
+          "sentenceAudio": "audio/week-07/11-sentence.m4a"
+        },
+        {
+          "word": "raven",
+          "audio": "audio/week-07/12.m4a",
+          "sentence": "A black raven sat on the fence.",
+          "sentenceAudio": "audio/week-07/12-sentence.m4a"
+        },
+        {
+          "word": "sacred",
+          "audio": "audio/week-07/13.m4a",
+          "sentence": "The temple is a sacred place.",
+          "sentenceAudio": "audio/week-07/13-sentence.m4a"
+        },
+        {
+          "word": "vacant",
+          "audio": "audio/week-07/14.m4a",
+          "sentence": "The house next door is vacant.",
+          "sentenceAudio": "audio/week-07/14-sentence.m4a"
+        },
+        {
+          "word": "waitress",
+          "audio": "audio/week-07/15.m4a",
+          "sentence": "The waitress brought our drinks.",
+          "sentenceAudio": "audio/week-07/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-08",
+      "week": 8,
+      "boss": "arrgyle",
+      "words": [
+        {
+          "word": "again",
+          "audio": "audio/week-08/01.m4a",
+          "sentence": "Let's play that game again.",
+          "sentenceAudio": "audio/week-08/01-sentence.m4a"
+        },
+        {
+          "word": "against",
+          "audio": "audio/week-08/02.m4a",
+          "sentence": "Lean the ladder against the wall.",
+          "sentenceAudio": "audio/week-08/02-sentence.m4a"
+        },
+        {
+          "word": "bargain",
+          "audio": "audio/week-08/03.m4a",
+          "sentence": "The shirt was a bargain at two dollars.",
+          "sentenceAudio": "audio/week-08/03-sentence.m4a"
+        },
+        {
+          "word": "break",
+          "audio": "audio/week-08/04.m4a",
+          "sentence": "Be careful not to break the glass.",
+          "sentenceAudio": "audio/week-08/04-sentence.m4a"
+        },
+        {
+          "word": "captain",
+          "audio": "audio/week-08/05.m4a",
+          "sentence": "The captain steered the ship.",
+          "sentenceAudio": "audio/week-08/05-sentence.m4a"
+        },
+        {
+          "word": "climate",
+          "audio": "audio/week-08/06.m4a",
+          "sentence": "The desert has a hot, dry climate.",
+          "sentenceAudio": "audio/week-08/06-sentence.m4a"
+        },
+        {
+          "word": "curtain",
+          "audio": "audio/week-08/07.m4a",
+          "sentence": "Close the curtain to block the sun.",
+          "sentenceAudio": "audio/week-08/07-sentence.m4a"
+        },
+        {
+          "word": "great",
+          "audio": "audio/week-08/08.m4a",
+          "sentence": "We had a great time at the zoo.",
+          "sentenceAudio": "audio/week-08/08-sentence.m4a"
+        },
+        {
+          "word": "palate",
+          "audio": "audio/week-08/09.m4a",
+          "sentence": "Spicy food is too hot for my palate.",
+          "sentenceAudio": "audio/week-08/09-sentence.m4a"
+        },
+        {
+          "word": "pirate",
+          "audio": "audio/week-08/10.m4a",
+          "sentence": "The pirate wore a patch over one eye.",
+          "sentenceAudio": "audio/week-08/10-sentence.m4a"
+        },
+        {
+          "word": "private",
+          "audio": "audio/week-08/11.m4a",
+          "sentence": "My diary is private.",
+          "sentenceAudio": "audio/week-08/11-sentence.m4a"
+        },
+        {
+          "word": "Senate",
+          "audio": "audio/week-08/12.m4a",
+          "sentence": "The Senate voted on the new law.",
+          "sentenceAudio": "audio/week-08/12-sentence.m4a"
+        },
+        {
+          "word": "steak",
+          "audio": "audio/week-08/13.m4a",
+          "sentence": "Dad grilled a steak for dinner.",
+          "sentenceAudio": "audio/week-08/13-sentence.m4a"
+        },
+        {
+          "word": "template",
+          "audio": "audio/week-08/14.m4a",
+          "sentence": "Use the template to cut out the star.",
+          "sentenceAudio": "audio/week-08/14-sentence.m4a"
+        },
+        {
+          "word": "villain",
+          "audio": "audio/week-08/15.m4a",
+          "sentence": "The villain tried to steal the jewels.",
+          "sentenceAudio": "audio/week-08/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-09",
+      "week": 9,
+      "boss": "lanterna",
+      "words": [
+        {
+          "word": "beacon",
+          "audio": "audio/week-09/01.m4a",
+          "sentence": "The lighthouse shines like a beacon.",
+          "sentenceAudio": "audio/week-09/01-sentence.m4a"
+        },
+        {
+          "word": "decent",
+          "audio": "audio/week-09/02.m4a",
+          "sentence": "He got a decent grade on the test.",
+          "sentenceAudio": "audio/week-09/02-sentence.m4a"
+        },
+        {
+          "word": "decrease",
+          "audio": "audio/week-09/03.m4a",
+          "sentence": "Turn the knob to decrease the volume.",
+          "sentenceAudio": "audio/week-09/03-sentence.m4a"
+        },
+        {
+          "word": "disease",
+          "audio": "audio/week-09/04.m4a",
+          "sentence": "Washing your hands helps stop disease.",
+          "sentenceAudio": "audio/week-09/04-sentence.m4a"
+        },
+        {
+          "word": "even",
+          "audio": "audio/week-09/05.m4a",
+          "sentence": "Two, four, and six are even numbers.",
+          "sentenceAudio": "audio/week-09/05-sentence.m4a"
+        },
+        {
+          "word": "increase",
+          "audio": "audio/week-09/06.m4a",
+          "sentence": "Exercise will increase your strength.",
+          "sentenceAudio": "audio/week-09/06-sentence.m4a"
+        },
+        {
+          "word": "proceed",
+          "audio": "audio/week-09/07.m4a",
+          "sentence": "You may proceed to the next level.",
+          "sentenceAudio": "audio/week-09/07-sentence.m4a"
+        },
+        {
+          "word": "reason",
+          "audio": "audio/week-09/08.m4a",
+          "sentence": "Tell me the reason you are late.",
+          "sentenceAudio": "audio/week-09/08-sentence.m4a"
+        },
+        {
+          "word": "recent",
+          "audio": "audio/week-09/09.m4a",
+          "sentence": "This is a recent photo of my dog.",
+          "sentenceAudio": "audio/week-09/09-sentence.m4a"
+        },
+        {
+          "word": "release",
+          "audio": "audio/week-09/10.m4a",
+          "sentence": "We will release the butterflies outside.",
+          "sentenceAudio": "audio/week-09/10-sentence.m4a"
+        },
+        {
+          "word": "season",
+          "audio": "audio/week-09/11.m4a",
+          "sentence": "Fall is my favorite season.",
+          "sentenceAudio": "audio/week-09/11-sentence.m4a"
+        },
+        {
+          "word": "secret",
+          "audio": "audio/week-09/12.m4a",
+          "sentence": "Can you keep a secret?",
+          "sentenceAudio": "audio/week-09/12-sentence.m4a"
+        },
+        {
+          "word": "sequins",
+          "audio": "audio/week-09/13.m4a",
+          "sentence": "Her dress sparkled with sequins.",
+          "sentenceAudio": "audio/week-09/13-sentence.m4a"
+        },
+        {
+          "word": "sweeten",
+          "audio": "audio/week-09/14.m4a",
+          "sentence": "Add honey to sweeten the tea.",
+          "sentenceAudio": "audio/week-09/14-sentence.m4a"
+        },
+        {
+          "word": "treason",
+          "audio": "audio/week-09/15.m4a",
+          "sentence": "Betraying the king was treason.",
+          "sentenceAudio": "audio/week-09/15-sentence.m4a"
+        }
+      ]
+    },
+    {
+      "id": "week-10",
+      "week": 10,
+      "boss": "crumblewick",
+      "words": [
+        {
+          "word": "achieve",
+          "audio": "audio/week-10/01.m4a",
+          "sentence": "Work hard and you will achieve your goal.",
+          "sentenceAudio": "audio/week-10/01-sentence.m4a"
+        },
+        {
+          "word": "believe",
+          "audio": "audio/week-10/02.m4a",
+          "sentence": "I believe you can do it.",
+          "sentenceAudio": "audio/week-10/02-sentence.m4a"
+        },
+        {
+          "word": "brief",
+          "audio": "audio/week-10/03.m4a",
+          "sentence": "We took a brief rest on the trail.",
+          "sentenceAudio": "audio/week-10/03-sentence.m4a"
+        },
+        {
+          "word": "chief",
+          "audio": "audio/week-10/04.m4a",
+          "sentence": "The fire chief led the parade.",
+          "sentenceAudio": "audio/week-10/04-sentence.m4a"
+        },
+        {
+          "word": "field",
+          "audio": "audio/week-10/05.m4a",
+          "sentence": "Cows grazed in the field.",
+          "sentenceAudio": "audio/week-10/05-sentence.m4a"
+        },
+        {
+          "word": "fierce",
+          "audio": "audio/week-10/06.m4a",
+          "sentence": "The fierce wind shook the windows.",
+          "sentenceAudio": "audio/week-10/06-sentence.m4a"
+        },
+        {
+          "word": "grieve",
+          "audio": "audio/week-10/07.m4a",
+          "sentence": "It's okay to grieve when a pet dies.",
+          "sentenceAudio": "audio/week-10/07-sentence.m4a"
+        },
+        {
+          "word": "mischief",
+          "audio": "audio/week-10/08.m4a",
+          "sentence": "The puppy got into mischief.",
+          "sentenceAudio": "audio/week-10/08-sentence.m4a"
+        },
+        {
+          "word": "niece",
+          "audio": "audio/week-10/09.m4a",
+          "sentence": "My aunt's niece is my cousin.",
+          "sentenceAudio": "audio/week-10/09-sentence.m4a"
+        },
+        {
+          "word": "piece",
+          "audio": "audio/week-10/10.m4a",
+          "sentence": "Can I have a piece of cake?",
+          "sentenceAudio": "audio/week-10/10-sentence.m4a"
+        },
+        {
+          "word": "priest",
+          "audio": "audio/week-10/11.m4a",
+          "sentence": "The priest rang the church bell.",
+          "sentenceAudio": "audio/week-10/11-sentence.m4a"
+        },
+        {
+          "word": "relief",
+          "audio": "audio/week-10/12.m4a",
+          "sentence": "It was a relief to find my lost dog.",
+          "sentenceAudio": "audio/week-10/12-sentence.m4a"
+        },
+        {
+          "word": "shield",
+          "audio": "audio/week-10/13.m4a",
+          "sentence": "The knight held up his shield.",
+          "sentenceAudio": "audio/week-10/13-sentence.m4a"
+        },
+        {
+          "word": "thief",
+          "audio": "audio/week-10/14.m4a",
+          "sentence": "The thief ran off with the bag.",
+          "sentenceAudio": "audio/week-10/14-sentence.m4a"
+        },
+        {
+          "word": "yield",
+          "audio": "audio/week-10/15.m4a",
+          "sentence": "Cars must yield to people crossing.",
+          "sentenceAudio": "audio/week-10/15-sentence.m4a"
+        }
+      ]
+    },
+    {
       "id": "week-11",
       "week": 11,
       "boss": "mothew",
@@ -2528,7 +3498,7 @@
     {
       "id": "k1",
       "name": "TOWER OF BEGINNINGS",
-      "grade": "Kindergarten & 1st grade",
+      "grade": "K/1st grade",
       "reviewWords": 2,
       "floors": [
         {
