@@ -2,97 +2,99 @@
   "voice": "system",
   "lists": [
     {
-      "id": "2026-12-07",
+      "id": "week-11",
+      "week": 11,
+      "boss": "mothew",
       "words": [
         {
           "word": "client",
-          "audio": "audio/2026-12-07/01.m4a",
+          "audio": "audio/week-11/01.m4a",
           "sentence": "The lawyer met with a new client.",
-          "sentenceAudio": "audio/2026-12-07/01-sentence.m4a"
+          "sentenceAudio": "audio/week-11/01-sentence.m4a"
         },
         {
           "word": "crisis",
-          "audio": "audio/2026-12-07/02.m4a",
+          "audio": "audio/week-11/02.m4a",
           "sentence": "Running out of pizza is not a real crisis.",
-          "sentenceAudio": "audio/2026-12-07/02-sentence.m4a"
+          "sentenceAudio": "audio/week-11/02-sentence.m4a"
         },
         {
           "word": "diamond",
-          "audio": "audio/2026-12-07/03.m4a",
+          "audio": "audio/week-11/03.m4a",
           "sentence": "The ring has a shiny diamond.",
-          "sentenceAudio": "audio/2026-12-07/03-sentence.m4a"
+          "sentenceAudio": "audio/week-11/03-sentence.m4a"
         },
         {
           "word": "diaper",
-          "audio": "audio/2026-12-07/04.m4a",
+          "audio": "audio/week-11/04.m4a",
           "sentence": "The baby needs a clean diaper.",
-          "sentenceAudio": "audio/2026-12-07/04-sentence.m4a"
+          "sentenceAudio": "audio/week-11/04-sentence.m4a"
         },
         {
           "word": "frighten",
-          "audio": "audio/2026-12-07/05.m4a",
+          "audio": "audio/week-11/05.m4a",
           "sentence": "Loud thunder can frighten the dog.",
-          "sentenceAudio": "audio/2026-12-07/05-sentence.m4a"
+          "sentenceAudio": "audio/week-11/05-sentence.m4a"
         },
         {
           "word": "iris",
-          "audio": "audio/2026-12-07/06.m4a",
+          "audio": "audio/week-11/06.m4a",
           "sentence": "The iris is the colored part of your eye.",
-          "sentenceAudio": "audio/2026-12-07/06-sentence.m4a"
+          "sentenceAudio": "audio/week-11/06-sentence.m4a"
         },
         {
           "word": "lion",
-          "audio": "audio/2026-12-07/07.m4a",
+          "audio": "audio/week-11/07.m4a",
           "sentence": "The lion roared at the zoo.",
-          "sentenceAudio": "audio/2026-12-07/07-sentence.m4a"
+          "sentenceAudio": "audio/week-11/07-sentence.m4a"
         },
         {
           "word": "iron",
-          "audio": "audio/2026-12-07/08.m4a",
+          "audio": "audio/week-11/08.m4a",
           "sentence": "The gate is made of iron.",
-          "sentenceAudio": "audio/2026-12-07/08-sentence.m4a"
+          "sentenceAudio": "audio/week-11/08-sentence.m4a"
         },
         {
           "word": "minus",
-          "audio": "audio/2026-12-07/09.m4a",
+          "audio": "audio/week-11/09.m4a",
           "sentence": "Ten minus four is six.",
-          "sentenceAudio": "audio/2026-12-07/09-sentence.m4a"
+          "sentenceAudio": "audio/week-11/09-sentence.m4a"
         },
         {
           "word": "pilot",
-          "audio": "audio/2026-12-07/10.m4a",
+          "audio": "audio/week-11/10.m4a",
           "sentence": "The pilot landed the plane.",
-          "sentenceAudio": "audio/2026-12-07/10-sentence.m4a"
+          "sentenceAudio": "audio/week-11/10-sentence.m4a"
         },
         {
           "word": "quiet",
-          "audio": "audio/2026-12-07/11.m4a",
+          "audio": "audio/week-11/11.m4a",
           "sentence": "Please be quiet in the library.",
-          "sentenceAudio": "audio/2026-12-07/11-sentence.m4a"
+          "sentenceAudio": "audio/week-11/11-sentence.m4a"
         },
         {
           "word": "silent",
-          "audio": "audio/2026-12-07/12.m4a",
+          "audio": "audio/week-11/12.m4a",
           "sentence": "The snowy street was silent.",
-          "sentenceAudio": "audio/2026-12-07/12-sentence.m4a"
+          "sentenceAudio": "audio/week-11/12-sentence.m4a"
         },
         {
           "word": "siren",
-          "audio": "audio/2026-12-07/13.m4a",
+          "audio": "audio/week-11/13.m4a",
           "sentence": "The fire truck turned on its siren.",
-          "sentenceAudio": "audio/2026-12-07/13-sentence.m4a"
+          "sentenceAudio": "audio/week-11/13-sentence.m4a"
         },
         {
           "word": "violent",
-          "audio": "audio/2026-12-07/14.m4a",
+          "audio": "audio/week-11/14.m4a",
           "sentence": "The violent storm knocked down a tree.",
-          "sentenceAudio": "audio/2026-12-07/14-sentence.m4a"
+          "sentenceAudio": "audio/week-11/14-sentence.m4a"
         },
         {
           "word": "virus",
-          "audio": "audio/2026-12-07/15.m4a",
+          "audio": "audio/week-11/15.m4a",
           "sentence": "A virus can give you a cold.",
-          "sentenceAudio": "audio/2026-12-07/15-sentence.m4a"
+          "sentenceAudio": "audio/week-11/15-sentence.m4a"
         }
       ]
     }
