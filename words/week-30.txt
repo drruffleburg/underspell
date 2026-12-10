@@ -1,0 +1,17 @@
+# Week 30
+# boss: boingo
+accent | My uncle speaks with a Scottish accent.
+accept | Please accept this gift.
+access | You need a key card to access the building.
+bracelet | She made a bracelet out of beads.
+cancel | We had to cancel the game because of rain.
+census | The census counts every person in the country.
+central | The park is in the central part of the city.
+circle | We sat in a circle on the rug.
+circus | We saw clowns at the circus.
+citrus | Lemons and oranges are citrus fruits.
+cycle | A frog's life cycle starts with an egg.
+pencil | Sharpen your pencil before the test.
+succeed | If you practice, you will succeed.
+success | The bake sale was a big success.
+succinct | Keep your answer short and succinct.

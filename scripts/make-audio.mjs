@@ -18,8 +18,9 @@ const cacheFile = `${root}audio/cache.json`;
 
 // Check everything before recording anything, so a typo can't leave things half done.
 const ids = listIds();
-if (!ids.length) throw new Error('No lists found in words/');
-const lists = ids.map((id) => ({ id, words: readList(id) }));
+if (!ids.length) throw new Error('No lists found in words/ (they are named week-NN.txt)');
+const lists = ids.map((id) => ({ id, ...readList(id) }));
+for (const { id, boss } of lists) if (boss && !existsSync(`${root}bosses/${boss}.json`)) throw new Error(`words/${id}.txt: no boss called ${boss}`);
 const towers = readTowers();
 
 const oldCache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
@@ -52,7 +53,7 @@ function record({ word, sentence }, base) {
 const slug = (word) => word.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const manifest = {
   voice: values.voice,
-  lists: lists.map(({ id, words }) => ({ id, words: words.map((w, i) => record(w, `audio/${id}/${String(i + 1).padStart(2, '0')}`)) })),
+  lists: lists.map(({ id, week, boss, words }) => ({ id, week, boss, words: words.map((w, i) => record(w, `audio/${id}/${String(i + 1).padStart(2, '0')}`)) })),
   towers: towers.map((tower) => ({
     ...tower,
     floors: tower.floors.map((floor) => (floor.words ? { ...floor, words: floor.words.map((w) => record(w, `audio/towers/${tower.id}/${slug(w.word)}`)) } : floor)),
@@ -68,4 +69,4 @@ for (const entry of readdirSync(`${root}audio`, { recursive: true })) {
 writeFileSync(`${root}audio/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 writeFileSync(cacheFile, `${JSON.stringify(cache, null, 2)}\n`);
 console.log(`Done with voice "${values.voice}": ${recorded} clips recorded, ${kept} unchanged, ${removed} unused removed.`);
-console.log(`Weekly list: ${lists.at(-1).id}. Towers: ${towers.map((t) => t.name).join(', ')}.`);
+console.log(`Weekly lists: weeks ${lists[0].week} to ${lists.at(-1).week}. Towers: ${towers.map((t) => t.name).join(', ')}.`);

@@ -1,5 +1,7 @@
-# One word per line. Optionally add "| a sentence using the word".
-# The sentence is only spoken when "exampleSentence" is true in config.json.
+# Week 11. One word per line, optionally "| a sentence using the word".
+# The sentence is spoken (and shown with the word blanked) when "exampleSentence" is true in config.json.
+# "# boss:" picks the boss for this week.
+# boss: mothew
 client | The lawyer met with a new client.
 crisis | Running out of pizza is not a real crisis.
 diamond | The ring has a shiny diamond.
