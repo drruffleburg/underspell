@@ -15,11 +15,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const starText = (n) => '★'.repeat(n) + `<span>${'☆'.repeat(3 - n)}</span>`;
 
-let config, manifest, list;
+let config, manifest;
+let bossOverride = null; // ?boss= from review.html: every week uses that boss
 let boss; // the current boss's data file
 /**
  * The battle being fought: { words, bossId, label, back, retry } and, in a
- * tower, { tower, index }. back() and retry() say where the buttons lead.
+ * tower, { tower, index }, or for weekly words, { week }. back() and retry() say where the buttons lead.
  */
 let setup = null;
 let activeBattle = null; // the Battle in progress, if any
@@ -431,8 +432,66 @@ function title() {
   show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WEEKLY WORDS', weekly], ['MASTERY TOWERS', towers], ['PAST SCORES', scores]], true);
 }
 
-function weekly() {
-  fight({ words: list.words, bossId: config.boss, label: list.id, back: title, retry: weekly });
+// ------------------------------------------------------------- weekly words
+const weekProgress = () => loadProgress().weekly ?? {};
+const thisWeek = () => manifest.lists.find((l) => l.week === config.currentWeek) ?? manifest.lists.at(-1);
+
+function startWeek(list) {
+  fight({
+    words: list.words,
+    bossId: bossOverride ?? list.boss ?? config.boss,
+    label: `Week ${list.week}`,
+    week: list,
+    back: () => weekly(list),
+    retry: () => startWeek(list),
+  });
+}
+
+/** Every week of the year in a grid. This week is marked and selected to start. */
+function weekly(focus = thisWeek()) {
+  const progress = weekProgress();
+  $('#battle').hidden = true;
+  scene.showBoss(false);
+  screen.hidden = false;
+  screen.innerHTML = `<div class="weeks">
+      <h2>WEEKLY WORDS</h2>
+      <p class="dim">Pick a week to battle its words. This week is week ${thisWeek().week}.</p>
+      <nav class="week-grid"></nav>
+      <p class="week-info"></p>
+      <nav class="menu"><button type="button">BACK</button></nav>
+    </div>`;
+  const grid = screen.querySelector('.week-grid');
+  const info = screen.querySelector('.week-info');
+  for (const list of manifest.lists) {
+    const now = list === thisWeek();
+    const done = progress[list.id];
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: now ? 'now' : '' });
+    b.innerHTML = `<span class="label">WEEK</span><span class="num">${list.week}</span><span class="stars">${done ? starText(done.stars) : now ? 'NOW' : ''}</span>`;
+    b.onfocus = async () => {
+      const name = (await loadBossData(bossOverride ?? list.boss ?? config.boss)).name;
+      if (document.activeElement === b) info.textContent = `Week ${list.week}${now ? ' (this week)' : ''}  ·  ${list.words.length} words  ·  vs ${name}`;
+    };
+    b.onclick = () => { sfx.select(); startWeek(list); };
+    if (list === focus) b.dataset.default = '';
+    grid.append(b);
+  }
+  screen.querySelector('.menu button').onclick = () => { sfx.select(); title(); };
+  const columns = 7;
+  screen.querySelector('.weeks').onkeydown = (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); title(); return; }
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const weeks = [...grid.children];
+    const back = screen.querySelector('.menu button');
+    const at = weeks.indexOf(document.activeElement);
+    if (at === -1) { if (step < 0) weeks.at(-1).focus(); return; } // from BACK, up returns to the grid
+    const next = at + step;
+    if (next >= weeks.length) back.focus();
+    else if (next >= 0) weeks[next].focus();
+  };
+  const start = grid.querySelector('[data-default]') ?? grid.firstChild;
+  start.focus();
 }
 
 // ------------------------------------------------------------- mastery towers
@@ -516,10 +575,17 @@ function results(battle, won) {
   saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...s });
   scene.showBoss(false);
   if (!won) sfx.lose();
-  const { tower, index } = setup;
+  const { tower, index, week } = setup;
   let heading = won ? 'YOU WON!' : 'THE WORDS SLIP AWAY...';
   let unlockedLine = '';
   let buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['TITLE', title]];
+  if (week) {
+    if (won) {
+      const all = loadProgress();
+      saveProgress({ ...all, weekly: recordClear(all.weekly ?? {}, week.id, s.stars) });
+    }
+    buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['WEEKS', () => weekly(week)]];
+  }
   if (tower) {
     const next = tower.floors[index + 1];
     if (won) {
@@ -567,14 +633,13 @@ try {
   config = await getJson('config.json');
   // review.html previews options with links like ?boss=blotch&rules=repair&hearts=8
   const params = new URLSearchParams(location.search);
-  if (/^[a-z0-9-]+$/.test(params.get('boss') ?? '')) config.boss = params.get('boss');
+  if (/^[a-z0-9-]+$/.test(params.get('boss') ?? '')) bossOverride = params.get('boss');
   if (Object.hasOwn(RULES, params.get('rules') ?? '')) config.rules = params.get('rules');
   if (Number(params.get('hearts')) > 0) config.hearts = Math.min(12, Math.floor(Number(params.get('hearts'))));
   if (params.has('sentence')) config.exampleSentence = params.get('sentence') === '1';
 
   manifest = await getJson('audio/manifest.json');
-  list = config.list === 'newest' ? manifest.lists.at(-1) : manifest.lists.find((l) => l.id === config.list);
-  if (!list) throw new Error(`No word list called ${config.list}. Run: npm run audio`);
+  if (!manifest.lists.length) throw new Error('No weekly word lists. Run: npm run audio');
   manifest.towers ??= [];
   await document.fonts.load('28px VT323');
   // review.html can open any floor directly, locked or not: ?tower=k1&floor=12

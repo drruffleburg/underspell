@@ -1,0 +1,17 @@
+# Week 33
+# boss: blendo
+arrange | Let's arrange the books by size.
+bandage | Put a bandage on that cut.
+college | My cousin goes to college.
+damage | The storm did damage to our fence.
+exchange | We exchange cards on Valentine's Day.
+garage | Dad parked the car in the garage.
+garbage | Please take out the garbage.
+language | She can speak more than one language.
+luggage | Our luggage was too heavy to lift.
+manage | Can you manage to carry it all?
+message | I left a message for Grandpa.
+orange | I peeled an orange for my snack.
+package | A package came in the mail.
+sausage | We had sausage and eggs for breakfast.
+village | The tiny village had one store.

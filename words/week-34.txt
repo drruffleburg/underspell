@@ -1,0 +1,17 @@
+# Week 34
+# boss: loomina
+cushion | The cat napped on a soft cushion.
+donation | We made a donation to the animal shelter.
+equation | Solve the equation on the board.
+fashion | Big hats are back in fashion.
+location | Mark the location on the map.
+mansion | The rich man lives in a huge mansion.
+mission | The astronauts went on a mission to space.
+passion | She has a passion for drawing.
+pension | Grandpa gets a pension now that he has retired.
+session | The practice session lasted an hour.
+tension | Pull the rope until there is tension.
+vacation | We went to the beach on vacation.
+version | I like the new version of the game.
+vibration | I felt the vibration of the drums.
+vision | Glasses help my vision.

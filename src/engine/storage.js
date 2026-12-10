@@ -37,7 +37,7 @@ export function saveBattle(battle, to = store()) {
   }
 }
 
-/** Tower progress: { [towerId]: { [floorId]: { stars } } } */
+/** Tower progress: { [towerId]: { [floorId]: { stars } } }, and weekly words under "weekly": { [listId]: { stars } } */
 export const loadProgress = (from) => load('underspell.towers', 1, {}, from);
 export const saveProgress = (progress, to) => save('underspell.towers', 1, progress, to);
 

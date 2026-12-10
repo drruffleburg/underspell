@@ -5,9 +5,12 @@ import { blankOut, mentions } from '../src/challenges/spelling.js';
 
 const dir = (name) => new URL(`../${name}/`, import.meta.url);
 
+/** Weekly lists are words/week-NN.txt, in week order. */
 export function listIds() {
-  return readdirSync(dir('words')).filter((f) => f.endsWith('.txt')).map((f) => f.slice(0, -4)).sort();
+  return readdirSync(dir('words')).filter((f) => /^week-\d+\.txt$/.test(f)).map((f) => f.slice(0, -4))
+    .sort((a, b) => weekOf(a) - weekOf(b));
 }
+export const weekOf = (id) => Number(id.slice(5));
 
 export function parseWords(lines, where = 'list') {
   const words = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((line) => {
@@ -31,7 +34,12 @@ export function parseWords(lines, where = 'list') {
   return words;
 }
 
-export const readList = (id) => parseWords(readFileSync(new URL(`${id}.txt`, dir('words')), 'utf8').split(/\r?\n/), `words/${id}.txt`);
+/** A weekly list: its words, and the boss named on a "# boss: name" line. */
+export function readList(id) {
+  const lines = readFileSync(new URL(`${id}.txt`, dir('words')), 'utf8').split(/\r?\n/);
+  const boss = lines.map((l) => l.match(/^#\s*boss:\s*([a-z0-9-]+)\s*$/i)?.[1]).find(Boolean) ?? null;
+  return { week: weekOf(id), boss, words: parseWords(lines, `words/${id}.txt`) };
+}
 
 export function readTowers() {
   return readdirSync(dir('towers')).filter((f) => f.endsWith('.json')).sort().map((file) => {
