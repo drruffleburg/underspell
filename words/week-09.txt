@@ -1,0 +1,17 @@
+# Week 9
+# boss: lanterna
+beacon | The lighthouse shines like a beacon.
+decent | He got a decent grade on the test.
+decrease | Turn the knob to decrease the volume.
+disease | Washing your hands helps stop disease.
+even | Two, four, and six are even numbers.
+increase | Exercise will increase your strength.
+proceed | You may proceed to the next level.
+reason | Tell me the reason you are late.
+recent | This is a recent photo of my dog.
+release | We will release the butterflies outside.
+season | Fall is my favorite season.
+secret | Can you keep a secret?
+sequins | Her dress sparkled with sequins.
+sweeten | Add honey to sweeten the tea.
+treason | Betraying the king was treason.

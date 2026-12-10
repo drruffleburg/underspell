@@ -121,7 +121,7 @@ button { background: #000; cursor: pointer; }
 .weeks { position: absolute; inset: 0; }
 .weeks h2 { margin: 14px 0 0; font-size: 44px; font-weight: normal; }
 .weeks > .dim { margin: 0; font-size: 22px; }
-.week-grid { display: grid; grid-template-columns: repeat(7, 78px); gap: 6px; justify-content: center; margin-top: 8px; }
+.week-grid { display: grid; grid-template-columns: repeat(9, 64px); gap: 5px; justify-content: center; margin-top: 8px; }
 .week-grid button { display: flex; flex-direction: column; align-items: center; border: 3px solid #3a3a44; padding: 1px 0 2px; outline: none; background: none; line-height: 1; }
 .week-grid .label { font-size: 14px; color: var(--dim); }
 .week-grid .num { font-size: 32px; }

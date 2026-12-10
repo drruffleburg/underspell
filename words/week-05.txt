@@ -1,0 +1,17 @@
+# Week 5
+# boss: dollop
+button | Press the button to start.
+compass | The compass points north.
+cousin | My cousin is coming to visit.
+custom | It is a custom to shake hands.
+disgust | He made a face of disgust at the slimy bug.
+dozen | We baked a dozen cookies.
+hundred | There are a hundred pennies in a dollar.
+husband | Her husband cooked dinner tonight.
+muffin | I ate a blueberry muffin.
+nugget | The miner found a gold nugget.
+oven | The pizza is baking in the oven.
+pumpkin | We carved a big orange pumpkin.
+sudden | The sudden noise made me jump.
+summit | We reached the summit of the hill.
+trumpet | He plays the trumpet in the band.

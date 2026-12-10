@@ -11,7 +11,7 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 
 WEEKLY WORDS on the title screen opens a grid of weeks. This week is marked and selected; any week can be picked. Stars for each week are saved per browser.
 
-- Each week is a file in `words/`, named `week-NN.txt` (weeks 11 to 36 are in). One word per line, written `word | sentence`. A `# boss: name` line picks that week's boss (any file name from `bosses/`).
+- Each week is a file in `words/`, named `week-NN.txt` (weeks 1 to 36 are in). One word per line, written `word | sentence`. A `# boss: name` line picks that week's boss (any file name from `bosses/`).
 - **Each Monday:** change `currentWeek` in `config.json`.
 - After adding or changing a list, run `npm run audio` on the Mac. It uses the voice set in System Settings > Accessibility > Spoken Content > System voice (a Siri voice, chosen Dec 2026). Changing that setting changes future recordings. To use another voice: `npm run audio -- --voice Daniel`.
 
@@ -21,7 +21,7 @@ Each tower is a file in `towers/`, one per grade band:
 
 | File | Tower | Grade |
 | --- | --- | --- |
-| `towers/k1.json` | Tower of Beginnings | Kindergarten & 1st grade |
+| `towers/k1.json` | Tower of Beginnings | K/1st grade |
 | `towers/g2.json` | Tower of Patterns | 2nd grade: vowel teams, bossy r, soft c and g, silent letters, endings, prefixes, homophones |
 | `towers/g3.json` | Tower of Syllables | 3rd grade: syllable types, longer words, ph and ough, -er/-est, -ness/-ment, irregular plurals, homophones |
 | `towers/g4.json` | Tower of Roots | 4th grade: schwa, -tion/-ture/-ous/-able, ie and ei, Greek and Latin roots, silent consonants, homophones |
