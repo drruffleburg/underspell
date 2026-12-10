@@ -1,6 +1,8 @@
 // Word recordings plus sound effects made on the fly (no effect files needed).
 //
 // Why sound can stop, and what this file does about each:
+// - Safari on a Mac can go silent while claiming to play, after the tab was in
+//   the background or another tab played sound. See visibilitychange below.
 // - Browsers pause audio when the tab is hidden, the computer sleeps, or (on an
 //   iPad or iPhone) the screen locks, a call comes in, or another app plays.
 //   The context is then "suspended" or "interrupted" and has to be resumed,
@@ -19,7 +21,8 @@ let playing; // { source, done } for the clip now playing
 let muted = false;
 try { muted = localStorage.getItem('underspell.muted') === '1'; } catch { /* storage blocked */ }
 
-try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* not supported */ }
+// Only on touch devices: on a Mac this would make Underspell tabs cut each other off.
+try { if (navigator.audioSession && navigator.maxTouchPoints > 0) navigator.audioSession.type = 'playback'; } catch { /* not supported */ }
 
 const context = () => (ctx ??= new AudioContext());
 
@@ -65,9 +68,20 @@ export function unlock() {
     });
 }
 
-// Coming back to the tab: desktop browsers allow a resume without a press.
+// Safari can leave a context "running", clock ticking, yet silent after its tab
+// sat in the background or another tab played sound (WebKit bug 276687). So
+// pause audio when the tab is hidden, and start a fresh context on the first
+// press after coming back. Desktop browsers allow a resume without a press, so
+// that is tried too, for sound before the first press.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+  if (!ctx) return;
+  if (document.visibilityState === 'hidden') {
+    stopClip();
+    stalled = true;
+    ctx.suspend().catch(() => {});
+  } else if (ctx.state !== 'running') {
+    ctx.resume().catch(() => {});
+  }
 });
 
 export const isMuted = () => muted;
