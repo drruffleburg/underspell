@@ -8,11 +8,9 @@
 //   The context is then "suspended" or "interrupted" and has to be resumed,
 //   which only works from a tap or key press. So every press tries again, and
 //   so does coming back to the tab.
-// - Safari sometimes never comes back from an interruption: resume() hangs or
-//   fails. Then the context is thrown away and a new one made. The decoded
-//   clips still work in the new one.
-// - iPads can also claim to be running while silent: the clock stops moving.
-//   That's checked on each press, and the next press starts fresh.
+// - Safari sometimes never wakes a context back up. If a press didn't wake
+//   it, the next press throws it away and makes a new one (inside the press,
+//   where Safari allows it to start). Decoded clips still work in the new one.
 // - iPhones play web audio through the ringer, so the silent switch mutes it.
 //   Asking for "playback" makes it play like a video instead.
 let ctx;
@@ -35,53 +33,38 @@ function rebuild() {
   return context();
 }
 
-let resuming = null;
+let resuming = null; // a resume() started by a press, not yet finished
+let triedAt = 0; // when a press last tried to wake a context that wasn't running
+let fresh = false; // the next press should start a new context
+
 /** Browsers keep audio off until a key press or click, so call this from one. */
-let stalled = false; // says "running" but its clock isn't moving
-let checking = false;
 export function unlock() {
   let c = context();
-  // Built here, inside the press, so iPads let the new context start.
-  if (stalled) { stalled = false; c = rebuild(); }
-  if (c.state === 'running') {
-    // iPads sometimes report "running" after an interruption while silent.
-    // Check the clock moves; if not, the next press starts fresh.
-    if (!checking && document.visibilityState === 'visible') {
-      checking = true;
-      const t0 = c.currentTime;
-      setTimeout(() => {
-        checking = false;
-        if (c === ctx && c.state === 'running' && c.currentTime === t0 && document.visibilityState === 'visible') stalled = true;
-      }, 500);
-    }
-    return;
-  }
-  if (c.state === 'closed' || resuming) return;
-  // Safari can leave resume() pending forever after an interruption.
-  const stuck = new Promise((resolve) => setTimeout(() => resolve('stuck'), 1500));
-  resuming = Promise.race([c.resume().then(() => 'ok'), stuck])
-    .catch(() => 'failed')
-    .then((outcome) => {
-      resuming = null;
-      if (c !== ctx) return;
-      if (outcome !== 'ok' || c.state !== 'running') rebuild().resume().catch(() => {});
-    });
+  // Only ever rebuilt here, inside a press: one made outside a press can't start.
+  if (fresh) { fresh = false; triedAt = 0; c = rebuild(); }
+  if (c.state === 'running') { triedAt = 0; return; }
+  // The last press didn't wake it (resume can take a moment, e.g. with
+  // Bluetooth headphones, so allow a few seconds first). Safari's resume()
+  // can also hang forever.
+  const waited = triedAt ? performance.now() - triedAt : 0;
+  if (resuming && waited <= 3000) return;
+  if (waited > 3000) c = rebuild();
+  triedAt = performance.now();
+  const attempt = c.resume()
+    .catch(() => { if (c === ctx) fresh = true; })
+    .finally(() => { if (resuming === attempt) resuming = null; });
+  resuming = attempt;
 }
 
 // Safari can leave a context "running", clock ticking, yet silent after its tab
 // sat in the background or another tab played sound (WebKit bug 276687). So
 // pause audio when the tab is hidden, and start a fresh context on the first
-// press after coming back. Desktop browsers allow a resume without a press, so
-// that is tried too, for sound before the first press.
+// press after coming back.
 document.addEventListener('visibilitychange', () => {
-  if (!ctx) return;
-  if (document.visibilityState === 'hidden') {
-    stopClip();
-    stalled = true;
-    ctx.suspend().catch(() => {});
-  } else if (ctx.state !== 'running') {
-    ctx.resume().catch(() => {});
-  }
+  if (!ctx || document.visibilityState !== 'hidden') return;
+  stopClip();
+  fresh = true;
+  ctx.suspend().catch(() => {});
 });
 
 export const isMuted = () => muted;
