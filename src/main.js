@@ -31,7 +31,8 @@ let currentClip = null; // what the replay button plays; null when there is no q
 const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 640, innerHeight / 480));
 addEventListener('resize', fit);
 fit();
-for (const type of ['keydown', 'pointerdown']) addEventListener(type, unlock, true);
+// iPads only count touchend and click as a press that may start audio.
+for (const type of ['keydown', 'pointerdown', 'touchend', 'click']) addEventListener(type, unlock, true);
 
 // Running away cancels the battle wherever it is waiting. Every wait inside a
 // battle takes this signal, and rejects with RanAway when it fires.
