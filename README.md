@@ -7,11 +7,13 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 `npm start`, then open http://localhost:5173/ to play or http://localhost:5173/review.html to compare design options.
 (Opening `index.html` directly won't work: browsers block loading data files that way.)
 
-## New words each week
+## Weekly words
 
-1. Add `words/YYYY-MM-DD.txt`, one word per line. The newest file is used.
-2. Run `npm run audio`. It uses the voice set in System Settings > Accessibility > Spoken Content > System voice (a Siri voice, chosen Dec 2026). Changing that setting changes future recordings. To use another voice: `npm run audio -- --voice Daniel`.
-3. Play through once to check the audio.
+WEEKLY WORDS on the title screen opens a grid of weeks. This week is marked and selected; any week can be picked. Stars for each week are saved per browser.
+
+- Each week is a file in `words/`, named `week-NN.txt` (weeks 11 to 36 are in). One word per line, written `word | sentence`. A `# boss: name` line picks that week's boss (any file name from `bosses/`).
+- **Each Monday:** change `currentWeek` in `config.json`.
+- After adding or changing a list, run `npm run audio` on the Mac. It uses the voice set in System Settings > Accessibility > Spoken Content > System voice (a Siri voice, chosen Dec 2026). Changing that setting changes future recordings. To use another voice: `npm run audio -- --voice Daniel`.
 
 ## Mastery towers
 
@@ -29,8 +31,8 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 
 | Setting | Meaning |
 | --- | --- |
-| `list` | `"newest"`, or a list name such as `"2026-12-07"` |
-| `boss` | Any file name from `bosses/`, such as `mothew`, `blotch` or `grammaw` |
+| `currentWeek` | The week marked as this week on the weekly words screen, such as `11` |
+| `boss` | Boss for a weekly list with no `# boss:` line: any file name from `bosses/` |
 | `rules` | `classic` or `repair` (explained in `src/engine/battle.js`) |
 | `hearts` | Starting hearts |
 | `requeueAfter` | A missed word returns after this many others, `[min, max]` |

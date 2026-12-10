@@ -1,0 +1,17 @@
+# Week 18
+# boss: mustachio
+color | Blue is my favorite color.
+doctor | The doctor listened to my heart.
+flavor | What flavor of ice cream do you want?
+humor | Dad has a silly sense of humor.
+major | We had a major snowstorm last night.
+mayor | The mayor cut the ribbon at the new park.
+motor | The boat has a loud motor.
+neighbor | Our neighbor has a friendly dog.
+odor | A strange odor came from the fridge.
+razor | Grandpa shaves with a razor.
+sailor | The sailor tied a strong knot.
+tailor | The tailor fixed the rip in my coat.
+tractor | The farmer drove the tractor across the field.
+tutor | A tutor helps me with math after school.
+visor | I wear a visor to keep the sun out of my eyes.

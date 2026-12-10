@@ -1,0 +1,17 @@
+# Week 29
+# boss: lanterna
+creature | A strange creature lived in the cave.
+figure | Can you figure out the riddle?
+fracture | The X-ray showed a fracture in his arm.
+future | In the future, I want to be a vet.
+injure | Wear a helmet so you don't injure your head.
+measure | Use a ruler to measure the line.
+moisture | The plants need moisture to grow.
+nature | We took a nature walk in the woods.
+pasture | The cows ate grass in the pasture.
+picture | I drew a picture of my family.
+pleasure | It was a pleasure to meet you.
+rupture | The pipe might rupture if it freezes.
+sculpture | The sculpture was carved from stone.
+texture | Sandpaper has a rough texture.
+treasure | The pirates buried their treasure.

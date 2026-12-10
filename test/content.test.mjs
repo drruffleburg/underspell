@@ -46,3 +46,17 @@ test('there are enough bosses for a 30-floor tower, each using an attack and mot
     for (const { motion } of boss.layers) assert.ok(motion === 'still' || scene.includes(`layer.motion === '${motion}'`), `${file}: unknown motion ${motion}`);
   }
 });
+
+test('every weekly list has words, a boss that exists, and sentences that fit on screen', async () => {
+  const { listIds, readList } = await import('../scripts/words.mjs');
+  const ids = listIds();
+  assert.ok(ids.length > 0);
+  for (const id of ids) {
+    const { week, boss, words } = readList(id); // also checks no sentence gives away another word
+    assert.ok(Number.isInteger(week), id);
+    assert.ok(bosses.includes(`${boss}.json`), `${id}: no boss called ${boss}`);
+    for (const w of words) assert.ok(`* "${w.sentence}"`.length < FITS, `${id}: sentence too long: ${w.sentence}`);
+  }
+  const config = JSON.parse(readFileSync(new URL('../config.json', import.meta.url)));
+  assert.ok(ids.includes(`week-${config.currentWeek}`), `config.json currentWeek ${config.currentWeek} has no list`);
+});

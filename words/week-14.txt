@@ -1,0 +1,17 @@
+# Week 14
+# boss: hootenberg
+approve | Did your teacher approve your project idea?
+compute | A calculator can compute big sums fast.
+confuse | Too many rules can confuse new players.
+dilute | Add water to dilute the juice.
+disprove | The scientist ran a test to disprove the idea.
+interview | The reporter had an interview with the mayor.
+introduce | Let me introduce you to my best friend.
+issue | The new issue of my comic came out today.
+minute | Dinner will be ready in one minute.
+pollute | Trash can pollute rivers and lakes.
+preview | We watched a preview of the new movie.
+review | Let's review the spelling words tonight.
+salute | The soldier gave a sharp salute.
+tissue | Grab a tissue if you need to sneeze.
+view | We had a great view from the hilltop.
