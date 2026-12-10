@@ -1570,6 +1570,3838 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g2",
+      "name": "TOWER OF PATTERNS",
+      "grade": "2nd grade",
+      "order": 2,
+      "reviewWords": 2,
+      "floors": [
+        {
+          "id": "long-a",
+          "name": "Long a: a_e, ai, ay",
+          "boss": "snailbert",
+          "tip": "Long a says its name. It has three main spellings: a_e as in cake, ai as in rain, and ay as in day. ay usually comes at the end.",
+          "words": [
+            {
+              "word": "grape",
+              "audio": "audio/towers/g2/grape.m4a",
+              "sentence": "I picked a green grape.",
+              "sentenceAudio": "audio/towers/g2/grape-sentence.m4a"
+            },
+            {
+              "word": "shade",
+              "audio": "audio/towers/g2/shade.m4a",
+              "sentence": "We sat in the shade of a big tree.",
+              "sentenceAudio": "audio/towers/g2/shade-sentence.m4a"
+            },
+            {
+              "word": "brain",
+              "audio": "audio/towers/g2/brain.m4a",
+              "sentence": "Your brain helps you think.",
+              "sentenceAudio": "audio/towers/g2/brain-sentence.m4a"
+            },
+            {
+              "word": "train",
+              "audio": "audio/towers/g2/train.m4a",
+              "sentence": "The train blew its horn.",
+              "sentenceAudio": "audio/towers/g2/train-sentence.m4a"
+            },
+            {
+              "word": "snail",
+              "audio": "audio/towers/g2/snail.m4a",
+              "sentence": "A snail carries its home on its back.",
+              "sentenceAudio": "audio/towers/g2/snail-sentence.m4a"
+            },
+            {
+              "word": "spray",
+              "audio": "audio/towers/g2/spray.m4a",
+              "sentence": "Dad will spray the plants with water.",
+              "sentenceAudio": "audio/towers/g2/spray-sentence.m4a"
+            },
+            {
+              "word": "clay",
+              "audio": "audio/towers/g2/clay.m4a",
+              "sentence": "We made a bowl out of clay.",
+              "sentenceAudio": "audio/towers/g2/clay-sentence.m4a"
+            },
+            {
+              "word": "away",
+              "audio": "audio/towers/g2/away.m4a",
+              "sentence": "The bird hopped away.",
+              "sentenceAudio": "audio/towers/g2/away-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "long-e",
+          "name": "Long e: ee and ea",
+          "boss": "barkley",
+          "tip": "Long e is often spelled ee, as in sheep, or ea, as in beach. There's no trick for which one, so look closely at each word.",
+          "words": [
+            {
+              "word": "sheep",
+              "audio": "audio/towers/g2/sheep.m4a",
+              "sentence": "The sheep says baa.",
+              "sentenceAudio": "audio/towers/g2/sheep-sentence.m4a"
+            },
+            {
+              "word": "wheel",
+              "audio": "audio/towers/g2/wheel.m4a",
+              "sentence": "My bike has a flat wheel.",
+              "sentenceAudio": "audio/towers/g2/wheel-sentence.m4a"
+            },
+            {
+              "word": "sweet",
+              "audio": "audio/towers/g2/sweet.m4a",
+              "sentence": "Honey tastes very sweet.",
+              "sentenceAudio": "audio/towers/g2/sweet-sentence.m4a"
+            },
+            {
+              "word": "queen",
+              "audio": "audio/towers/g2/queen.m4a",
+              "sentence": "The queen wore a shiny crown.",
+              "sentenceAudio": "audio/towers/g2/queen-sentence.m4a"
+            },
+            {
+              "word": "beach",
+              "audio": "audio/towers/g2/beach.m4a",
+              "sentence": "We built a sandcastle at the beach.",
+              "sentenceAudio": "audio/towers/g2/beach-sentence.m4a"
+            },
+            {
+              "word": "dream",
+              "audio": "audio/towers/g2/dream.m4a",
+              "sentence": "I had a strange dream.",
+              "sentenceAudio": "audio/towers/g2/dream-sentence.m4a"
+            },
+            {
+              "word": "speak",
+              "audio": "audio/towers/g2/speak.m4a",
+              "sentence": "Please speak more loudly.",
+              "sentenceAudio": "audio/towers/g2/speak-sentence.m4a"
+            },
+            {
+              "word": "peach",
+              "audio": "audio/towers/g2/peach.m4a",
+              "sentence": "A peach is soft and fuzzy.",
+              "sentenceAudio": "audio/towers/g2/peach-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "long-i",
+          "name": "Long i: i_e, igh, y",
+          "boss": "lanterna",
+          "tip": "Long i says its name. It can be i_e as in bike, igh as in night, or just y at the end of a short word, as in fly.",
+          "words": [
+            {
+              "word": "shine",
+              "audio": "audio/towers/g2/shine.m4a",
+              "sentence": "The sun will shine today.",
+              "sentenceAudio": "audio/towers/g2/shine-sentence.m4a"
+            },
+            {
+              "word": "prize",
+              "audio": "audio/towers/g2/prize.m4a",
+              "sentence": "She won a prize at the fair.",
+              "sentenceAudio": "audio/towers/g2/prize-sentence.m4a"
+            },
+            {
+              "word": "light",
+              "audio": "audio/towers/g2/light.m4a",
+              "sentence": "Turn on the light, please.",
+              "sentenceAudio": "audio/towers/g2/light-sentence.m4a"
+            },
+            {
+              "word": "night",
+              "audio": "audio/towers/g2/night.m4a",
+              "sentence": "Owls hunt at night.",
+              "sentenceAudio": "audio/towers/g2/night-sentence.m4a"
+            },
+            {
+              "word": "bright",
+              "audio": "audio/towers/g2/bright.m4a",
+              "sentence": "The sun is very bright.",
+              "sentenceAudio": "audio/towers/g2/bright-sentence.m4a"
+            },
+            {
+              "word": "high",
+              "audio": "audio/towers/g2/high.m4a",
+              "sentence": "The plane went high above us.",
+              "sentenceAudio": "audio/towers/g2/high-sentence.m4a"
+            },
+            {
+              "word": "fly",
+              "audio": "audio/towers/g2/fly.m4a",
+              "sentence": "Watch the bird fly.",
+              "sentenceAudio": "audio/towers/g2/fly-sentence.m4a"
+            },
+            {
+              "word": "sky",
+              "audio": "audio/towers/g2/sky.m4a",
+              "sentence": "The sky is full of stars.",
+              "sentenceAudio": "audio/towers/g2/sky-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "long-o",
+          "name": "Long o: o_e, oa, ow, old",
+          "boss": "ottoline",
+          "tip": "Long o can be o_e as in bone, oa as in boat, or ow as in snow. Before ld, a plain o says its name too: cold, gold.",
+          "words": [
+            {
+              "word": "stone",
+              "audio": "audio/towers/g2/stone.m4a",
+              "sentence": "He skipped a stone across the pond.",
+              "sentenceAudio": "audio/towers/g2/stone-sentence.m4a"
+            },
+            {
+              "word": "smoke",
+              "audio": "audio/towers/g2/smoke.m4a",
+              "sentence": "Smoke rose from the fire.",
+              "sentenceAudio": "audio/towers/g2/smoke-sentence.m4a"
+            },
+            {
+              "word": "toast",
+              "audio": "audio/towers/g2/toast.m4a",
+              "sentence": "I like butter on my toast.",
+              "sentenceAudio": "audio/towers/g2/toast-sentence.m4a"
+            },
+            {
+              "word": "float",
+              "audio": "audio/towers/g2/float.m4a",
+              "sentence": "Can you float in the pool?",
+              "sentenceAudio": "audio/towers/g2/float-sentence.m4a"
+            },
+            {
+              "word": "throw",
+              "audio": "audio/towers/g2/throw.m4a",
+              "sentence": "Throw the ball to me.",
+              "sentenceAudio": "audio/towers/g2/throw-sentence.m4a"
+            },
+            {
+              "word": "blow",
+              "audio": "audio/towers/g2/blow.m4a",
+              "sentence": "Blow out the candles.",
+              "sentenceAudio": "audio/towers/g2/blow-sentence.m4a"
+            },
+            {
+              "word": "cold",
+              "audio": "audio/towers/g2/cold.m4a",
+              "sentence": "Put on a coat. It is cold outside.",
+              "sentenceAudio": "audio/towers/g2/cold-sentence.m4a"
+            },
+            {
+              "word": "gold",
+              "audio": "audio/towers/g2/gold.m4a",
+              "sentence": "The pirate found a chest of gold.",
+              "sentenceAudio": "audio/towers/g2/gold-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "oo-moon",
+          "name": "The oo in moon: oo, ew, ue",
+          "boss": "dollop",
+          "tip": "The oo sound in moon has more than one spelling: oo as in moon, ew as in new, and ue as in blue.",
+          "words": [
+            {
+              "word": "moon",
+              "audio": "audio/towers/g2/moon.m4a",
+              "sentence": "The moon is full tonight.",
+              "sentenceAudio": "audio/towers/g2/moon-sentence.m4a"
+            },
+            {
+              "word": "spoon",
+              "audio": "audio/towers/g2/spoon.m4a",
+              "sentence": "Eat your soup with a spoon.",
+              "sentenceAudio": "audio/towers/g2/spoon-sentence.m4a"
+            },
+            {
+              "word": "food",
+              "audio": "audio/towers/g2/food.m4a",
+              "sentence": "The dog licked its food bowl.",
+              "sentenceAudio": "audio/towers/g2/food-sentence.m4a"
+            },
+            {
+              "word": "blue",
+              "audio": "audio/towers/g2/blue.m4a",
+              "sentence": "My new coat is blue.",
+              "sentenceAudio": "audio/towers/g2/blue-sentence.m4a"
+            },
+            {
+              "word": "glue",
+              "audio": "audio/towers/g2/glue.m4a",
+              "sentence": "Glue the paper to the card.",
+              "sentenceAudio": "audio/towers/g2/glue-sentence.m4a"
+            },
+            {
+              "word": "true",
+              "audio": "audio/towers/g2/true.m4a",
+              "sentence": "Is that story true?",
+              "sentenceAudio": "audio/towers/g2/true-sentence.m4a"
+            },
+            {
+              "word": "chew",
+              "audio": "audio/towers/g2/chew.m4a",
+              "sentence": "Cows chew grass all day.",
+              "sentenceAudio": "audio/towers/g2/chew-sentence.m4a"
+            },
+            {
+              "word": "flew",
+              "audio": "audio/towers/g2/flew.m4a",
+              "sentence": "The owl flew to its nest.",
+              "sentenceAudio": "audio/towers/g2/flew-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-long",
+          "name": "Review: long vowels",
+          "boss": "cheeks",
+          "review": [
+            "long-a",
+            "long-e",
+            "long-i",
+            "long-o",
+            "oo-moon"
+          ],
+          "count": 12,
+          "tip": "Long a, e, i, o and the oo in moon, all mixed up. Listen for the vowel sound, then pick the right team."
+        },
+        {
+          "id": "ar-or",
+          "name": "ar and or",
+          "boss": "arrgyle",
+          "tip": "Bossy r again! ar says ar, as in shark. or says or, as in horse.",
+          "words": [
+            {
+              "word": "shark",
+              "audio": "audio/towers/g2/shark.m4a",
+              "sentence": "A shark has sharp teeth.",
+              "sentenceAudio": "audio/towers/g2/shark-sentence.m4a"
+            },
+            {
+              "word": "farm",
+              "audio": "audio/towers/g2/farm.m4a",
+              "sentence": "Cows and pigs live on the farm.",
+              "sentenceAudio": "audio/towers/g2/farm-sentence.m4a"
+            },
+            {
+              "word": "yard",
+              "audio": "audio/towers/g2/yard.m4a",
+              "sentence": "We played in the back yard.",
+              "sentenceAudio": "audio/towers/g2/yard-sentence.m4a"
+            },
+            {
+              "word": "smart",
+              "audio": "audio/towers/g2/smart.m4a",
+              "sentence": "Owls are smart birds.",
+              "sentenceAudio": "audio/towers/g2/smart-sentence.m4a"
+            },
+            {
+              "word": "storm",
+              "audio": "audio/towers/g2/storm.m4a",
+              "sentence": "We stayed inside during the storm.",
+              "sentenceAudio": "audio/towers/g2/storm-sentence.m4a"
+            },
+            {
+              "word": "horse",
+              "audio": "audio/towers/g2/horse.m4a",
+              "sentence": "She fed the horse an apple.",
+              "sentenceAudio": "audio/towers/g2/horse-sentence.m4a"
+            },
+            {
+              "word": "short",
+              "audio": "audio/towers/g2/short.m4a",
+              "sentence": "This pencil is too short.",
+              "sentenceAudio": "audio/towers/g2/short-sentence.m4a"
+            },
+            {
+              "word": "north",
+              "audio": "audio/towers/g2/north.m4a",
+              "sentence": "The compass needle shows north.",
+              "sentenceAudio": "audio/towers/g2/north-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "er-ir-ur",
+          "name": "er, ir and ur",
+          "boss": "purrington",
+          "tip": "er, ir and ur all make the same sound: fern, girl, nurse. You have to remember which one each word uses.",
+          "words": [
+            {
+              "word": "fern",
+              "audio": "audio/towers/g2/fern.m4a",
+              "sentence": "A fern has lacy green leaves.",
+              "sentenceAudio": "audio/towers/g2/fern-sentence.m4a"
+            },
+            {
+              "word": "verb",
+              "audio": "audio/towers/g2/verb.m4a",
+              "sentence": "Jump is a verb.",
+              "sentenceAudio": "audio/towers/g2/verb-sentence.m4a"
+            },
+            {
+              "word": "girl",
+              "audio": "audio/towers/g2/girl.m4a",
+              "sentence": "The girl rode her scooter.",
+              "sentenceAudio": "audio/towers/g2/girl-sentence.m4a"
+            },
+            {
+              "word": "shirt",
+              "audio": "audio/towers/g2/shirt.m4a",
+              "sentence": "I spilled juice on my shirt.",
+              "sentenceAudio": "audio/towers/g2/shirt-sentence.m4a"
+            },
+            {
+              "word": "first",
+              "audio": "audio/towers/g2/first.m4a",
+              "sentence": "Who will go first?",
+              "sentenceAudio": "audio/towers/g2/first-sentence.m4a"
+            },
+            {
+              "word": "nurse",
+              "audio": "audio/towers/g2/nurse.m4a",
+              "sentence": "The nurse took my temperature.",
+              "sentenceAudio": "audio/towers/g2/nurse-sentence.m4a"
+            },
+            {
+              "word": "burn",
+              "audio": "audio/towers/g2/burn.m4a",
+              "sentence": "The candle will burn for hours.",
+              "sentenceAudio": "audio/towers/g2/burn-sentence.m4a"
+            },
+            {
+              "word": "church",
+              "audio": "audio/towers/g2/church.m4a",
+              "sentence": "The bells rang at the church.",
+              "sentenceAudio": "audio/towers/g2/church-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "air-are-ear",
+          "name": "air, are and ear",
+          "boss": "hootenberg",
+          "tip": "air, are and ear can all make the sound in chair: hair, square, bear.",
+          "words": [
+            {
+              "word": "chair",
+              "audio": "audio/towers/g2/chair.m4a",
+              "sentence": "Pull up a chair.",
+              "sentenceAudio": "audio/towers/g2/chair-sentence.m4a"
+            },
+            {
+              "word": "hair",
+              "audio": "audio/towers/g2/hair.m4a",
+              "sentence": "Brush your hair.",
+              "sentenceAudio": "audio/towers/g2/hair-sentence.m4a"
+            },
+            {
+              "word": "stairs",
+              "audio": "audio/towers/g2/stairs.m4a",
+              "sentence": "Walk up the stairs.",
+              "sentenceAudio": "audio/towers/g2/stairs-sentence.m4a"
+            },
+            {
+              "word": "square",
+              "audio": "audio/towers/g2/square.m4a",
+              "sentence": "A square has four sides.",
+              "sentenceAudio": "audio/towers/g2/square-sentence.m4a"
+            },
+            {
+              "word": "share",
+              "audio": "audio/towers/g2/share.m4a",
+              "sentence": "Please share your crayons.",
+              "sentenceAudio": "audio/towers/g2/share-sentence.m4a"
+            },
+            {
+              "word": "scare",
+              "audio": "audio/towers/g2/scare.m4a",
+              "sentence": "The loud thunder will scare the cat.",
+              "sentenceAudio": "audio/towers/g2/scare-sentence.m4a"
+            },
+            {
+              "word": "bear",
+              "audio": "audio/towers/g2/bear.m4a",
+              "sentence": "A bear sleeps all winter.",
+              "sentenceAudio": "audio/towers/g2/bear-sentence.m4a"
+            },
+            {
+              "word": "wear",
+              "audio": "audio/towers/g2/wear.m4a",
+              "sentence": "Wear your boots in the snow.",
+              "sentenceAudio": "audio/towers/g2/wear-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-r",
+          "name": "Review: bossy r",
+          "boss": "grumblerock",
+          "review": [
+            "ar-or",
+            "er-ir-ur",
+            "air-are-ear"
+          ],
+          "count": 12,
+          "tip": "ar, or, er, ir, ur, air, are and ear. Let the r be the boss, and listen to the vowel in front of it."
+        },
+        {
+          "id": "oi-oy",
+          "name": "oi and oy",
+          "boss": "boingo",
+          "tip": "oi and oy both say oy, like a squeaky toy. oi goes in the middle of a word, and oy goes at the end.",
+          "words": [
+            {
+              "word": "coin",
+              "audio": "audio/towers/g2/coin.m4a",
+              "sentence": "I found a coin in the couch.",
+              "sentenceAudio": "audio/towers/g2/coin-sentence.m4a"
+            },
+            {
+              "word": "point",
+              "audio": "audio/towers/g2/point.m4a",
+              "sentence": "Sharpen the point of your pencil.",
+              "sentenceAudio": "audio/towers/g2/point-sentence.m4a"
+            },
+            {
+              "word": "soil",
+              "audio": "audio/towers/g2/soil.m4a",
+              "sentence": "Plant the bulbs in the soil.",
+              "sentenceAudio": "audio/towers/g2/soil-sentence.m4a"
+            },
+            {
+              "word": "noise",
+              "audio": "audio/towers/g2/noise.m4a",
+              "sentence": "What is that loud noise?",
+              "sentenceAudio": "audio/towers/g2/noise-sentence.m4a"
+            },
+            {
+              "word": "boy",
+              "audio": "audio/towers/g2/boy.m4a",
+              "sentence": "The boy kicked the ball.",
+              "sentenceAudio": "audio/towers/g2/boy-sentence.m4a"
+            },
+            {
+              "word": "toy",
+              "audio": "audio/towers/g2/toy.m4a",
+              "sentence": "This robot is my favorite toy.",
+              "sentenceAudio": "audio/towers/g2/toy-sentence.m4a"
+            },
+            {
+              "word": "joy",
+              "audio": "audio/towers/g2/joy.m4a",
+              "sentence": "The puppy jumped with joy.",
+              "sentenceAudio": "audio/towers/g2/joy-sentence.m4a"
+            },
+            {
+              "word": "enjoy",
+              "audio": "audio/towers/g2/enjoy.m4a",
+              "sentence": "I enjoy a warm bath.",
+              "sentenceAudio": "audio/towers/g2/enjoy-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ou-ow",
+          "name": "ou and ow",
+          "boss": "drizzelda",
+          "tip": "ou and ow can say ow, like when you bump your toe: cloud, cow. Remember, ow can also say long o, as in snow.",
+          "words": [
+            {
+              "word": "cloud",
+              "audio": "audio/towers/g2/cloud.m4a",
+              "sentence": "A dark cloud means rain.",
+              "sentenceAudio": "audio/towers/g2/cloud-sentence.m4a"
+            },
+            {
+              "word": "house",
+              "audio": "audio/towers/g2/house.m4a",
+              "sentence": "Our house has a red door.",
+              "sentenceAudio": "audio/towers/g2/house-sentence.m4a"
+            },
+            {
+              "word": "mouth",
+              "audio": "audio/towers/g2/mouth.m4a",
+              "sentence": "Open your mouth and say ahh.",
+              "sentenceAudio": "audio/towers/g2/mouth-sentence.m4a"
+            },
+            {
+              "word": "shout",
+              "audio": "audio/towers/g2/shout.m4a",
+              "sentence": "Please do not shout inside.",
+              "sentenceAudio": "audio/towers/g2/shout-sentence.m4a"
+            },
+            {
+              "word": "round",
+              "audio": "audio/towers/g2/round.m4a",
+              "sentence": "A ball is round.",
+              "sentenceAudio": "audio/towers/g2/round-sentence.m4a"
+            },
+            {
+              "word": "clown",
+              "audio": "audio/towers/g2/clown.m4a",
+              "sentence": "The clown had a red nose.",
+              "sentenceAudio": "audio/towers/g2/clown-sentence.m4a"
+            },
+            {
+              "word": "brown",
+              "audio": "audio/towers/g2/brown.m4a",
+              "sentence": "The dog has brown spots.",
+              "sentenceAudio": "audio/towers/g2/brown-sentence.m4a"
+            },
+            {
+              "word": "town",
+              "audio": "audio/towers/g2/town.m4a",
+              "sentence": "We drove into town.",
+              "sentenceAudio": "audio/towers/g2/town-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "oo-book",
+          "name": "The oo in book",
+          "boss": "crumblewick",
+          "tip": "oo can make two sounds. On this floor it makes the short sound in book, not the long sound in moon.",
+          "words": [
+            {
+              "word": "book",
+              "audio": "audio/towers/g2/book.m4a",
+              "sentence": "Read me a book.",
+              "sentenceAudio": "audio/towers/g2/book-sentence.m4a"
+            },
+            {
+              "word": "look",
+              "audio": "audio/towers/g2/look.m4a",
+              "sentence": "Look both ways.",
+              "sentenceAudio": "audio/towers/g2/look-sentence.m4a"
+            },
+            {
+              "word": "cook",
+              "audio": "audio/towers/g2/cook.m4a",
+              "sentence": "Dad likes to cook dinner.",
+              "sentenceAudio": "audio/towers/g2/cook-sentence.m4a"
+            },
+            {
+              "word": "wood",
+              "audio": "audio/towers/g2/wood.m4a",
+              "sentence": "The table is made of wood.",
+              "sentenceAudio": "audio/towers/g2/wood-sentence.m4a"
+            },
+            {
+              "word": "foot",
+              "audio": "audio/towers/g2/foot.m4a",
+              "sentence": "I hurt my foot.",
+              "sentenceAudio": "audio/towers/g2/foot-sentence.m4a"
+            },
+            {
+              "word": "good",
+              "audio": "audio/towers/g2/good.m4a",
+              "sentence": "That was a good game.",
+              "sentenceAudio": "audio/towers/g2/good-sentence.m4a"
+            },
+            {
+              "word": "hook",
+              "audio": "audio/towers/g2/hook.m4a",
+              "sentence": "Hang your coat on the hook.",
+              "sentenceAudio": "audio/towers/g2/hook-sentence.m4a"
+            },
+            {
+              "word": "stood",
+              "audio": "audio/towers/g2/stood.m4a",
+              "sentence": "We stood in a line.",
+              "sentenceAudio": "audio/towers/g2/stood-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "au-aw",
+          "name": "au and aw",
+          "boss": "waffledrake",
+          "tip": "au and aw both say aw, as in saw. aw is often at the end of a word or before n or l: claw, yawn, crawl. au comes in the middle: sauce.",
+          "words": [
+            {
+              "word": "claw",
+              "audio": "audio/towers/g2/claw.m4a",
+              "sentence": "The crab has a big claw.",
+              "sentenceAudio": "audio/towers/g2/claw-sentence.m4a"
+            },
+            {
+              "word": "draw",
+              "audio": "audio/towers/g2/draw.m4a",
+              "sentence": "I like to draw dragons.",
+              "sentenceAudio": "audio/towers/g2/draw-sentence.m4a"
+            },
+            {
+              "word": "paw",
+              "audio": "audio/towers/g2/paw.m4a",
+              "sentence": "The dog hurt its paw.",
+              "sentenceAudio": "audio/towers/g2/paw-sentence.m4a"
+            },
+            {
+              "word": "yawn",
+              "audio": "audio/towers/g2/yawn.m4a",
+              "sentence": "I yawn when I am tired.",
+              "sentenceAudio": "audio/towers/g2/yawn-sentence.m4a"
+            },
+            {
+              "word": "crawl",
+              "audio": "audio/towers/g2/crawl.m4a",
+              "sentence": "A baby can crawl.",
+              "sentenceAudio": "audio/towers/g2/crawl-sentence.m4a"
+            },
+            {
+              "word": "hawk",
+              "audio": "audio/towers/g2/hawk.m4a",
+              "sentence": "A hawk has sharp eyes.",
+              "sentenceAudio": "audio/towers/g2/hawk-sentence.m4a"
+            },
+            {
+              "word": "sauce",
+              "audio": "audio/towers/g2/sauce.m4a",
+              "sentence": "Pour the sauce on the pasta.",
+              "sentenceAudio": "audio/towers/g2/sauce-sentence.m4a"
+            },
+            {
+              "word": "haul",
+              "audio": "audio/towers/g2/haul.m4a",
+              "sentence": "The truck can haul big rocks.",
+              "sentenceAudio": "audio/towers/g2/haul-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-vowels",
+          "name": "Review: vowel teams",
+          "boss": "mothew",
+          "review": [
+            "oi-oy",
+            "ou-ow",
+            "oo-book",
+            "au-aw"
+          ],
+          "count": 12,
+          "tip": "oi, oy, ou, ow, oo and aw, all mixed up. Say the word slowly and listen for the vowel team."
+        },
+        {
+          "id": "soft-c-g",
+          "name": "Soft c and soft g",
+          "boss": "huego",
+          "tip": "c says s before e, i or y: face, city. g often says j before e, i or y: page, giant.",
+          "words": [
+            {
+              "word": "city",
+              "audio": "audio/towers/g2/city.m4a",
+              "sentence": "The city has tall buildings.",
+              "sentenceAudio": "audio/towers/g2/city-sentence.m4a"
+            },
+            {
+              "word": "face",
+              "audio": "audio/towers/g2/face.m4a",
+              "sentence": "Wash your face.",
+              "sentenceAudio": "audio/towers/g2/face-sentence.m4a"
+            },
+            {
+              "word": "race",
+              "audio": "audio/towers/g2/race.m4a",
+              "sentence": "We had a race to the tree.",
+              "sentenceAudio": "audio/towers/g2/race-sentence.m4a"
+            },
+            {
+              "word": "mice",
+              "audio": "audio/towers/g2/mice.m4a",
+              "sentence": "Three mice ran under the bed.",
+              "sentenceAudio": "audio/towers/g2/mice-sentence.m4a"
+            },
+            {
+              "word": "gem",
+              "audio": "audio/towers/g2/gem.m4a",
+              "sentence": "The ring has a red gem.",
+              "sentenceAudio": "audio/towers/g2/gem-sentence.m4a"
+            },
+            {
+              "word": "page",
+              "audio": "audio/towers/g2/page.m4a",
+              "sentence": "Turn the page.",
+              "sentenceAudio": "audio/towers/g2/page-sentence.m4a"
+            },
+            {
+              "word": "cage",
+              "audio": "audio/towers/g2/cage.m4a",
+              "sentence": "The bird sings in its cage.",
+              "sentenceAudio": "audio/towers/g2/cage-sentence.m4a"
+            },
+            {
+              "word": "giant",
+              "audio": "audio/towers/g2/giant.m4a",
+              "sentence": "The giant took huge steps.",
+              "sentenceAudio": "audio/towers/g2/giant-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "tch-dge",
+          "name": "tch and dge",
+          "boss": "mustachio",
+          "tip": "Right after a short vowel, the ch sound is spelled tch, as in catch, and the j sound is spelled dge, as in badge.",
+          "words": [
+            {
+              "word": "catch",
+              "audio": "audio/towers/g2/catch.m4a",
+              "sentence": "Can you catch the ball?",
+              "sentenceAudio": "audio/towers/g2/catch-sentence.m4a"
+            },
+            {
+              "word": "match",
+              "audio": "audio/towers/g2/match.m4a",
+              "sentence": "Dad lit the candle with a match.",
+              "sentenceAudio": "audio/towers/g2/match-sentence.m4a"
+            },
+            {
+              "word": "sketch",
+              "audio": "audio/towers/g2/sketch.m4a",
+              "sentence": "I will sketch a cat.",
+              "sentenceAudio": "audio/towers/g2/sketch-sentence.m4a"
+            },
+            {
+              "word": "stretch",
+              "audio": "audio/towers/g2/stretch.m4a",
+              "sentence": "Stretch before you run.",
+              "sentenceAudio": "audio/towers/g2/stretch-sentence.m4a"
+            },
+            {
+              "word": "badge",
+              "audio": "audio/towers/g2/badge.m4a",
+              "sentence": "The police officer wore a badge.",
+              "sentenceAudio": "audio/towers/g2/badge-sentence.m4a"
+            },
+            {
+              "word": "bridge",
+              "audio": "audio/towers/g2/bridge.m4a",
+              "sentence": "We walked across the bridge.",
+              "sentenceAudio": "audio/towers/g2/bridge-sentence.m4a"
+            },
+            {
+              "word": "edge",
+              "audio": "audio/towers/g2/edge.m4a",
+              "sentence": "Do not stand near the edge.",
+              "sentenceAudio": "audio/towers/g2/edge-sentence.m4a"
+            },
+            {
+              "word": "fudge",
+              "audio": "audio/towers/g2/fudge.m4a",
+              "sentence": "Grandpa made chocolate fudge.",
+              "sentenceAudio": "audio/towers/g2/fudge-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "name": "Silent letters: kn, wr, mb",
+          "boss": "sharkles",
+          "tip": "Some letters are silent. k is silent in kn, as in knee. w is silent in wr, as in write. b is silent in mb, as in lamb.",
+          "intro": [
+            "* A fin glides between the bookshelves.",
+            "* \"SHHH! I am SHARKLES, Head Librarian. This is the QUIETEST floor of all.\"",
+            "* \"Some letters here are so quiet, they make no sound at all.\""
+          ],
+          "words": [
+            {
+              "word": "knee",
+              "audio": "audio/towers/g2/knee.m4a",
+              "sentence": "I scraped my knee.",
+              "sentenceAudio": "audio/towers/g2/knee-sentence.m4a"
+            },
+            {
+              "word": "knot",
+              "audio": "audio/towers/g2/knot.m4a",
+              "sentence": "Tie a knot in the rope.",
+              "sentenceAudio": "audio/towers/g2/knot-sentence.m4a"
+            },
+            {
+              "word": "knock",
+              "audio": "audio/towers/g2/knock.m4a",
+              "sentence": "Knock on the door.",
+              "sentenceAudio": "audio/towers/g2/knock-sentence.m4a"
+            },
+            {
+              "word": "write",
+              "audio": "audio/towers/g2/write.m4a",
+              "sentence": "Write your name at the top.",
+              "sentenceAudio": "audio/towers/g2/write-sentence.m4a"
+            },
+            {
+              "word": "wrap",
+              "audio": "audio/towers/g2/wrap.m4a",
+              "sentence": "Help me wrap the present.",
+              "sentenceAudio": "audio/towers/g2/wrap-sentence.m4a"
+            },
+            {
+              "word": "wrong",
+              "audio": "audio/towers/g2/wrong.m4a",
+              "sentence": "Oops, we took a wrong turn.",
+              "sentenceAudio": "audio/towers/g2/wrong-sentence.m4a"
+            },
+            {
+              "word": "lamb",
+              "audio": "audio/towers/g2/lamb.m4a",
+              "sentence": "The lamb stayed close to its mother.",
+              "sentenceAudio": "audio/towers/g2/lamb-sentence.m4a"
+            },
+            {
+              "word": "thumb",
+              "audio": "audio/towers/g2/thumb.m4a",
+              "sentence": "I bumped my thumb.",
+              "sentenceAudio": "audio/towers/g2/thumb-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "heart-3",
+          "name": "Heart words 3",
+          "boss": "grammaw",
+          "tip": "More heart words. They don't follow the rules, so learn each one by heart.",
+          "words": [
+            {
+              "word": "because",
+              "audio": "audio/towers/g2/because.m4a",
+              "sentence": "I went to bed because I was tired.",
+              "sentenceAudio": "audio/towers/g2/because-sentence.m4a"
+            },
+            {
+              "word": "friend",
+              "audio": "audio/towers/g2/friend.m4a",
+              "sentence": "My friend sits next to me.",
+              "sentenceAudio": "audio/towers/g2/friend-sentence.m4a"
+            },
+            {
+              "word": "again",
+              "audio": "audio/towers/g2/again.m4a",
+              "sentence": "Play that song again.",
+              "sentenceAudio": "audio/towers/g2/again-sentence.m4a"
+            },
+            {
+              "word": "pretty",
+              "audio": "audio/towers/g2/pretty.m4a",
+              "sentence": "What a pretty flower.",
+              "sentenceAudio": "audio/towers/g2/pretty-sentence.m4a"
+            },
+            {
+              "word": "many",
+              "audio": "audio/towers/g2/many.m4a",
+              "sentence": "How many apples are left?",
+              "sentenceAudio": "audio/towers/g2/many-sentence.m4a"
+            },
+            {
+              "word": "once",
+              "audio": "audio/towers/g2/once.m4a",
+              "sentence": "I went there once.",
+              "sentenceAudio": "audio/towers/g2/once-sentence.m4a"
+            },
+            {
+              "word": "laugh",
+              "audio": "audio/towers/g2/laugh.m4a",
+              "sentence": "Jokes make me laugh.",
+              "sentenceAudio": "audio/towers/g2/laugh-sentence.m4a"
+            },
+            {
+              "word": "people",
+              "audio": "audio/towers/g2/people.m4a",
+              "sentence": "Lots of people came to the show.",
+              "sentenceAudio": "audio/towers/g2/people-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-letters",
+          "name": "Review: tricky letters",
+          "boss": "gumble",
+          "review": [
+            "soft-c-g",
+            "tch-dge",
+            "silent",
+            "heart-3"
+          ],
+          "count": 12,
+          "tip": "Soft c and g, tch and dge, silent letters and heart words. Picture each word before you spell it."
+        },
+        {
+          "id": "compound",
+          "name": "Compound words",
+          "boss": "blendo",
+          "tip": "A compound word is two small words stuck together: sun + set = sunset. Spell each small word, one after the other.",
+          "words": [
+            {
+              "word": "sunset",
+              "audio": "audio/towers/g2/sunset.m4a",
+              "sentence": "We watched the sunset.",
+              "sentenceAudio": "audio/towers/g2/sunset-sentence.m4a"
+            },
+            {
+              "word": "rainbow",
+              "audio": "audio/towers/g2/rainbow.m4a",
+              "sentence": "A rainbow came out after the rain.",
+              "sentenceAudio": "audio/towers/g2/rainbow-sentence.m4a"
+            },
+            {
+              "word": "cupcake",
+              "audio": "audio/towers/g2/cupcake.m4a",
+              "sentence": "I want a cupcake with sprinkles.",
+              "sentenceAudio": "audio/towers/g2/cupcake-sentence.m4a"
+            },
+            {
+              "word": "baseball",
+              "audio": "audio/towers/g2/baseball.m4a",
+              "sentence": "We played baseball in the park.",
+              "sentenceAudio": "audio/towers/g2/baseball-sentence.m4a"
+            },
+            {
+              "word": "backpack",
+              "audio": "audio/towers/g2/backpack.m4a",
+              "sentence": "Put your lunch in your backpack.",
+              "sentenceAudio": "audio/towers/g2/backpack-sentence.m4a"
+            },
+            {
+              "word": "bedroom",
+              "audio": "audio/towers/g2/bedroom.m4a",
+              "sentence": "My bedroom is upstairs.",
+              "sentenceAudio": "audio/towers/g2/bedroom-sentence.m4a"
+            },
+            {
+              "word": "popcorn",
+              "audio": "audio/towers/g2/popcorn.m4a",
+              "sentence": "We had popcorn at the movie.",
+              "sentenceAudio": "audio/towers/g2/popcorn-sentence.m4a"
+            },
+            {
+              "word": "snowman",
+              "audio": "audio/towers/g2/snowman.m4a",
+              "sentence": "We built a snowman.",
+              "sentenceAudio": "audio/towers/g2/snowman-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "contractions",
+          "name": "Contractions",
+          "boss": "loomina",
+          "tip": "A contraction squishes two words into one. An apostrophe ' takes the place of the missing letters: do not = don't.",
+          "words": [
+            {
+              "word": "don't",
+              "audio": "audio/towers/g2/don-t.m4a",
+              "sentence": "Please don't feed the ducks.",
+              "sentenceAudio": "audio/towers/g2/don-t-sentence.m4a"
+            },
+            {
+              "word": "can't",
+              "audio": "audio/towers/g2/can-t.m4a",
+              "sentence": "I can't reach the top shelf.",
+              "sentenceAudio": "audio/towers/g2/can-t-sentence.m4a"
+            },
+            {
+              "word": "isn't",
+              "audio": "audio/towers/g2/isn-t.m4a",
+              "sentence": "The store isn't open yet.",
+              "sentenceAudio": "audio/towers/g2/isn-t-sentence.m4a"
+            },
+            {
+              "word": "didn't",
+              "audio": "audio/towers/g2/didn-t.m4a",
+              "sentence": "We didn't finish the puzzle.",
+              "sentenceAudio": "audio/towers/g2/didn-t-sentence.m4a"
+            },
+            {
+              "word": "it's",
+              "audio": "audio/towers/g2/it-s.m4a",
+              "sentence": "It's time for lunch.",
+              "sentenceAudio": "audio/towers/g2/it-s-sentence.m4a"
+            },
+            {
+              "word": "we're",
+              "audio": "audio/towers/g2/we-re.m4a",
+              "sentence": "We're going to the zoo.",
+              "sentenceAudio": "audio/towers/g2/we-re-sentence.m4a"
+            },
+            {
+              "word": "let's",
+              "audio": "audio/towers/g2/let-s.m4a",
+              "sentence": "Let's go outside and play.",
+              "sentenceAudio": "audio/towers/g2/let-s-sentence.m4a"
+            },
+            {
+              "word": "you'll",
+              "audio": "audio/towers/g2/you-ll.m4a",
+              "sentence": "You'll be fine.",
+              "sentenceAudio": "audio/towers/g2/you-ll-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "doubling",
+          "name": "Doubling before -ing and -ed",
+          "boss": "buzzwell",
+          "tip": "Short vowel and one last consonant? Double that consonant before adding -ing or -ed: hop, hopping. stop, stopped.",
+          "words": [
+            {
+              "word": "hopping",
+              "audio": "audio/towers/g2/hopping.m4a",
+              "sentence": "Frogs were hopping on the logs.",
+              "sentenceAudio": "audio/towers/g2/hopping-sentence.m4a"
+            },
+            {
+              "word": "running",
+              "audio": "audio/towers/g2/running.m4a",
+              "sentence": "The kids are running in the field.",
+              "sentenceAudio": "audio/towers/g2/running-sentence.m4a"
+            },
+            {
+              "word": "swimming",
+              "audio": "audio/towers/g2/swimming.m4a",
+              "sentence": "We went swimming in the lake.",
+              "sentenceAudio": "audio/towers/g2/swimming-sentence.m4a"
+            },
+            {
+              "word": "sitting",
+              "audio": "audio/towers/g2/sitting.m4a",
+              "sentence": "The cat is sitting on my lap.",
+              "sentenceAudio": "audio/towers/g2/sitting-sentence.m4a"
+            },
+            {
+              "word": "stopped",
+              "audio": "audio/towers/g2/stopped.m4a",
+              "sentence": "The bus stopped at the corner.",
+              "sentenceAudio": "audio/towers/g2/stopped-sentence.m4a"
+            },
+            {
+              "word": "clapped",
+              "audio": "audio/towers/g2/clapped.m4a",
+              "sentence": "Everyone clapped at the end.",
+              "sentenceAudio": "audio/towers/g2/clapped-sentence.m4a"
+            },
+            {
+              "word": "planned",
+              "audio": "audio/towers/g2/planned.m4a",
+              "sentence": "We planned a picnic.",
+              "sentenceAudio": "audio/towers/g2/planned-sentence.m4a"
+            },
+            {
+              "word": "hugged",
+              "audio": "audio/towers/g2/hugged.m4a",
+              "sentence": "She hugged her grandma.",
+              "sentenceAudio": "audio/towers/g2/hugged-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "drop-e",
+          "name": "Drop the e",
+          "boss": "edna",
+          "tip": "When a word ends in silent e, drop the e before adding -ing or -ed: bake, baking. wave, waved.",
+          "words": [
+            {
+              "word": "baking",
+              "audio": "audio/towers/g2/baking.m4a",
+              "sentence": "Mom is baking bread.",
+              "sentenceAudio": "audio/towers/g2/baking-sentence.m4a"
+            },
+            {
+              "word": "riding",
+              "audio": "audio/towers/g2/riding.m4a",
+              "sentence": "I am riding my bike.",
+              "sentenceAudio": "audio/towers/g2/riding-sentence.m4a"
+            },
+            {
+              "word": "making",
+              "audio": "audio/towers/g2/making.m4a",
+              "sentence": "We are making a card.",
+              "sentenceAudio": "audio/towers/g2/making-sentence.m4a"
+            },
+            {
+              "word": "hoping",
+              "audio": "audio/towers/g2/hoping.m4a",
+              "sentence": "I am hoping for snow.",
+              "sentenceAudio": "audio/towers/g2/hoping-sentence.m4a"
+            },
+            {
+              "word": "skated",
+              "audio": "audio/towers/g2/skated.m4a",
+              "sentence": "We skated on the pond.",
+              "sentenceAudio": "audio/towers/g2/skated-sentence.m4a"
+            },
+            {
+              "word": "waved",
+              "audio": "audio/towers/g2/waved.m4a",
+              "sentence": "He waved from the bus.",
+              "sentenceAudio": "audio/towers/g2/waved-sentence.m4a"
+            },
+            {
+              "word": "liked",
+              "audio": "audio/towers/g2/liked.m4a",
+              "sentence": "I liked the movie.",
+              "sentenceAudio": "audio/towers/g2/liked-sentence.m4a"
+            },
+            {
+              "word": "used",
+              "audio": "audio/towers/g2/used.m4a",
+              "sentence": "I used a green crayon.",
+              "sentenceAudio": "audio/towers/g2/used-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "y-to-i",
+          "name": "Change y to i",
+          "boss": "yesterbot",
+          "tip": "If a word ends in a consonant and y, change the y to i before adding -es or -ed: baby, babies. cry, cried.",
+          "words": [
+            {
+              "word": "babies",
+              "audio": "audio/towers/g2/babies.m4a",
+              "sentence": "The babies are sleeping.",
+              "sentenceAudio": "audio/towers/g2/babies-sentence.m4a"
+            },
+            {
+              "word": "puppies",
+              "audio": "audio/towers/g2/puppies.m4a",
+              "sentence": "The puppies chased their tails.",
+              "sentenceAudio": "audio/towers/g2/puppies-sentence.m4a"
+            },
+            {
+              "word": "ponies",
+              "audio": "audio/towers/g2/ponies.m4a",
+              "sentence": "We fed the ponies carrots.",
+              "sentenceAudio": "audio/towers/g2/ponies-sentence.m4a"
+            },
+            {
+              "word": "stories",
+              "audio": "audio/towers/g2/stories.m4a",
+              "sentence": "Grandpa tells the best stories.",
+              "sentenceAudio": "audio/towers/g2/stories-sentence.m4a"
+            },
+            {
+              "word": "cried",
+              "audio": "audio/towers/g2/cried.m4a",
+              "sentence": "The baby cried for milk.",
+              "sentenceAudio": "audio/towers/g2/cried-sentence.m4a"
+            },
+            {
+              "word": "tried",
+              "audio": "audio/towers/g2/tried.m4a",
+              "sentence": "I tried my best.",
+              "sentenceAudio": "audio/towers/g2/tried-sentence.m4a"
+            },
+            {
+              "word": "dried",
+              "audio": "audio/towers/g2/dried.m4a",
+              "sentence": "We dried the dishes.",
+              "sentenceAudio": "audio/towers/g2/dried-sentence.m4a"
+            },
+            {
+              "word": "carried",
+              "audio": "audio/towers/g2/carried.m4a",
+              "sentence": "He carried the heavy box.",
+              "sentenceAudio": "audio/towers/g2/carried-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-endings",
+          "name": "Review: putting words together",
+          "boss": "oinkley",
+          "review": [
+            "compound",
+            "contractions",
+            "doubling",
+            "drop-e",
+            "y-to-i"
+          ],
+          "count": 12,
+          "tip": "Compound words, contractions, and endings that double, drop e or change y to i. Think about the rule before you type."
+        },
+        {
+          "id": "y-ending",
+          "name": "y at the end",
+          "boss": "mouserton",
+          "tip": "At the end of a longer word, y often says long e: happy, candy. Lots of these words have a double letter in the middle: funny, silly.",
+          "words": [
+            {
+              "word": "happy",
+              "audio": "audio/towers/g2/happy.m4a",
+              "sentence": "A wagging tail means a happy dog.",
+              "sentenceAudio": "audio/towers/g2/happy-sentence.m4a"
+            },
+            {
+              "word": "funny",
+              "audio": "audio/towers/g2/funny.m4a",
+              "sentence": "That joke was funny.",
+              "sentenceAudio": "audio/towers/g2/funny-sentence.m4a"
+            },
+            {
+              "word": "sunny",
+              "audio": "audio/towers/g2/sunny.m4a",
+              "sentence": "It is a sunny day.",
+              "sentenceAudio": "audio/towers/g2/sunny-sentence.m4a"
+            },
+            {
+              "word": "candy",
+              "audio": "audio/towers/g2/candy.m4a",
+              "sentence": "Too much candy is bad for your teeth.",
+              "sentenceAudio": "audio/towers/g2/candy-sentence.m4a"
+            },
+            {
+              "word": "windy",
+              "audio": "audio/towers/g2/windy.m4a",
+              "sentence": "It is too windy for an umbrella.",
+              "sentenceAudio": "audio/towers/g2/windy-sentence.m4a"
+            },
+            {
+              "word": "bunny",
+              "audio": "audio/towers/g2/bunny.m4a",
+              "sentence": "The bunny has long ears.",
+              "sentenceAudio": "audio/towers/g2/bunny-sentence.m4a"
+            },
+            {
+              "word": "silly",
+              "audio": "audio/towers/g2/silly.m4a",
+              "sentence": "Stop being silly!",
+              "sentenceAudio": "audio/towers/g2/silly-sentence.m4a"
+            },
+            {
+              "word": "party",
+              "audio": "audio/towers/g2/party.m4a",
+              "sentence": "We had a party for my birthday.",
+              "sentenceAudio": "audio/towers/g2/party-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "suffixes",
+          "name": "-ful, -less and -ly",
+          "boss": "quilliam",
+          "tip": "A suffix goes at the end of a word and changes its meaning. -ful means full of. -less means without. -ly tells how something is done.",
+          "words": [
+            {
+              "word": "helpful",
+              "audio": "audio/towers/g2/helpful.m4a",
+              "sentence": "Thank you for being so helpful.",
+              "sentenceAudio": "audio/towers/g2/helpful-sentence.m4a"
+            },
+            {
+              "word": "careful",
+              "audio": "audio/towers/g2/careful.m4a",
+              "sentence": "Be careful on the ice.",
+              "sentenceAudio": "audio/towers/g2/careful-sentence.m4a"
+            },
+            {
+              "word": "playful",
+              "audio": "audio/towers/g2/playful.m4a",
+              "sentence": "The kitten is playful.",
+              "sentenceAudio": "audio/towers/g2/playful-sentence.m4a"
+            },
+            {
+              "word": "thankful",
+              "audio": "audio/towers/g2/thankful.m4a",
+              "sentence": "I am thankful for my family.",
+              "sentenceAudio": "audio/towers/g2/thankful-sentence.m4a"
+            },
+            {
+              "word": "hopeless",
+              "audio": "audio/towers/g2/hopeless.m4a",
+              "sentence": "It felt hopeless, but we kept trying.",
+              "sentenceAudio": "audio/towers/g2/hopeless-sentence.m4a"
+            },
+            {
+              "word": "endless",
+              "audio": "audio/towers/g2/endless.m4a",
+              "sentence": "The road went on and on. It was endless.",
+              "sentenceAudio": "audio/towers/g2/endless-sentence.m4a"
+            },
+            {
+              "word": "slowly",
+              "audio": "audio/towers/g2/slowly.m4a",
+              "sentence": "The turtle walked slowly.",
+              "sentenceAudio": "audio/towers/g2/slowly-sentence.m4a"
+            },
+            {
+              "word": "quickly",
+              "audio": "audio/towers/g2/quickly.m4a",
+              "sentence": "The rabbit ran quickly.",
+              "sentenceAudio": "audio/towers/g2/quickly-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "prefixes",
+          "name": "un- and re-",
+          "boss": "cactilda",
+          "tip": "A prefix goes at the start of a word. un- means not: unfair. re- means again: refill.",
+          "words": [
+            {
+              "word": "unlock",
+              "audio": "audio/towers/g2/unlock.m4a",
+              "sentence": "Use the key to unlock the door.",
+              "sentenceAudio": "audio/towers/g2/unlock-sentence.m4a"
+            },
+            {
+              "word": "unpack",
+              "audio": "audio/towers/g2/unpack.m4a",
+              "sentence": "Time to unpack our bags.",
+              "sentenceAudio": "audio/towers/g2/unpack-sentence.m4a"
+            },
+            {
+              "word": "unkind",
+              "audio": "audio/towers/g2/unkind.m4a",
+              "sentence": "It is unkind to tease.",
+              "sentenceAudio": "audio/towers/g2/unkind-sentence.m4a"
+            },
+            {
+              "word": "unfair",
+              "audio": "audio/towers/g2/unfair.m4a",
+              "sentence": "That game was unfair.",
+              "sentenceAudio": "audio/towers/g2/unfair-sentence.m4a"
+            },
+            {
+              "word": "redo",
+              "audio": "audio/towers/g2/redo.m4a",
+              "sentence": "I had to redo my homework.",
+              "sentenceAudio": "audio/towers/g2/redo-sentence.m4a"
+            },
+            {
+              "word": "retell",
+              "audio": "audio/towers/g2/retell.m4a",
+              "sentence": "Can you retell the story?",
+              "sentenceAudio": "audio/towers/g2/retell-sentence.m4a"
+            },
+            {
+              "word": "refill",
+              "audio": "audio/towers/g2/refill.m4a",
+              "sentence": "Please refill my cup.",
+              "sentenceAudio": "audio/towers/g2/refill-sentence.m4a"
+            },
+            {
+              "word": "replay",
+              "audio": "audio/towers/g2/replay.m4a",
+              "sentence": "Can we replay that song?",
+              "sentenceAudio": "audio/towers/g2/replay-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "homophones",
+          "name": "Homophones",
+          "boss": "grammaw",
+          "tip": "Homophones sound the same but are spelled differently and mean different things. Listen to the sentence to know which one to spell.",
+          "words": [
+            {
+              "word": "see",
+              "audio": "audio/towers/g2/see.m4a",
+              "sentence": "I can see you!",
+              "sentenceAudio": "audio/towers/g2/see-sentence.m4a"
+            },
+            {
+              "word": "sea",
+              "audio": "audio/towers/g2/sea.m4a",
+              "sentence": "Fish swim in the sea.",
+              "sentenceAudio": "audio/towers/g2/sea-sentence.m4a"
+            },
+            {
+              "word": "eight",
+              "audio": "audio/towers/g2/eight.m4a",
+              "sentence": "A spider has eight legs.",
+              "sentenceAudio": "audio/towers/g2/eight-sentence.m4a"
+            },
+            {
+              "word": "ate",
+              "audio": "audio/towers/g2/ate.m4a",
+              "sentence": "I ate all my peas.",
+              "sentenceAudio": "audio/towers/g2/ate-sentence.m4a"
+            },
+            {
+              "word": "hear",
+              "audio": "audio/towers/g2/hear.m4a",
+              "sentence": "I can hear the birds singing.",
+              "sentenceAudio": "audio/towers/g2/hear-sentence.m4a"
+            },
+            {
+              "word": "here",
+              "audio": "audio/towers/g2/here.m4a",
+              "sentence": "Come here, please.",
+              "sentenceAudio": "audio/towers/g2/here-sentence.m4a"
+            },
+            {
+              "word": "pair",
+              "audio": "audio/towers/g2/pair.m4a",
+              "sentence": "I need a new pair of socks.",
+              "sentenceAudio": "audio/towers/g2/pair-sentence.m4a"
+            },
+            {
+              "word": "pear",
+              "audio": "audio/towers/g2/pear.m4a",
+              "sentence": "A pear is a juicy fruit.",
+              "sentenceAudio": "audio/towers/g2/pear-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Top of the tower",
+          "boss": "blotch",
+          "review": "all",
+          "count": 15,
+          "tip": "Everything you've learned in this tower. Take your time.",
+          "intro": [
+            "* At the top of the tower, a puddle wearing a crown blocks the way.",
+            "* \"HALT! King Blotch has spilled on EVERY word in this tower!\"",
+            "* \"Vowel teams, bossy r, endings, all of it! Spell them all, if you dare!\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "TOWER OF SYLLABLES",
+      "grade": "3rd grade",
+      "order": 3,
+      "reviewWords": 2,
+      "floors": [
+        {
+          "id": "vccv",
+          "name": "Two short syllables",
+          "boss": "crumblewick",
+          "tip": "Split a long word into syllables, its beats. When two consonants sit in the middle, split between them: nap-kin, rab-bit. Each part has a short vowel.",
+          "words": [
+            {
+              "word": "napkin",
+              "audio": "audio/towers/g3/napkin.m4a",
+              "sentence": "Put a napkin on your lap.",
+              "sentenceAudio": "audio/towers/g3/napkin-sentence.m4a"
+            },
+            {
+              "word": "rabbit",
+              "audio": "audio/towers/g3/rabbit.m4a",
+              "sentence": "The rabbit wiggled its nose.",
+              "sentenceAudio": "audio/towers/g3/rabbit-sentence.m4a"
+            },
+            {
+              "word": "basket",
+              "audio": "audio/towers/g3/basket.m4a",
+              "sentence": "Put the eggs in the basket.",
+              "sentenceAudio": "audio/towers/g3/basket-sentence.m4a"
+            },
+            {
+              "word": "kitten",
+              "audio": "audio/towers/g3/kitten.m4a",
+              "sentence": "The kitten chased the yarn.",
+              "sentenceAudio": "audio/towers/g3/kitten-sentence.m4a"
+            },
+            {
+              "word": "muffin",
+              "audio": "audio/towers/g3/muffin.m4a",
+              "sentence": "I had a blueberry muffin.",
+              "sentenceAudio": "audio/towers/g3/muffin-sentence.m4a"
+            },
+            {
+              "word": "picnic",
+              "audio": "audio/towers/g3/picnic.m4a",
+              "sentence": "We had a picnic at the park.",
+              "sentenceAudio": "audio/towers/g3/picnic-sentence.m4a"
+            },
+            {
+              "word": "insect",
+              "audio": "audio/towers/g3/insect.m4a",
+              "sentence": "An ant is an insect.",
+              "sentenceAudio": "audio/towers/g3/insect-sentence.m4a"
+            },
+            {
+              "word": "magnet",
+              "audio": "audio/towers/g3/magnet.m4a",
+              "sentence": "The magnet sticks to the fridge.",
+              "sentenceAudio": "audio/towers/g3/magnet-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "name": "Open syllables",
+          "boss": "ottoline",
+          "tip": "When a syllable ends with a vowel, that vowel usually says its name: ti-ger, pa-per, mu-sic.",
+          "words": [
+            {
+              "word": "tiger",
+              "audio": "audio/towers/g3/tiger.m4a",
+              "sentence": "The tiger has orange stripes.",
+              "sentenceAudio": "audio/towers/g3/tiger-sentence.m4a"
+            },
+            {
+              "word": "bacon",
+              "audio": "audio/towers/g3/bacon.m4a",
+              "sentence": "I smell bacon cooking.",
+              "sentenceAudio": "audio/towers/g3/bacon-sentence.m4a"
+            },
+            {
+              "word": "paper",
+              "audio": "audio/towers/g3/paper.m4a",
+              "sentence": "Fold the paper in half.",
+              "sentenceAudio": "audio/towers/g3/paper-sentence.m4a"
+            },
+            {
+              "word": "music",
+              "audio": "audio/towers/g3/music.m4a",
+              "sentence": "We dance to the music.",
+              "sentenceAudio": "audio/towers/g3/music-sentence.m4a"
+            },
+            {
+              "word": "robot",
+              "audio": "audio/towers/g3/robot.m4a",
+              "sentence": "The robot can talk.",
+              "sentenceAudio": "audio/towers/g3/robot-sentence.m4a"
+            },
+            {
+              "word": "pilot",
+              "audio": "audio/towers/g3/pilot.m4a",
+              "sentence": "The pilot flies the plane.",
+              "sentenceAudio": "audio/towers/g3/pilot-sentence.m4a"
+            },
+            {
+              "word": "spider",
+              "audio": "audio/towers/g3/spider.m4a",
+              "sentence": "The spider spun a web.",
+              "sentenceAudio": "audio/towers/g3/spider-sentence.m4a"
+            },
+            {
+              "word": "zero",
+              "audio": "audio/towers/g3/zero.m4a",
+              "sentence": "Five take away five is zero.",
+              "sentenceAudio": "audio/towers/g3/zero-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "vce-long",
+          "name": "Silent e in longer words",
+          "boss": "edna",
+          "tip": "Silent e still works in longer words. Find the part with the e at the end, and that vowel says its name: in-side, ex-plode.",
+          "words": [
+            {
+              "word": "inside",
+              "audio": "audio/towers/g3/inside.m4a",
+              "sentence": "We played inside all day.",
+              "sentenceAudio": "audio/towers/g3/inside-sentence.m4a"
+            },
+            {
+              "word": "explode",
+              "audio": "audio/towers/g3/explode.m4a",
+              "sentence": "Fireworks explode in the sky.",
+              "sentenceAudio": "audio/towers/g3/explode-sentence.m4a"
+            },
+            {
+              "word": "invite",
+              "audio": "audio/towers/g3/invite.m4a",
+              "sentence": "I will invite you to my party.",
+              "sentenceAudio": "audio/towers/g3/invite-sentence.m4a"
+            },
+            {
+              "word": "reptile",
+              "audio": "audio/towers/g3/reptile.m4a",
+              "sentence": "A snake is a reptile.",
+              "sentenceAudio": "audio/towers/g3/reptile-sentence.m4a"
+            },
+            {
+              "word": "mistake",
+              "audio": "audio/towers/g3/mistake.m4a",
+              "sentence": "Everyone makes a mistake sometimes.",
+              "sentenceAudio": "audio/towers/g3/mistake-sentence.m4a"
+            },
+            {
+              "word": "complete",
+              "audio": "audio/towers/g3/complete.m4a",
+              "sentence": "Your homework is complete.",
+              "sentenceAudio": "audio/towers/g3/complete-sentence.m4a"
+            },
+            {
+              "word": "costume",
+              "audio": "audio/towers/g3/costume.m4a",
+              "sentence": "I wore a dragon costume.",
+              "sentenceAudio": "audio/towers/g3/costume-sentence.m4a"
+            },
+            {
+              "word": "escape",
+              "audio": "audio/towers/g3/escape.m4a",
+              "sentence": "The mouse tried to escape.",
+              "sentenceAudio": "audio/towers/g3/escape-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "le",
+          "name": "Words that end in -le",
+          "boss": "buzzwell",
+          "tip": "When a word ends in a consonant and le, that last part is its own syllable: ta-ble, can-dle. Many of these words have double letters: bub-ble.",
+          "words": [
+            {
+              "word": "table",
+              "audio": "audio/towers/g3/table.m4a",
+              "sentence": "Set the table for dinner.",
+              "sentenceAudio": "audio/towers/g3/table-sentence.m4a"
+            },
+            {
+              "word": "apple",
+              "audio": "audio/towers/g3/apple.m4a",
+              "sentence": "An apple a day is good for you.",
+              "sentenceAudio": "audio/towers/g3/apple-sentence.m4a"
+            },
+            {
+              "word": "bubble",
+              "audio": "audio/towers/g3/bubble.m4a",
+              "sentence": "Blow a big bubble.",
+              "sentenceAudio": "audio/towers/g3/bubble-sentence.m4a"
+            },
+            {
+              "word": "puzzle",
+              "audio": "audio/towers/g3/puzzle.m4a",
+              "sentence": "This puzzle has a hundred pieces.",
+              "sentenceAudio": "audio/towers/g3/puzzle-sentence.m4a"
+            },
+            {
+              "word": "candle",
+              "audio": "audio/towers/g3/candle.m4a",
+              "sentence": "Blow out the candle.",
+              "sentenceAudio": "audio/towers/g3/candle-sentence.m4a"
+            },
+            {
+              "word": "little",
+              "audio": "audio/towers/g3/little.m4a",
+              "sentence": "The little bird chirped.",
+              "sentenceAudio": "audio/towers/g3/little-sentence.m4a"
+            },
+            {
+              "word": "middle",
+              "audio": "audio/towers/g3/middle.m4a",
+              "sentence": "Stand in the middle of the line.",
+              "sentenceAudio": "audio/towers/g3/middle-sentence.m4a"
+            },
+            {
+              "word": "turtle",
+              "audio": "audio/towers/g3/turtle.m4a",
+              "sentence": "The turtle hid in its shell.",
+              "sentenceAudio": "audio/towers/g3/turtle-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-syllables",
+          "name": "Review: syllables",
+          "boss": "blotch",
+          "review": [
+            "vccv",
+            "open",
+            "vce-long",
+            "le"
+          ],
+          "count": 12,
+          "tip": "Clap the beats, then spell one syllable at a time. Is the vowel short, or does it say its name?"
+        },
+        {
+          "id": "vowel-teams",
+          "name": "Vowel teams in longer words",
+          "boss": "barkley",
+          "tip": "Vowel teams still work in longer words: sea-son, pea-nut, ex-plain, fol-low.",
+          "words": [
+            {
+              "word": "season",
+              "audio": "audio/towers/g3/season.m4a",
+              "sentence": "Fall is my favorite season.",
+              "sentenceAudio": "audio/towers/g3/season-sentence.m4a"
+            },
+            {
+              "word": "reason",
+              "audio": "audio/towers/g3/reason.m4a",
+              "sentence": "Tell me the reason you are late.",
+              "sentenceAudio": "audio/towers/g3/reason-sentence.m4a"
+            },
+            {
+              "word": "peanut",
+              "audio": "audio/towers/g3/peanut.m4a",
+              "sentence": "The elephant ate a peanut.",
+              "sentenceAudio": "audio/towers/g3/peanut-sentence.m4a"
+            },
+            {
+              "word": "oatmeal",
+              "audio": "audio/towers/g3/oatmeal.m4a",
+              "sentence": "Oatmeal is warm and filling.",
+              "sentenceAudio": "audio/towers/g3/oatmeal-sentence.m4a"
+            },
+            {
+              "word": "explain",
+              "audio": "audio/towers/g3/explain.m4a",
+              "sentence": "Can you explain the rules?",
+              "sentenceAudio": "audio/towers/g3/explain-sentence.m4a"
+            },
+            {
+              "word": "between",
+              "audio": "audio/towers/g3/between.m4a",
+              "sentence": "Sit between your two friends.",
+              "sentenceAudio": "audio/towers/g3/between-sentence.m4a"
+            },
+            {
+              "word": "below",
+              "audio": "audio/towers/g3/below.m4a",
+              "sentence": "The fish swam below the boat.",
+              "sentenceAudio": "audio/towers/g3/below-sentence.m4a"
+            },
+            {
+              "word": "follow",
+              "audio": "audio/towers/g3/follow.m4a",
+              "sentence": "Follow the leader.",
+              "sentenceAudio": "audio/towers/g3/follow-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "oo-longer",
+          "name": "The oo sound in longer words",
+          "boss": "dollop",
+          "tip": "The oo sound in moon, in longer words. It can be spelled oo as in bal-loon, ue as in res-cue, or ew as in jew-el.",
+          "words": [
+            {
+              "word": "balloon",
+              "audio": "audio/towers/g3/balloon.m4a",
+              "sentence": "The balloon floated away.",
+              "sentenceAudio": "audio/towers/g3/balloon-sentence.m4a"
+            },
+            {
+              "word": "cartoon",
+              "audio": "audio/towers/g3/cartoon.m4a",
+              "sentence": "We watched a cartoon.",
+              "sentenceAudio": "audio/towers/g3/cartoon-sentence.m4a"
+            },
+            {
+              "word": "shampoo",
+              "audio": "audio/towers/g3/shampoo.m4a",
+              "sentence": "Rinse the shampoo out of your hair.",
+              "sentenceAudio": "audio/towers/g3/shampoo-sentence.m4a"
+            },
+            {
+              "word": "raccoon",
+              "audio": "audio/towers/g3/raccoon.m4a",
+              "sentence": "A raccoon has a mask on its face.",
+              "sentenceAudio": "audio/towers/g3/raccoon-sentence.m4a"
+            },
+            {
+              "word": "rescue",
+              "audio": "audio/towers/g3/rescue.m4a",
+              "sentence": "Firefighters rescue people.",
+              "sentenceAudio": "audio/towers/g3/rescue-sentence.m4a"
+            },
+            {
+              "word": "statue",
+              "audio": "audio/towers/g3/statue.m4a",
+              "sentence": "The statue is made of stone.",
+              "sentenceAudio": "audio/towers/g3/statue-sentence.m4a"
+            },
+            {
+              "word": "jewel",
+              "audio": "audio/towers/g3/jewel.m4a",
+              "sentence": "The crown has a red jewel.",
+              "sentenceAudio": "audio/towers/g3/jewel-sentence.m4a"
+            },
+            {
+              "word": "nephew",
+              "audio": "audio/towers/g3/nephew.m4a",
+              "sentence": "My nephew is two years old.",
+              "sentenceAudio": "audio/towers/g3/nephew-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ou-oi",
+          "name": "ou, ow, oi and oy in longer words",
+          "boss": "boingo",
+          "tip": "ou, ow, oi and oy in longer words: a-round, tow-er, poi-son, en-joy.",
+          "words": [
+            {
+              "word": "around",
+              "audio": "audio/towers/g3/around.m4a",
+              "sentence": "Walk around the puddle.",
+              "sentenceAudio": "audio/towers/g3/around-sentence.m4a"
+            },
+            {
+              "word": "mountain",
+              "audio": "audio/towers/g3/mountain.m4a",
+              "sentence": "We climbed a tall mountain.",
+              "sentenceAudio": "audio/towers/g3/mountain-sentence.m4a"
+            },
+            {
+              "word": "thousand",
+              "audio": "audio/towers/g3/thousand.m4a",
+              "sentence": "A thousand stars filled the sky.",
+              "sentenceAudio": "audio/towers/g3/thousand-sentence.m4a"
+            },
+            {
+              "word": "tower",
+              "audio": "audio/towers/g3/tower.m4a",
+              "sentence": "The tower is very tall.",
+              "sentenceAudio": "audio/towers/g3/tower-sentence.m4a"
+            },
+            {
+              "word": "shower",
+              "audio": "audio/towers/g3/shower.m4a",
+              "sentence": "I take a shower every night.",
+              "sentenceAudio": "audio/towers/g3/shower-sentence.m4a"
+            },
+            {
+              "word": "poison",
+              "audio": "audio/towers/g3/poison.m4a",
+              "sentence": "Some berries are poison.",
+              "sentenceAudio": "audio/towers/g3/poison-sentence.m4a"
+            },
+            {
+              "word": "enjoy",
+              "audio": "audio/towers/g3/enjoy.m4a",
+              "sentence": "I enjoy playing soccer.",
+              "sentenceAudio": "audio/towers/g3/enjoy-sentence.m4a"
+            },
+            {
+              "word": "royal",
+              "audio": "audio/towers/g3/royal.m4a",
+              "sentence": "The king lives in a royal castle.",
+              "sentenceAudio": "audio/towers/g3/royal-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "er-or-ar",
+          "name": "-er, -or and -ar endings",
+          "boss": "arrgyle",
+          "tip": "At the end of a word, er, or and ar can all sound the same: teach-er, doc-tor, dol-lar. Most words use er, so learn the or and ar words.",
+          "words": [
+            {
+              "word": "teacher",
+              "audio": "audio/towers/g3/teacher.m4a",
+              "sentence": "My teacher reads to us.",
+              "sentenceAudio": "audio/towers/g3/teacher-sentence.m4a"
+            },
+            {
+              "word": "winter",
+              "audio": "audio/towers/g3/winter.m4a",
+              "sentence": "It snows in winter.",
+              "sentenceAudio": "audio/towers/g3/winter-sentence.m4a"
+            },
+            {
+              "word": "sister",
+              "audio": "audio/towers/g3/sister.m4a",
+              "sentence": "My sister is older than me.",
+              "sentenceAudio": "audio/towers/g3/sister-sentence.m4a"
+            },
+            {
+              "word": "letter",
+              "audio": "audio/towers/g3/letter.m4a",
+              "sentence": "I wrote a letter to Grandma.",
+              "sentenceAudio": "audio/towers/g3/letter-sentence.m4a"
+            },
+            {
+              "word": "doctor",
+              "audio": "audio/towers/g3/doctor.m4a",
+              "sentence": "The doctor checked my ears.",
+              "sentenceAudio": "audio/towers/g3/doctor-sentence.m4a"
+            },
+            {
+              "word": "actor",
+              "audio": "audio/towers/g3/actor.m4a",
+              "sentence": "The actor took a bow.",
+              "sentenceAudio": "audio/towers/g3/actor-sentence.m4a"
+            },
+            {
+              "word": "dollar",
+              "audio": "audio/towers/g3/dollar.m4a",
+              "sentence": "This toy costs one dollar.",
+              "sentenceAudio": "audio/towers/g3/dollar-sentence.m4a"
+            },
+            {
+              "word": "sugar",
+              "audio": "audio/towers/g3/sugar.m4a",
+              "sentence": "Do not add too much sugar.",
+              "sentenceAudio": "audio/towers/g3/sugar-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-longer",
+          "name": "Review: vowels in longer words",
+          "boss": "cheeks",
+          "review": [
+            "vowel-teams",
+            "oo-longer",
+            "ou-oi",
+            "er-or-ar"
+          ],
+          "count": 12,
+          "tip": "Vowel teams, oo, ou, oi and endings like er, or and ar. Say the word in parts and spell each part."
+        },
+        {
+          "id": "three-syllables",
+          "name": "Three syllables",
+          "boss": "blendo",
+          "tip": "Long words are easier in chunks. Say each syllable and spell it: ba-na-na, fan-tas-tic, re-mem-ber.",
+          "words": [
+            {
+              "word": "banana",
+              "audio": "audio/towers/g3/banana.m4a",
+              "sentence": "The monkey peeled a banana.",
+              "sentenceAudio": "audio/towers/g3/banana-sentence.m4a"
+            },
+            {
+              "word": "fantastic",
+              "audio": "audio/towers/g3/fantastic.m4a",
+              "sentence": "You did a fantastic job.",
+              "sentenceAudio": "audio/towers/g3/fantastic-sentence.m4a"
+            },
+            {
+              "word": "important",
+              "audio": "audio/towers/g3/important.m4a",
+              "sentence": "Sleep is important.",
+              "sentenceAudio": "audio/towers/g3/important-sentence.m4a"
+            },
+            {
+              "word": "remember",
+              "audio": "audio/towers/g3/remember.m4a",
+              "sentence": "I remember your birthday.",
+              "sentenceAudio": "audio/towers/g3/remember-sentence.m4a"
+            },
+            {
+              "word": "yesterday",
+              "audio": "audio/towers/g3/yesterday.m4a",
+              "sentence": "It rained yesterday.",
+              "sentenceAudio": "audio/towers/g3/yesterday-sentence.m4a"
+            },
+            {
+              "word": "together",
+              "audio": "audio/towers/g3/together.m4a",
+              "sentence": "We can work on it together.",
+              "sentenceAudio": "audio/towers/g3/together-sentence.m4a"
+            },
+            {
+              "word": "umbrella",
+              "audio": "audio/towers/g3/umbrella.m4a",
+              "sentence": "Take an umbrella. It might rain.",
+              "sentenceAudio": "audio/towers/g3/umbrella-sentence.m4a"
+            },
+            {
+              "word": "animal",
+              "audio": "audio/towers/g3/animal.m4a",
+              "sentence": "What is your favorite animal?",
+              "sentenceAudio": "audio/towers/g3/animal-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "short-ea",
+          "name": "ea that says short e",
+          "boss": "waffledrake",
+          "tip": "ea usually says long e, as in team. But sometimes it says short e, as in bread and head.",
+          "words": [
+            {
+              "word": "bread",
+              "audio": "audio/towers/g3/bread.m4a",
+              "sentence": "Dad baked fresh bread.",
+              "sentenceAudio": "audio/towers/g3/bread-sentence.m4a"
+            },
+            {
+              "word": "head",
+              "audio": "audio/towers/g3/head.m4a",
+              "sentence": "Wear a helmet on your head.",
+              "sentenceAudio": "audio/towers/g3/head-sentence.m4a"
+            },
+            {
+              "word": "heavy",
+              "audio": "audio/towers/g3/heavy.m4a",
+              "sentence": "This box is too heavy to lift.",
+              "sentenceAudio": "audio/towers/g3/heavy-sentence.m4a"
+            },
+            {
+              "word": "ready",
+              "audio": "audio/towers/g3/ready.m4a",
+              "sentence": "Are you ready to go?",
+              "sentenceAudio": "audio/towers/g3/ready-sentence.m4a"
+            },
+            {
+              "word": "feather",
+              "audio": "audio/towers/g3/feather.m4a",
+              "sentence": "A feather fell from the bird.",
+              "sentenceAudio": "audio/towers/g3/feather-sentence.m4a"
+            },
+            {
+              "word": "weather",
+              "audio": "audio/towers/g3/weather.m4a",
+              "sentence": "The weather is warm today.",
+              "sentenceAudio": "audio/towers/g3/weather-sentence.m4a"
+            },
+            {
+              "word": "sweater",
+              "audio": "audio/towers/g3/sweater.m4a",
+              "sentence": "My sweater is soft and fuzzy.",
+              "sentenceAudio": "audio/towers/g3/sweater-sentence.m4a"
+            },
+            {
+              "word": "breakfast",
+              "audio": "audio/towers/g3/breakfast.m4a",
+              "sentence": "Eggs are my favorite breakfast.",
+              "sentenceAudio": "audio/towers/g3/breakfast-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ph-gh-ch",
+          "name": "ph, gh and ch",
+          "boss": "lanterna",
+          "tip": "ph says f, as in phone. gh can say f too, as in tough. And sometimes ch says k, as in school.",
+          "words": [
+            {
+              "word": "phone",
+              "audio": "audio/towers/g3/phone.m4a",
+              "sentence": "The phone is ringing.",
+              "sentenceAudio": "audio/towers/g3/phone-sentence.m4a"
+            },
+            {
+              "word": "photo",
+              "audio": "audio/towers/g3/photo.m4a",
+              "sentence": "Smile for the photo.",
+              "sentenceAudio": "audio/towers/g3/photo-sentence.m4a"
+            },
+            {
+              "word": "dolphin",
+              "audio": "audio/towers/g3/dolphin.m4a",
+              "sentence": "A dolphin jumped out of the water.",
+              "sentenceAudio": "audio/towers/g3/dolphin-sentence.m4a"
+            },
+            {
+              "word": "alphabet",
+              "audio": "audio/towers/g3/alphabet.m4a",
+              "sentence": "Can you sing the alphabet?",
+              "sentenceAudio": "audio/towers/g3/alphabet-sentence.m4a"
+            },
+            {
+              "word": "tough",
+              "audio": "audio/towers/g3/tough.m4a",
+              "sentence": "This steak is tough to chew.",
+              "sentenceAudio": "audio/towers/g3/tough-sentence.m4a"
+            },
+            {
+              "word": "rough",
+              "audio": "audio/towers/g3/rough.m4a",
+              "sentence": "The tree bark feels rough.",
+              "sentenceAudio": "audio/towers/g3/rough-sentence.m4a"
+            },
+            {
+              "word": "school",
+              "audio": "audio/towers/g3/school.m4a",
+              "sentence": "We walk to school.",
+              "sentenceAudio": "audio/towers/g3/school-sentence.m4a"
+            },
+            {
+              "word": "echo",
+              "audio": "audio/towers/g3/echo.m4a",
+              "sentence": "Shout in the cave and listen for the echo.",
+              "sentenceAudio": "audio/towers/g3/echo-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ought-aught",
+          "name": "ough and augh",
+          "boss": "hootenberg",
+          "tip": "ough and augh often say aw, as in bought and caught. The gh is silent.",
+          "words": [
+            {
+              "word": "bought",
+              "audio": "audio/towers/g3/bought.m4a",
+              "sentence": "Mom bought a new car.",
+              "sentenceAudio": "audio/towers/g3/bought-sentence.m4a"
+            },
+            {
+              "word": "brought",
+              "audio": "audio/towers/g3/brought.m4a",
+              "sentence": "I brought my lunch.",
+              "sentenceAudio": "audio/towers/g3/brought-sentence.m4a"
+            },
+            {
+              "word": "thought",
+              "audio": "audio/towers/g3/thought.m4a",
+              "sentence": "I thought about it all day.",
+              "sentenceAudio": "audio/towers/g3/thought-sentence.m4a"
+            },
+            {
+              "word": "fought",
+              "audio": "audio/towers/g3/fought.m4a",
+              "sentence": "The two cats fought.",
+              "sentenceAudio": "audio/towers/g3/fought-sentence.m4a"
+            },
+            {
+              "word": "caught",
+              "audio": "audio/towers/g3/caught.m4a",
+              "sentence": "She caught the ball.",
+              "sentenceAudio": "audio/towers/g3/caught-sentence.m4a"
+            },
+            {
+              "word": "taught",
+              "audio": "audio/towers/g3/taught.m4a",
+              "sentence": "Dad taught me to ride a bike.",
+              "sentenceAudio": "audio/towers/g3/taught-sentence.m4a"
+            },
+            {
+              "word": "daughter",
+              "audio": "audio/towers/g3/daughter.m4a",
+              "sentence": "The queen has one daughter.",
+              "sentenceAudio": "audio/towers/g3/daughter-sentence.m4a"
+            },
+            {
+              "word": "naughty",
+              "audio": "audio/towers/g3/naughty.m4a",
+              "sentence": "The naughty puppy chewed my shoe.",
+              "sentenceAudio": "audio/towers/g3/naughty-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "heart-4",
+          "name": "Heart words 4",
+          "boss": "grammaw",
+          "tip": "More heart words. They don't follow the rules, so learn each one by heart.",
+          "words": [
+            {
+              "word": "answer",
+              "audio": "audio/towers/g3/answer.m4a",
+              "sentence": "Raise your hand to answer.",
+              "sentenceAudio": "audio/towers/g3/answer-sentence.m4a"
+            },
+            {
+              "word": "busy",
+              "audio": "audio/towers/g3/busy.m4a",
+              "sentence": "Bees are always busy.",
+              "sentenceAudio": "audio/towers/g3/busy-sentence.m4a"
+            },
+            {
+              "word": "enough",
+              "audio": "audio/towers/g3/enough.m4a",
+              "sentence": "Do we have enough chairs?",
+              "sentenceAudio": "audio/towers/g3/enough-sentence.m4a"
+            },
+            {
+              "word": "through",
+              "audio": "audio/towers/g3/through.m4a",
+              "sentence": "The train went through a tunnel.",
+              "sentenceAudio": "audio/towers/g3/through-sentence.m4a"
+            },
+            {
+              "word": "island",
+              "audio": "audio/towers/g3/island.m4a",
+              "sentence": "Palm trees grow on the island.",
+              "sentenceAudio": "audio/towers/g3/island-sentence.m4a"
+            },
+            {
+              "word": "ocean",
+              "audio": "audio/towers/g3/ocean.m4a",
+              "sentence": "Whales live in the ocean.",
+              "sentenceAudio": "audio/towers/g3/ocean-sentence.m4a"
+            },
+            {
+              "word": "minute",
+              "audio": "audio/towers/g3/minute.m4a",
+              "sentence": "Wait one minute, please.",
+              "sentenceAudio": "audio/towers/g3/minute-sentence.m4a"
+            },
+            {
+              "word": "built",
+              "audio": "audio/towers/g3/built.m4a",
+              "sentence": "We built a fort.",
+              "sentenceAudio": "audio/towers/g3/built-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-tricky",
+          "name": "Review: tricky spellings",
+          "boss": "grumblerock",
+          "review": [
+            "three-syllables",
+            "short-ea",
+            "ph-gh-ch",
+            "ought-aught",
+            "heart-4"
+          ],
+          "count": 12,
+          "tip": "Long words, short ea, ph, gh, ough and heart words. These are the tricky ones, so take your time."
+        },
+        {
+          "id": "comparing",
+          "name": "-er and -est",
+          "boss": "gumble",
+          "tip": "-er compares two things. -est compares three or more. The rules still apply: big, bigger. nice, nicest. silly, sillier.",
+          "words": [
+            {
+              "word": "bigger",
+              "audio": "audio/towers/g3/bigger.m4a",
+              "sentence": "An elephant is bigger than a mouse.",
+              "sentenceAudio": "audio/towers/g3/bigger-sentence.m4a"
+            },
+            {
+              "word": "hottest",
+              "audio": "audio/towers/g3/hottest.m4a",
+              "sentence": "July is the hottest month.",
+              "sentenceAudio": "audio/towers/g3/hottest-sentence.m4a"
+            },
+            {
+              "word": "faster",
+              "audio": "audio/towers/g3/faster.m4a",
+              "sentence": "A cheetah is faster than a horse.",
+              "sentenceAudio": "audio/towers/g3/faster-sentence.m4a"
+            },
+            {
+              "word": "tallest",
+              "audio": "audio/towers/g3/tallest.m4a",
+              "sentence": "She is the tallest in the class.",
+              "sentenceAudio": "audio/towers/g3/tallest-sentence.m4a"
+            },
+            {
+              "word": "nicer",
+              "audio": "audio/towers/g3/nicer.m4a",
+              "sentence": "A warm bath is nicer than a cold one.",
+              "sentenceAudio": "audio/towers/g3/nicer-sentence.m4a"
+            },
+            {
+              "word": "safest",
+              "audio": "audio/towers/g3/safest.m4a",
+              "sentence": "Hold my hand. That is the safest way.",
+              "sentenceAudio": "audio/towers/g3/safest-sentence.m4a"
+            },
+            {
+              "word": "sillier",
+              "audio": "audio/towers/g3/sillier.m4a",
+              "sentence": "This joke is sillier than the last one.",
+              "sentenceAudio": "audio/towers/g3/sillier-sentence.m4a"
+            },
+            {
+              "word": "funniest",
+              "audio": "audio/towers/g3/funniest.m4a",
+              "sentence": "That was the funniest movie ever.",
+              "sentenceAudio": "audio/towers/g3/funniest-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ness-ment",
+          "name": "-ness and -ment",
+          "boss": "loomina",
+          "tip": "-ness and -ment turn a word into a thing: kind becomes kindness, move becomes movement.",
+          "words": [
+            {
+              "word": "kindness",
+              "audio": "audio/towers/g3/kindness.m4a",
+              "sentence": "Thank you for your kindness.",
+              "sentenceAudio": "audio/towers/g3/kindness-sentence.m4a"
+            },
+            {
+              "word": "darkness",
+              "audio": "audio/towers/g3/darkness.m4a",
+              "sentence": "The bat flew in the darkness.",
+              "sentenceAudio": "audio/towers/g3/darkness-sentence.m4a"
+            },
+            {
+              "word": "sadness",
+              "audio": "audio/towers/g3/sadness.m4a",
+              "sentence": "Tears showed her sadness.",
+              "sentenceAudio": "audio/towers/g3/sadness-sentence.m4a"
+            },
+            {
+              "word": "goodness",
+              "audio": "audio/towers/g3/goodness.m4a",
+              "sentence": "My goodness, that is a big dog!",
+              "sentenceAudio": "audio/towers/g3/goodness-sentence.m4a"
+            },
+            {
+              "word": "payment",
+              "audio": "audio/towers/g3/payment.m4a",
+              "sentence": "The store took my payment.",
+              "sentenceAudio": "audio/towers/g3/payment-sentence.m4a"
+            },
+            {
+              "word": "movement",
+              "audio": "audio/towers/g3/movement.m4a",
+              "sentence": "The cat saw a movement in the grass.",
+              "sentenceAudio": "audio/towers/g3/movement-sentence.m4a"
+            },
+            {
+              "word": "agreement",
+              "audio": "audio/towers/g3/agreement.m4a",
+              "sentence": "We made an agreement to share.",
+              "sentenceAudio": "audio/towers/g3/agreement-sentence.m4a"
+            },
+            {
+              "word": "excitement",
+              "audio": "audio/towers/g3/excitement.m4a",
+              "sentence": "We could not hide our excitement.",
+              "sentenceAudio": "audio/towers/g3/excitement-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "y-to-i",
+          "name": "Change y to i before endings",
+          "boss": "yesterbot",
+          "tip": "Ends in a consonant and y? Change the y to i before most endings: happy, happily. beauty, beautiful. worry, worried.",
+          "words": [
+            {
+              "word": "happily",
+              "audio": "audio/towers/g3/happily.m4a",
+              "sentence": "We sang happily.",
+              "sentenceAudio": "audio/towers/g3/happily-sentence.m4a"
+            },
+            {
+              "word": "easily",
+              "audio": "audio/towers/g3/easily.m4a",
+              "sentence": "I can easily touch my toes.",
+              "sentenceAudio": "audio/towers/g3/easily-sentence.m4a"
+            },
+            {
+              "word": "angrily",
+              "audio": "audio/towers/g3/angrily.m4a",
+              "sentence": "The bear growled angrily.",
+              "sentenceAudio": "audio/towers/g3/angrily-sentence.m4a"
+            },
+            {
+              "word": "beautiful",
+              "audio": "audio/towers/g3/beautiful.m4a",
+              "sentence": "What a beautiful sunset.",
+              "sentenceAudio": "audio/towers/g3/beautiful-sentence.m4a"
+            },
+            {
+              "word": "plentiful",
+              "audio": "audio/towers/g3/plentiful.m4a",
+              "sentence": "Food is plentiful at the feast.",
+              "sentenceAudio": "audio/towers/g3/plentiful-sentence.m4a"
+            },
+            {
+              "word": "happiness",
+              "audio": "audio/towers/g3/happiness.m4a",
+              "sentence": "Puppies bring happiness.",
+              "sentenceAudio": "audio/towers/g3/happiness-sentence.m4a"
+            },
+            {
+              "word": "laziness",
+              "audio": "audio/towers/g3/laziness.m4a",
+              "sentence": "The sloth is famous for its laziness.",
+              "sentenceAudio": "audio/towers/g3/laziness-sentence.m4a"
+            },
+            {
+              "word": "worried",
+              "audio": "audio/towers/g3/worried.m4a",
+              "sentence": "I worried about the test.",
+              "sentenceAudio": "audio/towers/g3/worried-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "prefixes",
+          "name": "dis-, mis-, pre- and over-",
+          "boss": "quilliam",
+          "tip": "A prefix changes a word's meaning. dis- means not or the opposite: dislike. mis- means wrongly: misspell. pre- means before: preheat. over- means too much: overflow.",
+          "words": [
+            {
+              "word": "dislike",
+              "audio": "audio/towers/g3/dislike.m4a",
+              "sentence": "I dislike cold soup.",
+              "sentenceAudio": "audio/towers/g3/dislike-sentence.m4a"
+            },
+            {
+              "word": "disappear",
+              "audio": "audio/towers/g3/disappear.m4a",
+              "sentence": "The magician made the coin disappear.",
+              "sentenceAudio": "audio/towers/g3/disappear-sentence.m4a"
+            },
+            {
+              "word": "discover",
+              "audio": "audio/towers/g3/discover.m4a",
+              "sentence": "Scientists discover new things.",
+              "sentenceAudio": "audio/towers/g3/discover-sentence.m4a"
+            },
+            {
+              "word": "misspell",
+              "audio": "audio/towers/g3/misspell.m4a",
+              "sentence": "Try not to misspell your words.",
+              "sentenceAudio": "audio/towers/g3/misspell-sentence.m4a"
+            },
+            {
+              "word": "misplace",
+              "audio": "audio/towers/g3/misplace.m4a",
+              "sentence": "Did you misplace your shoes?",
+              "sentenceAudio": "audio/towers/g3/misplace-sentence.m4a"
+            },
+            {
+              "word": "preview",
+              "audio": "audio/towers/g3/preview.m4a",
+              "sentence": "We watched a preview of the movie.",
+              "sentenceAudio": "audio/towers/g3/preview-sentence.m4a"
+            },
+            {
+              "word": "preheat",
+              "audio": "audio/towers/g3/preheat.m4a",
+              "sentence": "Preheat the oven before baking.",
+              "sentenceAudio": "audio/towers/g3/preheat-sentence.m4a"
+            },
+            {
+              "word": "overflow",
+              "audio": "audio/towers/g3/overflow.m4a",
+              "sentence": "Turn off the tap or the tub will overflow.",
+              "sentenceAudio": "audio/towers/g3/overflow-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "plurals",
+          "name": "Irregular plurals",
+          "boss": "mouserton",
+          "tip": "Some plurals break the rules: one child, two children. one mouse, two mice. And f often changes to v before -es: one leaf, two leaves.",
+          "words": [
+            {
+              "word": "children",
+              "audio": "audio/towers/g3/children.m4a",
+              "sentence": "The children played tag.",
+              "sentenceAudio": "audio/towers/g3/children-sentence.m4a"
+            },
+            {
+              "word": "women",
+              "audio": "audio/towers/g3/women.m4a",
+              "sentence": "Two women waved at us.",
+              "sentenceAudio": "audio/towers/g3/women-sentence.m4a"
+            },
+            {
+              "word": "teeth",
+              "audio": "audio/towers/g3/teeth.m4a",
+              "sentence": "Brush your teeth twice a day.",
+              "sentenceAudio": "audio/towers/g3/teeth-sentence.m4a"
+            },
+            {
+              "word": "geese",
+              "audio": "audio/towers/g3/geese.m4a",
+              "sentence": "The geese flew south.",
+              "sentenceAudio": "audio/towers/g3/geese-sentence.m4a"
+            },
+            {
+              "word": "mice",
+              "audio": "audio/towers/g3/mice.m4a",
+              "sentence": "The mice nibbled the cheese.",
+              "sentenceAudio": "audio/towers/g3/mice-sentence.m4a"
+            },
+            {
+              "word": "leaves",
+              "audio": "audio/towers/g3/leaves.m4a",
+              "sentence": "The leaves turn red in fall.",
+              "sentenceAudio": "audio/towers/g3/leaves-sentence.m4a"
+            },
+            {
+              "word": "wolves",
+              "audio": "audio/towers/g3/wolves.m4a",
+              "sentence": "Wolves howl at the moon.",
+              "sentenceAudio": "audio/towers/g3/wolves-sentence.m4a"
+            },
+            {
+              "word": "knives",
+              "audio": "audio/towers/g3/knives.m4a",
+              "sentence": "Be careful with sharp knives.",
+              "sentenceAudio": "audio/towers/g3/knives-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-word-parts",
+          "name": "Review: word parts",
+          "boss": "mothew",
+          "review": [
+            "comparing",
+            "ness-ment",
+            "y-to-i",
+            "prefixes",
+            "plurals"
+          ],
+          "count": 12,
+          "tip": "Endings, prefixes and plurals that break the rules. Find the base word first, then add the parts."
+        },
+        {
+          "id": "homophones-1",
+          "name": "Homophones 1",
+          "boss": "oinkley",
+          "tip": "Homophones sound the same but are spelled differently and mean different things. Listen to the sentence to know which one to spell.",
+          "words": [
+            {
+              "word": "their",
+              "audio": "audio/towers/g3/their.m4a",
+              "sentence": "The kids washed their bikes.",
+              "sentenceAudio": "audio/towers/g3/their-sentence.m4a"
+            },
+            {
+              "word": "there",
+              "audio": "audio/towers/g3/there.m4a",
+              "sentence": "Put the box over there.",
+              "sentenceAudio": "audio/towers/g3/there-sentence.m4a"
+            },
+            {
+              "word": "which",
+              "audio": "audio/towers/g3/which.m4a",
+              "sentence": "Which one do you want?",
+              "sentenceAudio": "audio/towers/g3/which-sentence.m4a"
+            },
+            {
+              "word": "witch",
+              "audio": "audio/towers/g3/witch.m4a",
+              "sentence": "The witch flew on a broom.",
+              "sentenceAudio": "audio/towers/g3/witch-sentence.m4a"
+            },
+            {
+              "word": "whole",
+              "audio": "audio/towers/g3/whole.m4a",
+              "sentence": "I ate the whole pizza.",
+              "sentenceAudio": "audio/towers/g3/whole-sentence.m4a"
+            },
+            {
+              "word": "hole",
+              "audio": "audio/towers/g3/hole.m4a",
+              "sentence": "The dog dug a hole.",
+              "sentenceAudio": "audio/towers/g3/hole-sentence.m4a"
+            },
+            {
+              "word": "flower",
+              "audio": "audio/towers/g3/flower.m4a",
+              "sentence": "The flower smells sweet.",
+              "sentenceAudio": "audio/towers/g3/flower-sentence.m4a"
+            },
+            {
+              "word": "flour",
+              "audio": "audio/towers/g3/flour.m4a",
+              "sentence": "We need flour to bake a cake.",
+              "sentenceAudio": "audio/towers/g3/flour-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "homophones-2",
+          "name": "Homophones 2",
+          "boss": "purrington",
+          "tip": "More homophones. Listen to the whole sentence before you spell.",
+          "words": [
+            {
+              "word": "tail",
+              "audio": "audio/towers/g3/tail.m4a",
+              "sentence": "The dog wags its tail.",
+              "sentenceAudio": "audio/towers/g3/tail-sentence.m4a"
+            },
+            {
+              "word": "tale",
+              "audio": "audio/towers/g3/tale.m4a",
+              "sentence": "Grandma told us a tale about a dragon.",
+              "sentenceAudio": "audio/towers/g3/tale-sentence.m4a"
+            },
+            {
+              "word": "meet",
+              "audio": "audio/towers/g3/meet.m4a",
+              "sentence": "Nice to meet you.",
+              "sentenceAudio": "audio/towers/g3/meet-sentence.m4a"
+            },
+            {
+              "word": "meat",
+              "audio": "audio/towers/g3/meat.m4a",
+              "sentence": "The lion ate the meat.",
+              "sentenceAudio": "audio/towers/g3/meat-sentence.m4a"
+            },
+            {
+              "word": "road",
+              "audio": "audio/towers/g3/road.m4a",
+              "sentence": "Look both ways before you cross the road.",
+              "sentenceAudio": "audio/towers/g3/road-sentence.m4a"
+            },
+            {
+              "word": "rode",
+              "audio": "audio/towers/g3/rode.m4a",
+              "sentence": "I rode my bike to the park.",
+              "sentenceAudio": "audio/towers/g3/rode-sentence.m4a"
+            },
+            {
+              "word": "week",
+              "audio": "audio/towers/g3/week.m4a",
+              "sentence": "A week has seven days.",
+              "sentenceAudio": "audio/towers/g3/week-sentence.m4a"
+            },
+            {
+              "word": "weak",
+              "audio": "audio/towers/g3/weak.m4a",
+              "sentence": "I felt weak when I was sick.",
+              "sentenceAudio": "audio/towers/g3/weak-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Top of the tower",
+          "boss": "sharkles",
+          "review": "all",
+          "count": 15,
+          "tip": "Everything you've learned in this tower. Take your time.",
+          "intro": [
+            "* At the top of the tower, a fin glides between the tallest shelves.",
+            "* \"SHHH! Welcome to the top floor. Every word in this tower lives here.\"",
+            "* \"Syllables, endings, homophones. Check them all out, if you can.\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "TOWER OF ROOTS",
+      "grade": "4th grade",
+      "order": 4,
+      "reviewWords": 2,
+      "floors": [
+        {
+          "id": "schwa",
+          "name": "Lazy a at the start",
+          "boss": "cheeks",
+          "tip": "Some vowels get lazy and just say uh. This lazy sound is called a schwa. At the start of these words, a says uh: a-lone, a-sleep.",
+          "words": [
+            {
+              "word": "alone",
+              "audio": "audio/towers/g4/alone.m4a",
+              "sentence": "The cat likes to be alone.",
+              "sentenceAudio": "audio/towers/g4/alone-sentence.m4a"
+            },
+            {
+              "word": "asleep",
+              "audio": "audio/towers/g4/asleep.m4a",
+              "sentence": "The baby fell asleep.",
+              "sentenceAudio": "audio/towers/g4/asleep-sentence.m4a"
+            },
+            {
+              "word": "awake",
+              "audio": "audio/towers/g4/awake.m4a",
+              "sentence": "I was awake before the sun came up.",
+              "sentenceAudio": "audio/towers/g4/awake-sentence.m4a"
+            },
+            {
+              "word": "ahead",
+              "audio": "audio/towers/g4/ahead.m4a",
+              "sentence": "Go on ahead of me.",
+              "sentenceAudio": "audio/towers/g4/ahead-sentence.m4a"
+            },
+            {
+              "word": "afraid",
+              "audio": "audio/towers/g4/afraid.m4a",
+              "sentence": "Are you afraid of the dark?",
+              "sentenceAudio": "audio/towers/g4/afraid-sentence.m4a"
+            },
+            {
+              "word": "across",
+              "audio": "audio/towers/g4/across.m4a",
+              "sentence": "We swam across the lake.",
+              "sentenceAudio": "audio/towers/g4/across-sentence.m4a"
+            },
+            {
+              "word": "apart",
+              "audio": "audio/towers/g4/apart.m4a",
+              "sentence": "Take the toy apart.",
+              "sentenceAudio": "audio/towers/g4/apart-sentence.m4a"
+            },
+            {
+              "word": "amount",
+              "audio": "audio/towers/g4/amount.m4a",
+              "sentence": "Add a small amount of salt.",
+              "sentenceAudio": "audio/towers/g4/amount-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "al-el-il",
+          "name": "-al, -el and -il endings",
+          "boss": "cactilda",
+          "tip": "At the end of a word, al, el and il can all sound like ul: an-i-mal, cam-el, pen-cil. Learn which one each word uses.",
+          "words": [
+            {
+              "word": "animal",
+              "audio": "audio/towers/g4/animal.m4a",
+              "sentence": "A whale is a huge animal.",
+              "sentenceAudio": "audio/towers/g4/animal-sentence.m4a"
+            },
+            {
+              "word": "festival",
+              "audio": "audio/towers/g4/festival.m4a",
+              "sentence": "We went to the music festival.",
+              "sentenceAudio": "audio/towers/g4/festival-sentence.m4a"
+            },
+            {
+              "word": "metal",
+              "audio": "audio/towers/g4/metal.m4a",
+              "sentence": "The spoon is made of metal.",
+              "sentenceAudio": "audio/towers/g4/metal-sentence.m4a"
+            },
+            {
+              "word": "camel",
+              "audio": "audio/towers/g4/camel.m4a",
+              "sentence": "A camel has a hump.",
+              "sentenceAudio": "audio/towers/g4/camel-sentence.m4a"
+            },
+            {
+              "word": "tunnel",
+              "audio": "audio/towers/g4/tunnel.m4a",
+              "sentence": "The train went through the tunnel.",
+              "sentenceAudio": "audio/towers/g4/tunnel-sentence.m4a"
+            },
+            {
+              "word": "squirrel",
+              "audio": "audio/towers/g4/squirrel.m4a",
+              "sentence": "The squirrel hid a nut.",
+              "sentenceAudio": "audio/towers/g4/squirrel-sentence.m4a"
+            },
+            {
+              "word": "pencil",
+              "audio": "audio/towers/g4/pencil.m4a",
+              "sentence": "Sharpen your pencil.",
+              "sentenceAudio": "audio/towers/g4/pencil-sentence.m4a"
+            },
+            {
+              "word": "fossil",
+              "audio": "audio/towers/g4/fossil.m4a",
+              "sentence": "We found a fossil of a shell.",
+              "sentenceAudio": "audio/towers/g4/fossil-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "en-on-an",
+          "name": "-en, -on and -an endings",
+          "boss": "waffledrake",
+          "tip": "At the end of a word, en, on and an often sound the same: chick-en, drag-on, hu-man.",
+          "words": [
+            {
+              "word": "dragon",
+              "audio": "audio/towers/g4/dragon.m4a",
+              "sentence": "The dragon breathed fire.",
+              "sentenceAudio": "audio/towers/g4/dragon-sentence.m4a"
+            },
+            {
+              "word": "lemon",
+              "audio": "audio/towers/g4/lemon.m4a",
+              "sentence": "The lemon tasted sour.",
+              "sentenceAudio": "audio/towers/g4/lemon-sentence.m4a"
+            },
+            {
+              "word": "wagon",
+              "audio": "audio/towers/g4/wagon.m4a",
+              "sentence": "Pull the wagon up the hill.",
+              "sentenceAudio": "audio/towers/g4/wagon-sentence.m4a"
+            },
+            {
+              "word": "button",
+              "audio": "audio/towers/g4/button.m4a",
+              "sentence": "Push the red button.",
+              "sentenceAudio": "audio/towers/g4/button-sentence.m4a"
+            },
+            {
+              "word": "cotton",
+              "audio": "audio/towers/g4/cotton.m4a",
+              "sentence": "My shirt is made of cotton.",
+              "sentenceAudio": "audio/towers/g4/cotton-sentence.m4a"
+            },
+            {
+              "word": "chicken",
+              "audio": "audio/towers/g4/chicken.m4a",
+              "sentence": "The chicken laid an egg.",
+              "sentenceAudio": "audio/towers/g4/chicken-sentence.m4a"
+            },
+            {
+              "word": "frozen",
+              "audio": "audio/towers/g4/frozen.m4a",
+              "sentence": "The pond is frozen solid.",
+              "sentenceAudio": "audio/towers/g4/frozen-sentence.m4a"
+            },
+            {
+              "word": "human",
+              "audio": "audio/towers/g4/human.m4a",
+              "sentence": "Every human needs water.",
+              "sentenceAudio": "audio/towers/g4/human-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "tion-sion",
+          "name": "-tion and -sion",
+          "boss": "drizzelda",
+          "tip": "At the end of a word, tion says shun: ac-tion. sion can say shun or zhun: vi-sion, ex-plo-sion.",
+          "words": [
+            {
+              "word": "action",
+              "audio": "audio/towers/g4/action.m4a",
+              "sentence": "The movie was full of action.",
+              "sentenceAudio": "audio/towers/g4/action-sentence.m4a"
+            },
+            {
+              "word": "station",
+              "audio": "audio/towers/g4/station.m4a",
+              "sentence": "The train pulled into the station.",
+              "sentenceAudio": "audio/towers/g4/station-sentence.m4a"
+            },
+            {
+              "word": "question",
+              "audio": "audio/towers/g4/question.m4a",
+              "sentence": "Raise your hand to ask a question.",
+              "sentenceAudio": "audio/towers/g4/question-sentence.m4a"
+            },
+            {
+              "word": "vacation",
+              "audio": "audio/towers/g4/vacation.m4a",
+              "sentence": "We went to the beach on vacation.",
+              "sentenceAudio": "audio/towers/g4/vacation-sentence.m4a"
+            },
+            {
+              "word": "addition",
+              "audio": "audio/towers/g4/addition.m4a",
+              "sentence": "Two plus two is an addition problem.",
+              "sentenceAudio": "audio/towers/g4/addition-sentence.m4a"
+            },
+            {
+              "word": "vision",
+              "audio": "audio/towers/g4/vision.m4a",
+              "sentence": "Glasses help my vision.",
+              "sentenceAudio": "audio/towers/g4/vision-sentence.m4a"
+            },
+            {
+              "word": "decision",
+              "audio": "audio/towers/g4/decision.m4a",
+              "sentence": "That was a hard decision.",
+              "sentenceAudio": "audio/towers/g4/decision-sentence.m4a"
+            },
+            {
+              "word": "explosion",
+              "audio": "audio/towers/g4/explosion.m4a",
+              "sentence": "The volcano had a big explosion.",
+              "sentenceAudio": "audio/towers/g4/explosion-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-endings",
+          "name": "Review: lazy vowels and endings",
+          "boss": "blotch",
+          "review": [
+            "schwa",
+            "al-el-il",
+            "en-on-an",
+            "tion-sion"
+          ],
+          "count": 12,
+          "tip": "Lazy schwa sounds, and endings that sound alike. Picture the word before you spell the ending."
+        },
+        {
+          "id": "ture",
+          "name": "-ture",
+          "boss": "huego",
+          "tip": "ture at the end of a word sounds like cher: pic-ture, na-ture.",
+          "words": [
+            {
+              "word": "picture",
+              "audio": "audio/towers/g4/picture.m4a",
+              "sentence": "Draw a picture of your family.",
+              "sentenceAudio": "audio/towers/g4/picture-sentence.m4a"
+            },
+            {
+              "word": "nature",
+              "audio": "audio/towers/g4/nature.m4a",
+              "sentence": "We took a walk in nature.",
+              "sentenceAudio": "audio/towers/g4/nature-sentence.m4a"
+            },
+            {
+              "word": "future",
+              "audio": "audio/towers/g4/future.m4a",
+              "sentence": "What do you want to be in the future?",
+              "sentenceAudio": "audio/towers/g4/future-sentence.m4a"
+            },
+            {
+              "word": "capture",
+              "audio": "audio/towers/g4/capture.m4a",
+              "sentence": "The net will capture the butterfly.",
+              "sentenceAudio": "audio/towers/g4/capture-sentence.m4a"
+            },
+            {
+              "word": "mixture",
+              "audio": "audio/towers/g4/mixture.m4a",
+              "sentence": "Stir the mixture well.",
+              "sentenceAudio": "audio/towers/g4/mixture-sentence.m4a"
+            },
+            {
+              "word": "adventure",
+              "audio": "audio/towers/g4/adventure.m4a",
+              "sentence": "We went on an adventure.",
+              "sentenceAudio": "audio/towers/g4/adventure-sentence.m4a"
+            },
+            {
+              "word": "creature",
+              "audio": "audio/towers/g4/creature.m4a",
+              "sentence": "A strange creature lives in the lake.",
+              "sentenceAudio": "audio/towers/g4/creature-sentence.m4a"
+            },
+            {
+              "word": "furniture",
+              "audio": "audio/towers/g4/furniture.m4a",
+              "sentence": "We moved the furniture.",
+              "sentenceAudio": "audio/towers/g4/furniture-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ous",
+          "name": "-ous",
+          "boss": "purrington",
+          "tip": "-ous means full of: famous means full of fame. It sounds like us at the end.",
+          "words": [
+            {
+              "word": "famous",
+              "audio": "audio/towers/g4/famous.m4a",
+              "sentence": "The singer is famous.",
+              "sentenceAudio": "audio/towers/g4/famous-sentence.m4a"
+            },
+            {
+              "word": "nervous",
+              "audio": "audio/towers/g4/nervous.m4a",
+              "sentence": "I feel nervous before a test.",
+              "sentenceAudio": "audio/towers/g4/nervous-sentence.m4a"
+            },
+            {
+              "word": "enormous",
+              "audio": "audio/towers/g4/enormous.m4a",
+              "sentence": "A whale is enormous.",
+              "sentenceAudio": "audio/towers/g4/enormous-sentence.m4a"
+            },
+            {
+              "word": "dangerous",
+              "audio": "audio/towers/g4/dangerous.m4a",
+              "sentence": "Lightning is dangerous.",
+              "sentenceAudio": "audio/towers/g4/dangerous-sentence.m4a"
+            },
+            {
+              "word": "curious",
+              "audio": "audio/towers/g4/curious.m4a",
+              "sentence": "Cats are curious.",
+              "sentenceAudio": "audio/towers/g4/curious-sentence.m4a"
+            },
+            {
+              "word": "generous",
+              "audio": "audio/towers/g4/generous.m4a",
+              "sentence": "It was generous of you to share.",
+              "sentenceAudio": "audio/towers/g4/generous-sentence.m4a"
+            },
+            {
+              "word": "gorgeous",
+              "audio": "audio/towers/g4/gorgeous.m4a",
+              "sentence": "What a gorgeous sunset.",
+              "sentenceAudio": "audio/towers/g4/gorgeous-sentence.m4a"
+            },
+            {
+              "word": "jealous",
+              "audio": "audio/towers/g4/jealous.m4a",
+              "sentence": "My brother was jealous of my new bike.",
+              "sentenceAudio": "audio/towers/g4/jealous-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "able-ible",
+          "name": "-able and -ible",
+          "boss": "dollop",
+          "tip": "-able and -ible mean can be. If the root is a whole word, it's usually -able: wash, washable. If it isn't, it's usually -ible: visible.",
+          "words": [
+            {
+              "word": "washable",
+              "audio": "audio/towers/g4/washable.m4a",
+              "sentence": "These markers are washable.",
+              "sentenceAudio": "audio/towers/g4/washable-sentence.m4a"
+            },
+            {
+              "word": "breakable",
+              "audio": "audio/towers/g4/breakable.m4a",
+              "sentence": "Be gentle. The vase is breakable.",
+              "sentenceAudio": "audio/towers/g4/breakable-sentence.m4a"
+            },
+            {
+              "word": "comfortable",
+              "audio": "audio/towers/g4/comfortable.m4a",
+              "sentence": "This chair is comfortable.",
+              "sentenceAudio": "audio/towers/g4/comfortable-sentence.m4a"
+            },
+            {
+              "word": "enjoyable",
+              "audio": "audio/towers/g4/enjoyable.m4a",
+              "sentence": "The trip was enjoyable.",
+              "sentenceAudio": "audio/towers/g4/enjoyable-sentence.m4a"
+            },
+            {
+              "word": "visible",
+              "audio": "audio/towers/g4/visible.m4a",
+              "sentence": "The moon is visible tonight.",
+              "sentenceAudio": "audio/towers/g4/visible-sentence.m4a"
+            },
+            {
+              "word": "flexible",
+              "audio": "audio/towers/g4/flexible.m4a",
+              "sentence": "A rubber band is flexible.",
+              "sentenceAudio": "audio/towers/g4/flexible-sentence.m4a"
+            },
+            {
+              "word": "terrible",
+              "audio": "audio/towers/g4/terrible.m4a",
+              "sentence": "I had a terrible dream.",
+              "sentenceAudio": "audio/towers/g4/terrible-sentence.m4a"
+            },
+            {
+              "word": "edible",
+              "audio": "audio/towers/g4/edible.m4a",
+              "sentence": "Are these berries edible?",
+              "sentenceAudio": "audio/towers/g4/edible-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "people-words",
+          "name": "-er, -or and -ist",
+          "boss": "mustachio",
+          "tip": "-er, -or and -ist name a person who does something: a builder builds, a visitor visits, an artist makes art.",
+          "words": [
+            {
+              "word": "builder",
+              "audio": "audio/towers/g4/builder.m4a",
+              "sentence": "The builder fixed our roof.",
+              "sentenceAudio": "audio/towers/g4/builder-sentence.m4a"
+            },
+            {
+              "word": "swimmer",
+              "audio": "audio/towers/g4/swimmer.m4a",
+              "sentence": "She is a fast swimmer.",
+              "sentenceAudio": "audio/towers/g4/swimmer-sentence.m4a"
+            },
+            {
+              "word": "visitor",
+              "audio": "audio/towers/g4/visitor.m4a",
+              "sentence": "We had a visitor today.",
+              "sentenceAudio": "audio/towers/g4/visitor-sentence.m4a"
+            },
+            {
+              "word": "inventor",
+              "audio": "audio/towers/g4/inventor.m4a",
+              "sentence": "The inventor made a new machine.",
+              "sentenceAudio": "audio/towers/g4/inventor-sentence.m4a"
+            },
+            {
+              "word": "sailor",
+              "audio": "audio/towers/g4/sailor.m4a",
+              "sentence": "The sailor steered the ship.",
+              "sentenceAudio": "audio/towers/g4/sailor-sentence.m4a"
+            },
+            {
+              "word": "artist",
+              "audio": "audio/towers/g4/artist.m4a",
+              "sentence": "The artist painted a mural.",
+              "sentenceAudio": "audio/towers/g4/artist-sentence.m4a"
+            },
+            {
+              "word": "dentist",
+              "audio": "audio/towers/g4/dentist.m4a",
+              "sentence": "The dentist cleaned my teeth.",
+              "sentenceAudio": "audio/towers/g4/dentist-sentence.m4a"
+            },
+            {
+              "word": "tourist",
+              "audio": "audio/towers/g4/tourist.m4a",
+              "sentence": "The tourist took lots of photos.",
+              "sentenceAudio": "audio/towers/g4/tourist-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-suffixes",
+          "name": "Review: suffixes",
+          "boss": "grumblerock",
+          "review": [
+            "ture",
+            "ous",
+            "able-ible",
+            "people-words"
+          ],
+          "count": 12,
+          "tip": "-ture, -ous, -able, -ible, -er, -or and -ist. Find the base word, then the ending."
+        },
+        {
+          "id": "ie-ei",
+          "name": "ie and ei",
+          "boss": "barkley",
+          "tip": "Use i before e, except after c, or when it says a, as in neighbor and weigh.",
+          "words": [
+            {
+              "word": "believe",
+              "audio": "audio/towers/g4/believe.m4a",
+              "sentence": "I believe in you.",
+              "sentenceAudio": "audio/towers/g4/believe-sentence.m4a"
+            },
+            {
+              "word": "piece",
+              "audio": "audio/towers/g4/piece.m4a",
+              "sentence": "Can I have a piece of cake?",
+              "sentenceAudio": "audio/towers/g4/piece-sentence.m4a"
+            },
+            {
+              "word": "field",
+              "audio": "audio/towers/g4/field.m4a",
+              "sentence": "Cows graze in the field.",
+              "sentenceAudio": "audio/towers/g4/field-sentence.m4a"
+            },
+            {
+              "word": "chief",
+              "audio": "audio/towers/g4/chief.m4a",
+              "sentence": "The fire chief drove the truck.",
+              "sentenceAudio": "audio/towers/g4/chief-sentence.m4a"
+            },
+            {
+              "word": "receive",
+              "audio": "audio/towers/g4/receive.m4a",
+              "sentence": "Did you receive my letter?",
+              "sentenceAudio": "audio/towers/g4/receive-sentence.m4a"
+            },
+            {
+              "word": "ceiling",
+              "audio": "audio/towers/g4/ceiling.m4a",
+              "sentence": "A spider hung from the ceiling.",
+              "sentenceAudio": "audio/towers/g4/ceiling-sentence.m4a"
+            },
+            {
+              "word": "neighbor",
+              "audio": "audio/towers/g4/neighbor.m4a",
+              "sentence": "Our neighbor has a dog.",
+              "sentenceAudio": "audio/towers/g4/neighbor-sentence.m4a"
+            },
+            {
+              "word": "weigh",
+              "audio": "audio/towers/g4/weigh.m4a",
+              "sentence": "How much do you weigh?",
+              "sentenceAudio": "audio/towers/g4/weigh-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "not-prefixes",
+          "name": "in-, im- and non-",
+          "boss": "oinkley",
+          "tip": "in-, im- and non- all mean not. Use im- before b, m or p: impossible, impatient.",
+          "words": [
+            {
+              "word": "incorrect",
+              "audio": "audio/towers/g4/incorrect.m4a",
+              "sentence": "That answer is incorrect.",
+              "sentenceAudio": "audio/towers/g4/incorrect-sentence.m4a"
+            },
+            {
+              "word": "incomplete",
+              "audio": "audio/towers/g4/incomplete.m4a",
+              "sentence": "My puzzle is incomplete.",
+              "sentenceAudio": "audio/towers/g4/incomplete-sentence.m4a"
+            },
+            {
+              "word": "inactive",
+              "audio": "audio/towers/g4/inactive.m4a",
+              "sentence": "The volcano is inactive.",
+              "sentenceAudio": "audio/towers/g4/inactive-sentence.m4a"
+            },
+            {
+              "word": "impatient",
+              "audio": "audio/towers/g4/impatient.m4a",
+              "sentence": "Try not to be impatient. Wait your turn.",
+              "sentenceAudio": "audio/towers/g4/impatient-sentence.m4a"
+            },
+            {
+              "word": "impossible",
+              "audio": "audio/towers/g4/impossible.m4a",
+              "sentence": "Nothing is impossible.",
+              "sentenceAudio": "audio/towers/g4/impossible-sentence.m4a"
+            },
+            {
+              "word": "imperfect",
+              "audio": "audio/towers/g4/imperfect.m4a",
+              "sentence": "The vase was imperfect, but I loved it.",
+              "sentenceAudio": "audio/towers/g4/imperfect-sentence.m4a"
+            },
+            {
+              "word": "nonstop",
+              "audio": "audio/towers/g4/nonstop.m4a",
+              "sentence": "It rained nonstop all day.",
+              "sentenceAudio": "audio/towers/g4/nonstop-sentence.m4a"
+            },
+            {
+              "word": "nonfiction",
+              "audio": "audio/towers/g4/nonfiction.m4a",
+              "sentence": "A nonfiction book has real facts.",
+              "sentenceAudio": "audio/towers/g4/nonfiction-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "number-prefixes",
+          "name": "uni-, bi- and tri-",
+          "boss": "boingo",
+          "tip": "Number prefixes: uni- means one, bi- means two, and tri- means three.",
+          "words": [
+            {
+              "word": "unicorn",
+              "audio": "audio/towers/g4/unicorn.m4a",
+              "sentence": "A unicorn has one horn.",
+              "sentenceAudio": "audio/towers/g4/unicorn-sentence.m4a"
+            },
+            {
+              "word": "uniform",
+              "audio": "audio/towers/g4/uniform.m4a",
+              "sentence": "The team wore a blue uniform.",
+              "sentenceAudio": "audio/towers/g4/uniform-sentence.m4a"
+            },
+            {
+              "word": "unicycle",
+              "audio": "audio/towers/g4/unicycle.m4a",
+              "sentence": "It is hard to ride a unicycle.",
+              "sentenceAudio": "audio/towers/g4/unicycle-sentence.m4a"
+            },
+            {
+              "word": "bicycle",
+              "audio": "audio/towers/g4/bicycle.m4a",
+              "sentence": "I ride my bicycle to school.",
+              "sentenceAudio": "audio/towers/g4/bicycle-sentence.m4a"
+            },
+            {
+              "word": "binoculars",
+              "audio": "audio/towers/g4/binoculars.m4a",
+              "sentence": "Look at the birds with binoculars.",
+              "sentenceAudio": "audio/towers/g4/binoculars-sentence.m4a"
+            },
+            {
+              "word": "triangle",
+              "audio": "audio/towers/g4/triangle.m4a",
+              "sentence": "A triangle has three sides.",
+              "sentenceAudio": "audio/towers/g4/triangle-sentence.m4a"
+            },
+            {
+              "word": "tricycle",
+              "audio": "audio/towers/g4/tricycle.m4a",
+              "sentence": "My little brother rides a tricycle.",
+              "sentenceAudio": "audio/towers/g4/tricycle-sentence.m4a"
+            },
+            {
+              "word": "tripod",
+              "audio": "audio/towers/g4/tripod.m4a",
+              "sentence": "The camera sits on a tripod.",
+              "sentenceAudio": "audio/towers/g4/tripod-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "greek",
+          "name": "Greek word parts",
+          "boss": "lanterna",
+          "tip": "Greek word parts: tele means far, scope means look, phone means sound, graph means write, micro means small.",
+          "words": [
+            {
+              "word": "telephone",
+              "audio": "audio/towers/g4/telephone.m4a",
+              "sentence": "Answer the telephone.",
+              "sentenceAudio": "audio/towers/g4/telephone-sentence.m4a"
+            },
+            {
+              "word": "telescope",
+              "audio": "audio/towers/g4/telescope.m4a",
+              "sentence": "We saw the moon through a telescope.",
+              "sentenceAudio": "audio/towers/g4/telescope-sentence.m4a"
+            },
+            {
+              "word": "microphone",
+              "audio": "audio/towers/g4/microphone.m4a",
+              "sentence": "Sing into the microphone.",
+              "sentenceAudio": "audio/towers/g4/microphone-sentence.m4a"
+            },
+            {
+              "word": "microscope",
+              "audio": "audio/towers/g4/microscope.m4a",
+              "sentence": "Look at the cell under the microscope.",
+              "sentenceAudio": "audio/towers/g4/microscope-sentence.m4a"
+            },
+            {
+              "word": "autograph",
+              "audio": "audio/towers/g4/autograph.m4a",
+              "sentence": "The player wrote his autograph on my ball.",
+              "sentenceAudio": "audio/towers/g4/autograph-sentence.m4a"
+            },
+            {
+              "word": "paragraph",
+              "audio": "audio/towers/g4/paragraph.m4a",
+              "sentence": "Read the first paragraph.",
+              "sentenceAudio": "audio/towers/g4/paragraph-sentence.m4a"
+            },
+            {
+              "word": "photograph",
+              "audio": "audio/towers/g4/photograph.m4a",
+              "sentence": "Take a photograph of the sunset.",
+              "sentenceAudio": "audio/towers/g4/photograph-sentence.m4a"
+            },
+            {
+              "word": "symphony",
+              "audio": "audio/towers/g4/symphony.m4a",
+              "sentence": "The orchestra played a symphony.",
+              "sentenceAudio": "audio/towers/g4/symphony-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-word-parts",
+          "name": "Review: word parts",
+          "boss": "gumble",
+          "review": [
+            "ie-ei",
+            "not-prefixes",
+            "number-prefixes",
+            "greek"
+          ],
+          "count": 12,
+          "tip": "ie and ei, prefixes that mean not, number prefixes and Greek parts. Break each word into parts."
+        },
+        {
+          "id": "latin",
+          "name": "Latin roots",
+          "boss": "quilliam",
+          "tip": "Latin word parts: port means carry, rupt means break, struct means build, and dict means say.",
+          "words": [
+            {
+              "word": "transport",
+              "audio": "audio/towers/g4/transport.m4a",
+              "sentence": "Trucks transport food to stores.",
+              "sentenceAudio": "audio/towers/g4/transport-sentence.m4a"
+            },
+            {
+              "word": "import",
+              "audio": "audio/towers/g4/import.m4a",
+              "sentence": "Some countries import bananas.",
+              "sentenceAudio": "audio/towers/g4/import-sentence.m4a"
+            },
+            {
+              "word": "erupt",
+              "audio": "audio/towers/g4/erupt.m4a",
+              "sentence": "The volcano might erupt.",
+              "sentenceAudio": "audio/towers/g4/erupt-sentence.m4a"
+            },
+            {
+              "word": "interrupt",
+              "audio": "audio/towers/g4/interrupt.m4a",
+              "sentence": "Please do not interrupt.",
+              "sentenceAudio": "audio/towers/g4/interrupt-sentence.m4a"
+            },
+            {
+              "word": "construct",
+              "audio": "audio/towers/g4/construct.m4a",
+              "sentence": "Workers construct a bridge.",
+              "sentenceAudio": "audio/towers/g4/construct-sentence.m4a"
+            },
+            {
+              "word": "instruct",
+              "audio": "audio/towers/g4/instruct.m4a",
+              "sentence": "The coach will instruct the team.",
+              "sentenceAudio": "audio/towers/g4/instruct-sentence.m4a"
+            },
+            {
+              "word": "predict",
+              "audio": "audio/towers/g4/predict.m4a",
+              "sentence": "Can you predict who will win?",
+              "sentenceAudio": "audio/towers/g4/predict-sentence.m4a"
+            },
+            {
+              "word": "dictionary",
+              "audio": "audio/towers/g4/dictionary.m4a",
+              "sentence": "Look up the word in the dictionary.",
+              "sentenceAudio": "audio/towers/g4/dictionary-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "silent-consonants",
+          "name": "Silent consonants",
+          "boss": "sharkles",
+          "tip": "Some consonants are silent: the g in sign, the n in autumn, the c in muscle, the t in castle.",
+          "intro": [
+            "* A fin glides between the bookshelves.",
+            "* \"SHHH! I am SHARKLES, Head Librarian. This is the QUIETEST floor of all.\"",
+            "* \"Some letters here are so quiet, they make no sound at all.\""
+          ],
+          "words": [
+            {
+              "word": "sign",
+              "audio": "audio/towers/g4/sign.m4a",
+              "sentence": "Stop at the stop sign.",
+              "sentenceAudio": "audio/towers/g4/sign-sentence.m4a"
+            },
+            {
+              "word": "design",
+              "audio": "audio/towers/g4/design.m4a",
+              "sentence": "She will design a new dress.",
+              "sentenceAudio": "audio/towers/g4/design-sentence.m4a"
+            },
+            {
+              "word": "autumn",
+              "audio": "audio/towers/g4/autumn.m4a",
+              "sentence": "Leaves fall in autumn.",
+              "sentenceAudio": "audio/towers/g4/autumn-sentence.m4a"
+            },
+            {
+              "word": "column",
+              "audio": "audio/towers/g4/column.m4a",
+              "sentence": "Add up the numbers in each column.",
+              "sentenceAudio": "audio/towers/g4/column-sentence.m4a"
+            },
+            {
+              "word": "muscle",
+              "audio": "audio/towers/g4/muscle.m4a",
+              "sentence": "Exercise builds muscle.",
+              "sentenceAudio": "audio/towers/g4/muscle-sentence.m4a"
+            },
+            {
+              "word": "castle",
+              "audio": "audio/towers/g4/castle.m4a",
+              "sentence": "The king lives in a castle.",
+              "sentenceAudio": "audio/towers/g4/castle-sentence.m4a"
+            },
+            {
+              "word": "whistle",
+              "audio": "audio/towers/g4/whistle.m4a",
+              "sentence": "The coach blew a whistle.",
+              "sentenceAudio": "audio/towers/g4/whistle-sentence.m4a"
+            },
+            {
+              "word": "listen",
+              "audio": "audio/towers/g4/listen.m4a",
+              "sentence": "Please listen carefully.",
+              "sentenceAudio": "audio/towers/g4/listen-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "doubling",
+          "name": "Doubling in longer words",
+          "boss": "buzzwell",
+          "tip": "In longer words, double the last consonant only if the last syllable is the loud one: be-GIN, beginning. If it isn't, don't: VIS-it, visiting.",
+          "words": [
+            {
+              "word": "beginning",
+              "audio": "audio/towers/g4/beginning.m4a",
+              "sentence": "This is the beginning of the story.",
+              "sentenceAudio": "audio/towers/g4/beginning-sentence.m4a"
+            },
+            {
+              "word": "forgotten",
+              "audio": "audio/towers/g4/forgotten.m4a",
+              "sentence": "I have forgotten my lunch.",
+              "sentenceAudio": "audio/towers/g4/forgotten-sentence.m4a"
+            },
+            {
+              "word": "admitted",
+              "audio": "audio/towers/g4/admitted.m4a",
+              "sentence": "He admitted he was wrong.",
+              "sentenceAudio": "audio/towers/g4/admitted-sentence.m4a"
+            },
+            {
+              "word": "regretted",
+              "audio": "audio/towers/g4/regretted.m4a",
+              "sentence": "I regretted eating so much candy.",
+              "sentenceAudio": "audio/towers/g4/regretted-sentence.m4a"
+            },
+            {
+              "word": "controlled",
+              "audio": "audio/towers/g4/controlled.m4a",
+              "sentence": "She controlled the remote car.",
+              "sentenceAudio": "audio/towers/g4/controlled-sentence.m4a"
+            },
+            {
+              "word": "visiting",
+              "audio": "audio/towers/g4/visiting.m4a",
+              "sentence": "We are visiting Grandma.",
+              "sentenceAudio": "audio/towers/g4/visiting-sentence.m4a"
+            },
+            {
+              "word": "opened",
+              "audio": "audio/towers/g4/opened.m4a",
+              "sentence": "I opened the gift.",
+              "sentenceAudio": "audio/towers/g4/opened-sentence.m4a"
+            },
+            {
+              "word": "happened",
+              "audio": "audio/towers/g4/happened.m4a",
+              "sentence": "What happened?",
+              "sentenceAudio": "audio/towers/g4/happened-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "ance-ence",
+          "name": "-ance and -ence",
+          "boss": "loomina",
+          "tip": "-ance and -ence sound alike at the end of a word. Learn which ending each word uses: dis-tance, si-lence.",
+          "words": [
+            {
+              "word": "distance",
+              "audio": "audio/towers/g4/distance.m4a",
+              "sentence": "The mountain is a long distance away.",
+              "sentenceAudio": "audio/towers/g4/distance-sentence.m4a"
+            },
+            {
+              "word": "balance",
+              "audio": "audio/towers/g4/balance.m4a",
+              "sentence": "Can you balance on one foot?",
+              "sentenceAudio": "audio/towers/g4/balance-sentence.m4a"
+            },
+            {
+              "word": "entrance",
+              "audio": "audio/towers/g4/entrance.m4a",
+              "sentence": "Meet me at the entrance.",
+              "sentenceAudio": "audio/towers/g4/entrance-sentence.m4a"
+            },
+            {
+              "word": "silence",
+              "audio": "audio/towers/g4/silence.m4a",
+              "sentence": "We sat in silence.",
+              "sentenceAudio": "audio/towers/g4/silence-sentence.m4a"
+            },
+            {
+              "word": "sentence",
+              "audio": "audio/towers/g4/sentence.m4a",
+              "sentence": "Write a sentence about your day.",
+              "sentenceAudio": "audio/towers/g4/sentence-sentence.m4a"
+            },
+            {
+              "word": "difference",
+              "audio": "audio/towers/g4/difference.m4a",
+              "sentence": "Can you spot the difference?",
+              "sentenceAudio": "audio/towers/g4/difference-sentence.m4a"
+            },
+            {
+              "word": "absence",
+              "audio": "audio/towers/g4/absence.m4a",
+              "sentence": "Your absence was noticed.",
+              "sentenceAudio": "audio/towers/g4/absence-sentence.m4a"
+            },
+            {
+              "word": "ambulance",
+              "audio": "audio/towers/g4/ambulance.m4a",
+              "sentence": "The ambulance raced to the hospital.",
+              "sentenceAudio": "audio/towers/g4/ambulance-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "review-roots",
+          "name": "Review: roots and rules",
+          "boss": "crumblewick",
+          "review": [
+            "latin",
+            "silent-consonants",
+            "doubling",
+            "ance-ence"
+          ],
+          "count": 12,
+          "tip": "Latin roots, silent consonants, doubling and -ance or -ence. Think about the rule before you type."
+        },
+        {
+          "id": "o-plurals",
+          "name": "Plurals of words ending in o",
+          "boss": "ottoline",
+          "tip": "Words that end in o: some add -es, like potatoes and heroes. Others just add -s, like pianos and radios.",
+          "words": [
+            {
+              "word": "potatoes",
+              "audio": "audio/towers/g4/potatoes.m4a",
+              "sentence": "We mashed the potatoes.",
+              "sentenceAudio": "audio/towers/g4/potatoes-sentence.m4a"
+            },
+            {
+              "word": "tomatoes",
+              "audio": "audio/towers/g4/tomatoes.m4a",
+              "sentence": "The tomatoes are ripe.",
+              "sentenceAudio": "audio/towers/g4/tomatoes-sentence.m4a"
+            },
+            {
+              "word": "heroes",
+              "audio": "audio/towers/g4/heroes.m4a",
+              "sentence": "Firefighters are heroes.",
+              "sentenceAudio": "audio/towers/g4/heroes-sentence.m4a"
+            },
+            {
+              "word": "echoes",
+              "audio": "audio/towers/g4/echoes.m4a",
+              "sentence": "My voice echoes in the cave.",
+              "sentenceAudio": "audio/towers/g4/echoes-sentence.m4a"
+            },
+            {
+              "word": "pianos",
+              "audio": "audio/towers/g4/pianos.m4a",
+              "sentence": "The store sells pianos.",
+              "sentenceAudio": "audio/towers/g4/pianos-sentence.m4a"
+            },
+            {
+              "word": "radios",
+              "audio": "audio/towers/g4/radios.m4a",
+              "sentence": "The radios played the same song.",
+              "sentenceAudio": "audio/towers/g4/radios-sentence.m4a"
+            },
+            {
+              "word": "videos",
+              "audio": "audio/towers/g4/videos.m4a",
+              "sentence": "We watched funny videos.",
+              "sentenceAudio": "audio/towers/g4/videos-sentence.m4a"
+            },
+            {
+              "word": "zeros",
+              "audio": "audio/towers/g4/zeros.m4a",
+              "sentence": "One hundred has two zeros.",
+              "sentenceAudio": "audio/towers/g4/zeros-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "heart-5",
+          "name": "Heart words 5",
+          "boss": "hootenberg",
+          "tip": "More heart words. They don't follow the rules, so learn each one by heart.",
+          "words": [
+            {
+              "word": "although",
+              "audio": "audio/towers/g4/although.m4a",
+              "sentence": "I went outside, although it was raining.",
+              "sentenceAudio": "audio/towers/g4/although-sentence.m4a"
+            },
+            {
+              "word": "favorite",
+              "audio": "audio/towers/g4/favorite.m4a",
+              "sentence": "Pizza is my favorite food.",
+              "sentenceAudio": "audio/towers/g4/favorite-sentence.m4a"
+            },
+            {
+              "word": "probably",
+              "audio": "audio/towers/g4/probably.m4a",
+              "sentence": "It will probably snow tomorrow.",
+              "sentenceAudio": "audio/towers/g4/probably-sentence.m4a"
+            },
+            {
+              "word": "special",
+              "audio": "audio/towers/g4/special.m4a",
+              "sentence": "Today is a special day.",
+              "sentenceAudio": "audio/towers/g4/special-sentence.m4a"
+            },
+            {
+              "word": "library",
+              "audio": "audio/towers/g4/library.m4a",
+              "sentence": "Return your books to the library.",
+              "sentenceAudio": "audio/towers/g4/library-sentence.m4a"
+            },
+            {
+              "word": "guess",
+              "audio": "audio/towers/g4/guess.m4a",
+              "sentence": "Can you guess my age?",
+              "sentenceAudio": "audio/towers/g4/guess-sentence.m4a"
+            },
+            {
+              "word": "guard",
+              "audio": "audio/towers/g4/guard.m4a",
+              "sentence": "A guard stood at the gate.",
+              "sentenceAudio": "audio/towers/g4/guard-sentence.m4a"
+            },
+            {
+              "word": "science",
+              "audio": "audio/towers/g4/science.m4a",
+              "sentence": "We did an experiment in science class.",
+              "sentenceAudio": "audio/towers/g4/science-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "homophones",
+          "name": "Homophones",
+          "boss": "grammaw",
+          "tip": "Homophones sound the same but are spelled differently and mean different things. Listen to the sentence to know which one to spell.",
+          "words": [
+            {
+              "word": "weather",
+              "audio": "audio/towers/g4/weather.m4a",
+              "sentence": "The weather is nice today.",
+              "sentenceAudio": "audio/towers/g4/weather-sentence.m4a"
+            },
+            {
+              "word": "whether",
+              "audio": "audio/towers/g4/whether.m4a",
+              "sentence": "I can't decide whether to laugh or cry.",
+              "sentenceAudio": "audio/towers/g4/whether-sentence.m4a"
+            },
+            {
+              "word": "board",
+              "audio": "audio/towers/g4/board.m4a",
+              "sentence": "Write it on the board.",
+              "sentenceAudio": "audio/towers/g4/board-sentence.m4a"
+            },
+            {
+              "word": "bored",
+              "audio": "audio/towers/g4/bored.m4a",
+              "sentence": "I was bored at home.",
+              "sentenceAudio": "audio/towers/g4/bored-sentence.m4a"
+            },
+            {
+              "word": "knight",
+              "audio": "audio/towers/g4/knight.m4a",
+              "sentence": "The knight rode a horse.",
+              "sentenceAudio": "audio/towers/g4/knight-sentence.m4a"
+            },
+            {
+              "word": "night",
+              "audio": "audio/towers/g4/night.m4a",
+              "sentence": "The stars come out at night.",
+              "sentenceAudio": "audio/towers/g4/night-sentence.m4a"
+            },
+            {
+              "word": "allowed",
+              "audio": "audio/towers/g4/allowed.m4a",
+              "sentence": "Dogs are not allowed in the store.",
+              "sentenceAudio": "audio/towers/g4/allowed-sentence.m4a"
+            },
+            {
+              "word": "aloud",
+              "audio": "audio/towers/g4/aloud.m4a",
+              "sentence": "Read the story aloud.",
+              "sentenceAudio": "audio/towers/g4/aloud-sentence.m4a"
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Top of the tower",
+          "boss": "mothew",
+          "review": "all",
+          "count": 15,
+          "tip": "Everything you've learned in this tower. Take your time.",
+          "intro": [
+            "* At the top of the tallest tower, a familiar moth waits on a dictionary.",
+            "* \"So! You climbed to the very top. I saved the biggest words for last.\"",
+            "* \"Roots, endings, homophones. Spell them all and I'll cough up every one.\""
+          ]
+        }
+      ]
     }
   ]
 }
