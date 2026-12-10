@@ -398,10 +398,24 @@ function showMiss({ given, expected }, hint) {
 }
 
 // ------------------------------------------------------------- other screens
-/** Shows a screen with a row of buttons; arrow keys move, Enter chooses. */
-function show(html, buttons, tall = false) {
+// Esc on any menu screen goes back, like its BACK button (on results: TOWER, WEEKS or TITLE).
+// Each screen sets goBack as it opens; null means there is nowhere to go back to.
+let goBack = null;
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.repeat || screen.hidden || !goBack) return;
+  e.preventDefault();
+  sfx.select();
+  goBack();
+});
+
+/**
+ * Shows a screen with a row of buttons; arrow keys move, Enter chooses.
+ * Esc runs back, or the BACK button if there is one.
+ */
+function show(html, buttons, tall = false, back = buttons.find(([label]) => label === 'BACK')?.[1] ?? null) {
   $('#battle').hidden = true;
   screen.hidden = false;
+  goBack = back;
   screen.innerHTML = `${html}<nav class="menu ${tall ? 'tall' : ''}"></nav>`;
   const menu = screen.querySelector('.menu');
   for (const [label, action] of buttons) {
@@ -429,7 +443,7 @@ addEventListener('keydown', (e) => {
 function title() {
   scene.showBoss(false);
   const letters = [...'UNDERSPELL'].map((c, i) => `<i style="transform:translateY(${[0, 3, -2, 4, 0, 14, 8, 12, 9, 16][i]}px)${i > 4 ? ';color:var(--yellow)' : ''}">${c}</i>`).join('');
-  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WEEKLY WORDS', weekly], ['MASTERY TOWERS', towers], ['PAST SCORES', scores]], true);
+  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WEEKLY WORDS', weekly], ['MASTERY TOWERS', towers], ['PAST SCORES', scores]], true, null);
 }
 
 // ------------------------------------------------------------- weekly words
@@ -453,6 +467,7 @@ function weekly(focus = thisWeek()) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
+  goBack = title;
   screen.innerHTML = `<div class="weeks">
       <h2>WEEKLY WORDS</h2>
       <p class="dim">Pick a week to battle its words. This week is week ${thisWeek().week}.</p>
@@ -478,7 +493,6 @@ function weekly(focus = thisWeek()) {
   screen.querySelector('.menu button').onclick = () => { sfx.select(); title(); };
   const columns = 9;
   screen.querySelector('.weeks').onkeydown = (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); title(); return; }
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key];
     if (!step) return;
     e.preventDefault();
@@ -526,6 +540,7 @@ function towerScreen(tower, focus) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
+  goBack = towers;
   screen.innerHTML = `<div class="tower">
       <h2>${escapeHtml(tower.name)}</h2>
       <p class="dim">${escapeHtml(tower.grade)}  ·  ${cleared(tower)} of ${tower.floors.length} floors cleared</p>
@@ -549,7 +564,6 @@ function towerScreen(tower, focus) {
   });
   screen.querySelector('.menu button').onclick = () => { sfx.select(); towers(); };
   screen.querySelector('.tower').onkeydown = (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); towers(); return; }
     const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step) return;
     e.preventDefault();
@@ -610,7 +624,7 @@ function results(battle, won) {
       ${unlockedLine}
       <p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>
       ${practice}
-    </div>`, buttons);
+    </div>`, buttons, false, (buttons.find(([label]) => ['TOWER', 'WEEKS'].includes(label)) ?? buttons.find(([label]) => label === 'TITLE'))[1]);
 }
 
 function scores() {
