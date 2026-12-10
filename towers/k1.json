@@ -1,7 +1,7 @@
 {
   "id": "k1",
   "name": "TOWER OF BEGINNINGS",
-  "grade": "Kindergarten & 1st grade",
+  "grade": "K/1st grade",
   "reviewWords": 2,
   "floors": [
     { "id": "short-a", "name": "Short a", "boss": "snailbert",

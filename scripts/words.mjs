@@ -28,7 +28,7 @@ export function parseWords(lines, where = 'list') {
       throw new Error(`${where}: the sentence for "${word}" must use the word exactly as spelled: ${sentence}`);
     }
     // The sentence is on screen while "word" is asked, so it must not show any other answer.
-    const other = words.find((w) => w.word !== word && mentions(sentence, w.word));
+    const other = words.find((w) => w.word !== word && mentions(blankOut(sentence, word), w.word));
     if (other) throw new Error(`${where}: the sentence for "${word}" gives away "${other.word}": ${sentence}`);
   }
   return words;

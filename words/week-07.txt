@@ -1,0 +1,17 @@
+# Week 7
+# boss: waffledrake
+ailment | A cold is a common ailment in winter.
+apron | The baker wore a white apron.
+bacon | The bacon sizzled in the pan.
+banquet | The king held a banquet with lots of food.
+basin | Fill the basin with warm water.
+blanket | I curled up under a warm blanket.
+hatred | The villain was full of hatred.
+famous | She wants to be a famous singer.
+mason | The mason built a wall of bricks.
+patron | Every patron of the library gets a card.
+raisin | I found a raisin in my cereal.
+raven | A black raven sat on the fence.
+sacred | The temple is a sacred place.
+vacant | The house next door is vacant.
+waitress | The waitress brought our drinks.

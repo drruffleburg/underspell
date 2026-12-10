@@ -476,7 +476,7 @@ function weekly(focus = thisWeek()) {
     grid.append(b);
   }
   screen.querySelector('.menu button').onclick = () => { sfx.select(); title(); };
-  const columns = 7;
+  const columns = 9;
   screen.querySelector('.weeks').onkeydown = (e) => {
     if (e.key === 'Escape') { e.preventDefault(); title(); return; }
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key];
@@ -501,7 +501,7 @@ const cleared = (tower) => tower.floors.filter((f) => towerProgress(tower)[f.id]
 function towers() {
   scene.showBoss(false);
   show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Pick a tower, then climb it one floor at a time.<br>Each floor opens when you beat the one below it.</p>
-      <p class="dim more">More towers coming soon.</p></div>`,
+      </div>`,
   [...manifest.towers.map((t) => [`${t.name} (${t.grade})  ${cleared(t)}/${t.floors.length}`, () => towerScreen(t)]), ['BACK', title]], true);
 }
 
