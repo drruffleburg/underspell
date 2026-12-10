@@ -63,5 +63,5 @@ export function readTowers() {
       ids.add(floor.id);
     }
     return tower;
-  });
+  }).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); // "order" sets the menu order; ties keep file-name order
 }

@@ -1,14 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { floorWords, pickWords, isUnlocked, highestUnlocked, recordClear } from '../src/engine/towers.js';
 import { mentions } from '../src/challenges/spelling.js';
 import { loadProgress, saveProgress } from '../src/engine/storage.js';
-import { parseWords } from '../scripts/words.mjs';
+import { parseWords, readTowers } from '../scripts/words.mjs';
 
-// The real tower, with word lines parsed the way the audio script does.
-const tower = JSON.parse(readFileSync(new URL('../towers/k1.json', import.meta.url)));
-for (const f of tower.floors) if (f.words) f.words = parseWords(f.words, f.id);
+// The real towers, with word lines parsed the way the audio script does.
+const readTower = (id) => {
+  const t = JSON.parse(readFileSync(new URL(`../towers/${id}.json`, import.meta.url)));
+  for (const f of t.floors) if (f.words) f.words = parseWords(f.words, f.id);
+  return t;
+};
+const tower = readTower('k1');
+const allTowers = readdirSync(new URL('../towers/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => readTower(f.slice(0, -5)));
 
 const noGiveaways = (words) => {
   for (const a of words) for (const b of words) {
@@ -16,8 +21,8 @@ const noGiveaways = (words) => {
   }
 };
 
-test('every floor builds a battle with no repeats and no sentence showing another answer', () => {
-  for (let run = 0; run < 30; run++) {
+test('every floor of every tower builds a battle with no repeats and no sentence showing another answer', () => {
+  for (const tower of allTowers) for (let run = 0; run < 30; run++) {
     tower.floors.forEach((floor, i) => {
       const words = floorWords(tower, i);
       assert.equal(new Set(words.map((w) => w.word)).size, words.length, floor.id);
@@ -65,4 +70,8 @@ test('progress survives a round trip', () => {
   assert.deepEqual(loadProgress(store), {});
   saveProgress({ k1: { 'short-a': { stars: 2 } } }, store);
   assert.deepEqual(loadProgress(store), { k1: { 'short-a': { stars: 2 } } });
+});
+
+test('towers are listed in grade order, and every word line passes the audio checks', () => {
+  assert.deepEqual(readTowers().map((t) => t.id), ['k1', 'g2', 'g3', 'g4']);
 });
