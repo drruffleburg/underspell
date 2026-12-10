@@ -9,6 +9,8 @@
 // - Safari sometimes never comes back from an interruption: resume() hangs or
 //   fails. Then the context is thrown away and a new one made. The decoded
 //   clips still work in the new one.
+// - iPads can also claim to be running while silent: the clock stops moving.
+//   That's checked on each press, and the next press starts fresh.
 // - iPhones play web audio through the ringer, so the silent switch mutes it.
 //   Asking for "playback" makes it play like a video instead.
 let ctx;
@@ -32,9 +34,26 @@ function rebuild() {
 
 let resuming = null;
 /** Browsers keep audio off until a key press or click, so call this from one. */
+let stalled = false; // says "running" but its clock isn't moving
+let checking = false;
 export function unlock() {
-  const c = context();
-  if (c.state === 'running' || c.state === 'closed' || resuming) return;
+  let c = context();
+  // Built here, inside the press, so iPads let the new context start.
+  if (stalled) { stalled = false; c = rebuild(); }
+  if (c.state === 'running') {
+    // iPads sometimes report "running" after an interruption while silent.
+    // Check the clock moves; if not, the next press starts fresh.
+    if (!checking && document.visibilityState === 'visible') {
+      checking = true;
+      const t0 = c.currentTime;
+      setTimeout(() => {
+        checking = false;
+        if (c === ctx && c.state === 'running' && c.currentTime === t0 && document.visibilityState === 'visible') stalled = true;
+      }, 500);
+    }
+    return;
+  }
+  if (c.state === 'closed' || resuming) return;
   // Safari can leave resume() pending forever after an interruption.
   const stuck = new Promise((resolve) => setTimeout(() => resolve('stuck'), 1500));
   resuming = Promise.race([c.resume().then(() => 'ok'), stuck])
