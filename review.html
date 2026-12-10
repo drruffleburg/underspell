@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Underspell design options</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
   @font-face { font-family: VT323; src: url(assets/fonts/vt323.woff2) format('woff2'); }
   body { margin: 0 auto; max-width: 980px; padding: 32px 20px 64px; background: #000; color: #eee; font: 17px/1.5 system-ui, sans-serif; }
@@ -60,7 +62,14 @@
 <script type="module">
   const bosses = [['mothew', 'A pompous moth who has eaten the library.'], ['blotch', 'A loud puddle of ink who thinks he is royalty.'], ['grammaw', 'A 400-year-old toad who just wants to retire.'],
     ['snailbert', 'The slowest mail carrier in the Underspell.'], ['sharkles', 'A librarian shark. SHHH.'], ['buzzwell', 'A bee who loves everything in twos.'],
-    ['blendo', 'A kitchen blender with big ambitions.'], ['yesterbot', 'A robot who lives in the past tense.'], ['edna', 'The shy ghost of silent e.'], ['arrgyle', 'A pirate octopus in a knitted sweater.']];
+    ['blendo', 'A kitchen blender with big ambitions.'], ['yesterbot', 'A robot who lives in the past tense.'], ['edna', 'The shy ghost of silent e.'], ['arrgyle', 'A pirate octopus in a knitted sweater.'],
+    ['oinkley', 'A pig judge in a curly wig.'], ['ottoline', 'An otter who lives in a bathtub.'], ['drizzelda', 'A rain cloud who rules the puddles.'],
+    ['loomina', 'A spider who knits words into scarves.'], ['mustachio', 'A walrus chef who cooks alphabet soup.'], ['quilliam', 'A porcupine with colored-pencil quills.'],
+    ['grumblerock', 'A mossy old rock who just wants a nap.'], ['gumble', 'A gumball machine with a word in every gumball.'], ['crumblewick', 'A cookie knight guarding the cookie jar.'],
+    ['cactilda', 'An opera-singing cactus.'], ['hootenberg', 'An owl professor of rule-breaking words.'], ['waffledrake', 'A waffle dragon who breathes syrup.'],
+    ['mouserton', 'Three mice in a coat, pretending to be one.'], ['boingo', 'A kangaroo who never stops bouncing.'], ['lanterna', 'A glowing jellyfish of the night sky.'],
+    ['dollop', 'A two-scoop ice cream cone, slowly melting.'], ['barkley', 'A grumpy old tree with a soft spot for birds.'], ['huego', 'A painter chameleon and master of disguise.'],
+    ['purrington', 'A bossy cat duchess on a velvet cushion.'], ['cheeks', 'A hamster with cheeks full of vowels.']];
   const data = await Promise.all(bosses.map(([id]) => fetch(`bosses/${id}.json`).then((r) => r.json())));
   document.querySelector('#bosses').innerHTML = bosses.map(([id, text], i) => `
     <label class="card"><div class="art">${data[i].layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${id}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>

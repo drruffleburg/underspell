@@ -54,15 +54,34 @@ export function bossHit(power = 1) {
   burst(20 + power * 6, () => ({ x: 160 + spread(24), y: 74 + spread(20), vx: spread(90), vy: spread(80) - 20, color: Math.random() < 0.5 ? '#ffe14a' : '#fff' }));
 }
 
-/** Each boss has its own attack: "dust", "ink" or "pen" in the boss file. */
+/** Each boss has its own attack in the boss file: dust, ink, pen, bubble, rain, rocks, notes or zap. */
 export function bossAttack() {
-  if (boss.attack === 'ink') {
+  const colors = boss.attackColors ?? [boss.attackColor ?? '#c9b3f5'];
+  if (boss.attack === 'bubble') {
+    for (let i = 0; i < 14; i++) marks.push({ type: 'bubble', x: 30 + Math.random() * 260, y: 215 + Math.random() * 20, r: 4 + Math.random() * 8, vx: spread(10), life: 1.6, wait: i * 0.05, color: pickColor(colors) });
+  } else if (boss.attack === 'rain') {
+    burst(90, () => ({ x: Math.random() * 320, y: 100 + spread(10), vx: -15, vy: 160 + Math.random() * 60, g: 0, life: 0.8 + Math.random() * 0.5, size: 2, tall: 5, color: pickColor(colors) }));
+  } else if (boss.attack === 'rocks') {
+    shake = calm ? 0 : 5;
+    burst(36, () => ({ x: 20 + Math.random() * 280, y: 100 - Math.random() * 40, vx: spread(20), vy: 20, g: 420, life: 1.1, size: 3 + Math.floor(Math.random() * 4), color: pickColor(colors) }));
+  } else if (boss.attack === 'notes') {
+    for (let i = 0; i < 10; i++) marks.push({ type: 'note', x: 30 + Math.random() * 260, y: 120 + Math.random() * 80, life: 1.5, wait: i * 0.08, color: pickColor(colors) });
+  } else if (boss.attack === 'zap') {
+    for (let i = 0; i < 3; i++) { const x = 60 + i * 100 + spread(20); marks.push({ type: 'zap', points: zigzag(x), life: 0.9, wait: i * 0.15 }); }
+  } else if (boss.attack === 'ink') {
     for (let i = 0; i < 9; i++) marks.push({ type: 'ink', x: 20 + Math.random() * 280, y: 110 + Math.random() * 100, r: 8 + Math.random() * 18, life: 1.5, wait: i * 0.05 });
   } else if (boss.attack === 'pen') {
     marks.push({ type: 'pen', from: [70, 118], to: [250, 205], life: 1.3, wait: 0 }, { type: 'pen', from: [250, 118], to: [70, 205], life: 1.3, wait: 0.2 });
   } else {
     burst(120, () => ({ x: 160 + spread(60), y: 60 + spread(20), vx: spread(170), vy: 60 + Math.random() * 110, g: 0, life: 1.4, color: pickColor(boss.attackColors ?? ['#c9b3f5', '#8d6fd1', '#ffd84a']) }));
   }
+}
+
+/** A lightning bolt from the boss down to the bottom of the screen. */
+function zigzag(x) {
+  const points = [[x, 110]];
+  for (let y = 124; y <= 230; y += 14) points.push([x + spread(14), y]);
+  return points;
 }
 
 function drawLayer(layer, t) {
@@ -75,8 +94,12 @@ function drawLayer(layer, t) {
   if (layer.motion === 'flap') { sx *= 0.92 + (calm ? 0 : Math.sin(t * 5)) * 0.08; y = s * 2; }
   if (layer.motion === 'squash') { sx *= 1 + s * 0.025; sy = 1 - s * 0.035; }
   if (layer.motion === 'sway') { x = s * 2; y = (calm ? 0 : Math.cos(t * 2.4)) * 3; }
+  if (layer.motion === 'hop') y = -Math.abs(calm ? 0 : Math.sin(t * 2.6)) * 7;
+  let turn = 0;
+  if (layer.motion === 'wobble') turn = s * 0.035;
   back.save();
   back.translate(BOSS_X + 72 + Math.round(x), BOSS_Y + 104 + Math.round(y));
+  back.rotate(turn);
   back.scale(sx, sy);
   back.drawImage(img, -72, -104);
   back.restore();
@@ -120,7 +143,23 @@ function frame(now) {
     const a = Math.min(1, m.life * 2);
     if (a <= 0) continue;
     front.globalAlpha = Math.ceil(a * 4) / 4;
-    if (m.type === 'ink') {
+    if (m.type === 'bubble') {
+      m.y -= 70 * dt; m.x += m.vx * dt;
+      front.fillStyle = m.color;
+      for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; front.fillRect(Math.round(m.x + Math.cos(a) * m.r), Math.round(m.y + Math.sin(a) * m.r), 1, 1); }
+      front.fillRect(Math.round(m.x - m.r / 2), Math.round(m.y - m.r / 2), 2, 2);
+    } else if (m.type === 'note') {
+      m.y -= 30 * dt;
+      const x = Math.round(m.x + Math.sin(m.life * 6) * 6), y = Math.round(m.y);
+      front.fillStyle = m.color;
+      front.fillRect(x, y, 5, 4); front.fillRect(x + 4, y - 10, 2, 12); front.fillRect(x + 5, y - 10, 4, 2);
+    } else if (m.type === 'zap') {
+      front.fillStyle = boss.attackColor ?? '#fff1a0';
+      for (let k = 1; k < m.points.length; k++) {
+        const [x0, y0] = m.points[k - 1], [x1, y1] = m.points[k];
+        for (let i = 0; i <= 14; i++) front.fillRect(Math.round(x0 + ((x1 - x0) * i) / 14) - 1, Math.round(y0 + ((y1 - y0) * i) / 14), 3, 2);
+      }
+    } else if (m.type === 'ink') {
       front.fillStyle = boss.attackColor ?? '#1c3fd6';
       for (let y = -m.r; y <= m.r; y++) { const w = Math.round(Math.sqrt(m.r * m.r - y * y)); front.fillRect(Math.round(m.x) - w, Math.round(m.y + y), w * 2, 1); }
       front.fillRect(Math.round(m.x) - 2, Math.round(m.y), 4, Math.round(m.r + (1.5 - m.life) * 22));
@@ -135,7 +174,7 @@ function frame(now) {
   for (const p of bits) {
     p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     front.fillStyle = p.color;
-    front.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    front.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.tall ?? p.size);
   }
   bits = bits.filter((p) => p.life > 0);
   requestAnimationFrame(frame);

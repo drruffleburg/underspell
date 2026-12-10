@@ -1,0 +1,74 @@
+{
+  "name": "PROFESSOR HOOTENBERG",
+  "title": "Owl of a Hundred Rules",
+  "accent": "#f2e2c0",
+  "attack": "dust",
+  "voice": 230,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "cap",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* An owl in a square cap flaps down, holding a big book.",
+      "* \"Hoo hoo! I am PROFESSOR HOOTENBERG. I know a hundred rules!\"",
+      "* \"But these words break all the rules. Let us see if you know them!\""
+    ],
+    "again": [
+      "* \"Ah, my best student! Back for more learning?\"",
+      "* Professor Hootenberg pushes up his glasses. \"Welcome back!\"",
+      "* \"Hoo! You return! Class is now in session.\""
+    ],
+    "turn": [
+      "* Professor Hootenberg turns a page. \"Fascinating.\"",
+      "* \"Take your time. Thinking is the best part.\"",
+      "* \"Hoo? Hoo hoo. That means 'no hurry' in owl.\"",
+      "* Professor Hootenberg cleans his glasses.",
+      "* He writes a note in the margin of his book.",
+      "* His tassel swings back and forth."
+    ],
+    "hit": [
+      "* \"HOO! Correct! Most correct!\"",
+      "* Feathers fly everywhere!",
+      "* \"Gold star! Wait, I am out of gold stars.\"",
+      "* \"Remarkable! I must write that down.\"",
+      "* Professor Hootenberg drops his book!",
+      "* \"My glasses! They're crooked from surprise!\""
+    ],
+    "comeback": [
+      "* \"You studied that word! Hoo hoo! I am so proud!\"",
+      "* \"A tricky word, and you learned it. Top of the class!\""
+    ],
+    "miss": [
+      "* Feathers fly! That word goes back in the book for later.",
+      "* \"Hoo! A tricky one. We shall review it again soon.\"",
+      "* Professor Hootenberg flaps. \"Practice makes progress!\""
+    ],
+    "half": "* \"Half the lesson is done. My book feels lighter!\"",
+    "last": "* \"Just a single word left in today's lesson. Hoo hoo...\"",
+    "win": [
+      "* \"Class dismissed! You get an A plus!\"",
+      "* \"I think YOU should be the professor now. Hoo!\""
+    ],
+    "rest": "* \"A short recess! Stretch your wings.\"",
+    "flee": [
+      "* \"School's out? Very well. Come back tomorrow!\"",
+      "* \"Hoo hoo! Don't forget to study!\""
+    ]
+  },
+  "attackColors": [
+    "#a8784a",
+    "#f2e2c0",
+    "#ffd84a"
+  ]
+}

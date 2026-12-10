@@ -36,3 +36,13 @@ test('every tower floor has a boss that exists, and sentences fit on screen', ()
     }
   }
 });
+
+test('there are enough bosses for a 30-floor tower, each using an attack and motions the game knows', () => {
+  assert.ok(bosses.length >= 30, `only ${bosses.length} bosses`);
+  const scene = readFileSync(new URL('../src/ui/scene.js', import.meta.url), 'utf8');
+  for (const file of bosses) {
+    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
+    assert.ok(['dust', 'ink', 'pen'].includes(boss.attack) || scene.includes(`boss.attack === '${boss.attack}'`), `${file}: unknown attack ${boss.attack}`);
+    for (const { motion } of boss.layers) assert.ok(motion === 'still' || scene.includes(`layer.motion === '${motion}'`), `${file}: unknown motion ${motion}`);
+  }
+});

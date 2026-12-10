@@ -1,0 +1,82 @@
+{
+  "name": "CHEF MUSTACHIO",
+  "title": "Chef of the Chilly Kitchen",
+  "accent": "#b98a6a",
+  "attack": "dust",
+  "voice": 150,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "still"
+    },
+    {
+      "image": "spoon",
+      "motion": "sway"
+    },
+    {
+      "image": "head",
+      "motion": "bobLate"
+    },
+    {
+      "image": "face",
+      "motion": "bobLate"
+    },
+    {
+      "image": "hat",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A walrus in a tall white hat waddles in, stirring a pot.",
+      "* \"Bonjourno! I am CHEF MUSTACHIO! My soup is made of letters!\"",
+      "* \"Spell the words in my soup, and I take them off the menu!\""
+    ],
+    "again": [
+      "* \"Ah, my favorite customer! Table for one?\"",
+      "* Chef Mustachio twirls his mustache. \"Welcome back!\"",
+      "* \"You return! The soup, she is still hot!\""
+    ],
+    "turn": [
+      "* Chef Mustachio tastes the soup. \"Needs more vowels.\"",
+      "* \"Take your time. Good soup cannot be rushed.\"",
+      "* Stir, stir, stir.",
+      "* Chef Mustachio sneezes. Flour everywhere.",
+      "* \"Do you like fish? I like fish. Mostly in soup.\"",
+      "* He polishes his ladle until it shines."
+    ],
+    "hit": [
+      "* \"Mamma mia! You took that right out of my pot!\"",
+      "* Chef Mustachio's hat wobbles!",
+      "* \"Magnifico! A perfect spelling!\"",
+      "* \"Ooh! That one was spicy!\"",
+      "* The ladle clatters to the floor!",
+      "* \"Chef's kiss! Mwah!\""
+    ],
+    "comeback": [
+      "* \"You came back for that one! Second helpings!\"",
+      "* \"I put that one back in the pot, and still you got it!\""
+    ],
+    "miss": [
+      "* A puff of flour! That word goes back into the soup for later.",
+      "* \"Not quite cooked yet! It will simmer and come back.\"",
+      "* Chef Mustachio stirs harder. \"Again soon, my friend!\""
+    ],
+    "half": "* \"My soup pot is half empty! Who will eat my alphabet soup now?\"",
+    "last": "* \"Only one letter-noodle left in my soup... please be gentle.\"",
+    "win": [
+      "* \"My soup! It is all gone! Every last noodle!\"",
+      "* \"Bravo! The best customer I have ever had. Come back tomorrow!\""
+    ],
+    "rest": "* \"Time for a snack break! A cracker, perhaps?\"",
+    "flee": [
+      "* \"The kitchen is closing? I shall keep your soup warm!\"",
+      "* \"Arrivederci! Come back hungry!\""
+    ]
+  },
+  "attackColors": [
+    "#ffffff",
+    "#f4f1e4",
+    "#c9d1e0"
+  ]
+}

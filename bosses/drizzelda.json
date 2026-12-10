@@ -1,0 +1,70 @@
+{
+  "name": "DRIZZELDA",
+  "title": "Queen of Puddles",
+  "accent": "#a9c4ff",
+  "attack": "rain",
+  "attackColor": "#5fb4ff",
+  "voice": 470,
+  "layers": [
+    {
+      "image": "rain",
+      "motion": "still"
+    },
+    {
+      "image": "body",
+      "motion": "float"
+    },
+    {
+      "image": "face",
+      "motion": "float"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A gray cloud drifts in, wearing a crown. It is raining a little.",
+      "* \"I am DRIZZELDA, Queen of Puddles. Every puddle bows to me.\"",
+      "* \"Spell my words, or I shall drizzle on you. Lightly.\""
+    ],
+    "again": [
+      "* \"Ah! My favorite visitor returns! The puddles are thrilled.\"",
+      "* Drizzelda opens her tiny umbrella. \"Welcome back.\"",
+      "* \"Back again? How delightfully damp.\""
+    ],
+    "turn": [
+      "* Drizzelda counts her raindrops. She loses count.",
+      "* \"Take your time. Clouds are never in a hurry.\"",
+      "* A tiny rainbow appears. Drizzelda hides it, embarrassed.",
+      "* Drip. Drip. Drip.",
+      "* \"Do you like my crown? It's waterproof.\"",
+      "* Drizzelda hums a soggy little tune."
+    ],
+    "hit": [
+      "* \"My crown! It's slipping!\"",
+      "* A sunbeam sneaks through! Drizzelda gasps.",
+      "* \"Oh, that was a dry one. I mean, a GOOD one.\"",
+      "* Drizzelda shrinks a little bit!",
+      "* \"Hmph! Royal approval granted!\"",
+      "* Thunder rumbles. It sounds a bit like \"nice!\""
+    ],
+    "comeback": [
+      "* \"You remembered! A rainbow for you, then.\"",
+      "* \"That one splashed back and you got it! Splendid!\""
+    ],
+    "miss": [
+      "* Pitter patter! That word floats back up into the clouds for later.",
+      "* \"A little drizzle never hurt anyone. It will come back.\"",
+      "* Drizzelda rains on the floor. \"Try again soon!\""
+    ],
+    "half": "* \"I'm half the cloud I used to be! This is most un-royal.\"",
+    "last": "* \"One word left... my clouds are getting very thin.\"",
+    "win": [
+      "* The clouds part! Bright blue sky everywhere!",
+      "* \"Well. I suppose a clear blue day is nice too. Now and then.\""
+    ],
+    "rest": "* \"A royal pause. Here, use my umbrella.\"",
+    "flee": [
+      "* \"Off you go! I'll keep the puddles nice and deep.\"",
+      "* \"The Queen of Puddles will await your return.\""
+    ]
+  }
+}

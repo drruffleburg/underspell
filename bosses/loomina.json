@@ -1,0 +1,78 @@
+{
+  "name": "LOOMINA",
+  "title": "Knitter of Tangles",
+  "accent": "#4fb3a8",
+  "attack": "dust",
+  "voice": 600,
+  "layers": [
+    {
+      "image": "legs",
+      "motion": "still"
+    },
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "yarn",
+      "motion": "sway"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A spider drops down on a thread. She is knitting very fast.",
+      "* \"Oh, hello, dear! I'm LOOMINA. I knit letters into scarves.\"",
+      "* \"Spell a word right and I'll unravel it. Those are the rules.\""
+    ],
+    "again": [
+      "* \"You're back! I knitted you a sock. Just the one. Sorry.\"",
+      "* Loomina waves four of her eight hands. \"Hello again!\"",
+      "* \"Back already? Let me find my needles.\""
+    ],
+    "turn": [
+      "* Click clack click clack. The scarf gets longer.",
+      "* \"No rush, dear. Good knitting takes time.\"",
+      "* Loomina counts her stitches on all eight feet.",
+      "* The ball of yarn rolls away. She pulls it back.",
+      "* \"This scarf is for my cousin. She has a very long neck.\"",
+      "* Loomina hums. Her needles keep time."
+    ],
+    "hit": [
+      "* \"Oh my! You dropped a stitch! On purpose!\"",
+      "* A loop of yarn comes undone!",
+      "* \"Well knitted, dear! I mean, well SPELLED!\"",
+      "* Loomina's scarf unravels a little!",
+      "* \"Tangled me up good, you did!\"",
+      "* \"Oh, very tidy work.\""
+    ],
+    "comeback": [
+      "* \"You untangled that one at last! Lovely!\"",
+      "* \"I knitted that one back in, and you still got it!\""
+    ],
+    "miss": [
+      "* Yarn everywhere! That word gets knitted back in for later.",
+      "* \"Just a little knot, dear. We'll untie it soon.\"",
+      "* Loomina wraps you in a cozy scarf. \"Try again soon!\""
+    ],
+    "half": "* \"Half my scarf is gone! It's more of a bow tie now.\"",
+    "last": "* \"One stitch left... careful with it, dear.\"",
+    "win": [
+      "* The whole scarf unravels! Just one long string now!",
+      "* \"Oh, well done! I suppose I'll start a new one. A bigger one.\""
+    ],
+    "rest": "* \"Take a breather, dear. Here, have some warm mittens.\"",
+    "flee": [
+      "* \"Off you go! I'll keep your spot warm with a blanket.\"",
+      "* \"Come back soon! I'll knit you a hat.\""
+    ]
+  },
+  "attackColors": [
+    "#ff7fae",
+    "#ffd84a",
+    "#4fb3a8"
+  ]
+}

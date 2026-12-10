@@ -1,0 +1,70 @@
+{
+  "name": "HUEGO",
+  "title": "Master of Disguise",
+  "accent": "#7fd65a",
+  "attack": "ink",
+  "attackColor": "#ff7fae",
+  "voice": 360,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "palette",
+      "motion": "sway"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A chameleon in a beret appears. He was there the whole time.",
+      "* \"Bonjour! I am HUEGO, the great artist! And master of disguise!\"",
+      "* \"I hid these words in my art! Spell them, and you find them!\""
+    ],
+    "again": [
+      "* \"Ah! You found me again! I was disguised as a wall.\"",
+      "* Huego turns pink with joy. \"Welcome back!\"",
+      "* \"Bonjour again! Ready for my new painting?\""
+    ],
+    "turn": [
+      "* Huego dabs some paint on his palette.",
+      "* \"Take your time. A masterpiece takes time.\"",
+      "* Huego turns blue. Then green. Then plaid.",
+      "* \"Do you like my beret? It is very artistic.\"",
+      "* Huego paints a tiny picture of you. It's nice!",
+      "* His eye spins around. Then the other way."
+    ],
+    "hit": [
+      "* \"Sacré bleu! You found that one!\"",
+      "* Huego turns bright red!",
+      "* \"Magnificent! What an eye you have!\"",
+      "* Paint splats on his beret!",
+      "* \"My disguise! Ruined!\"",
+      "* \"Très bien! Very good!\""
+    ],
+    "comeback": [
+      "* \"You found that one at last! Bravo!\"",
+      "* \"I hid that one again, and still you found it!\""
+    ],
+    "miss": [
+      "* SPLAT! Paint everywhere! That word hides again for later.",
+      "* \"That one is still in disguise! It will show up again soon.\"",
+      "* Huego paints a swirly. \"Again soon, mon ami!\""
+    ],
+    "half": "* \"Half my picture is gone! It is very modern art now.\"",
+    "last": "* \"One word left on my canvas. Be gentle with it.\"",
+    "win": [
+      "* Huego turns every color at once! \"You found them ALL!\"",
+      "* \"You are a true artist! I shall paint your picture!\""
+    ],
+    "rest": "* \"A little break. Every artist needs one.\"",
+    "flee": [
+      "* \"Au revoir! I will be... somewhere. You may not see me.\"",
+      "* Huego blends into the wall. \"Bye!\" says the wall."
+    ]
+  }
+}

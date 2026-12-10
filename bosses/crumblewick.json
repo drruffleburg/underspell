@@ -1,0 +1,78 @@
+{
+  "name": "SIR CRUMBLEWICK",
+  "title": "Defender of the Cookie Jar",
+  "accent": "#e0a868",
+  "attack": "dust",
+  "voice": 250,
+  "layers": [
+    {
+      "image": "body",
+      "motion": "bob"
+    },
+    {
+      "image": "face",
+      "motion": "bob"
+    },
+    {
+      "image": "sword",
+      "motion": "sway"
+    },
+    {
+      "image": "helmet",
+      "motion": "bobLate"
+    }
+  ],
+  "lines": {
+    "intro": [
+      "* A cookie in shiny armor marches in. Crumbs fall with every step.",
+      "* \"HALT! I am SIR CRUMBLEWICK, Defender of the Cookie Jar!\"",
+      "* \"None shall pass, unless they can spell! En garde!\""
+    ],
+    "again": [
+      "* \"You return, brave speller! My shield is ready!\"",
+      "* Sir Crumblewick salutes. A chocolate chip falls off.",
+      "* \"Back for another duel? Huzzah!\""
+    ],
+    "turn": [
+      "* Sir Crumblewick polishes his helmet.",
+      "* \"Take your time. A good knight is patient.\"",
+      "* He practices a sword move. Some crumbs fall off.",
+      "* \"Have you seen my horse? It's a pony made of gingerbread.\"",
+      "* Sir Crumblewick stands very tall. And very round.",
+      "* \"For the Cookie Jar!\" he whispers to himself."
+    ],
+    "hit": [
+      "* \"A hit! A palpable hit!\"",
+      "* A big crumb flies off!",
+      "* \"Gadzooks! What fine spelling!\"",
+      "* His helmet tips over his eyes!",
+      "* \"Ow! Right in the chocolate chips!\"",
+      "* \"Well struck, young knight!\""
+    ],
+    "comeback": [
+      "* \"You faced that one again, and WON! A true knight!\"",
+      "* \"Back from the battle, and victorious!\""
+    ],
+    "miss": [
+      "* CRUMBS EVERYWHERE! That word retreats, but it will return.",
+      "* \"A tough foe! You shall face it again soon.\"",
+      "* Sir Crumblewick raises his shield. \"Another time!\""
+    ],
+    "half": "* \"Half my armor is crumbs! Still, I fight on!\"",
+    "last": "* \"One word stands between you and the Cookie Jar...\"",
+    "win": [
+      "* Sir Crumblewick crumbles into a pile of cookie crumbs!",
+      "* \"You have bested me... The Cookie Jar is yours, brave one!\""
+    ],
+    "rest": "* \"Let us rest our swords. Cookie? Not me. Another one.\"",
+    "flee": [
+      "* \"A wise retreat! Return when you are ready!\"",
+      "* \"Farewell! The Cookie Jar will wait for you!\""
+    ]
+  },
+  "attackColors": [
+    "#e0a868",
+    "#a86a30",
+    "#4a2a1a"
+  ]
+}
