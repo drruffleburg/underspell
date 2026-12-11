@@ -85,7 +85,11 @@ export class Battle {
     const { total } = this.provider.progress();
     const firstTry = this.firstTry.size;
     const score = Math.round((100 * firstTry) / total);
+    // Typing adds accuracy and words per minute, and its 2 stars ask for
+    // 95% of keys right instead of 80% of words right first try.
+    const typing = this.provider.stats?.();
     return {
+      ...(typing && { accuracy: typing.accuracy, wpm: typing.wpm, slippedKeys: typing.slippedKeys }),
       result: won ? 'Won' : 'Lost',
       firstTry,
       total,
@@ -94,7 +98,7 @@ export class Battle {
       bestStreak: this.bestStreak,
       rests: this.rests,
       score,
-      stars: stars(won, this.misses, score),
+      stars: typing ? typingStars(won, this.misses, typing.accuracy) : stars(won, this.misses, score),
     };
   }
 }
@@ -104,4 +108,11 @@ export function stars(won, misses, score) {
   if (!won) return 0;
   if (misses === 0) return 3;
   return score >= 80 ? 2 : 1;
+}
+
+/** Typing: 3 = no hearts lost, 2 = at least 95% of keys right, 1 = won, 0 = lost. Speed never counts. */
+export function typingStars(won, misses, accuracy) {
+  if (!won) return 0;
+  if (misses === 0) return 3;
+  return accuracy >= 95 ? 2 : 1;
 }

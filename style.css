@@ -132,3 +132,41 @@ button { background: #000; cursor: pointer; }
 .week-grid button:focus { background: #222232; color: var(--yellow); border-color: #fff; }
 .week-info { position: absolute; bottom: 52px; width: 100%; margin: 0; font-size: 22px; color: var(--yellow); }
 #screen .weeks .menu { position: absolute; bottom: 8px; left: 0; width: 100%; display: flex; justify-content: center; }
+
+/* Typing battles: the line to type and the hint keyboard take the dialogue's place */
+#battle.typing #dialogue { top: 250px; height: 70px; padding: 6px 16px; }
+#typeline { left: 32px; top: 250px; width: 576px; height: 70px; padding: 0 14px; display: flex; align-items: center; justify-content: center; }
+#typeline.done { border-color: #555; }
+#type-text { margin: 0; white-space: pre-wrap; text-align: center; letter-spacing: 1px; line-height: 1.05; }
+#type-text span { color: #6c6c7c; }
+#type-text .ok { color: #fff; }
+#type-text .slip { color: var(--red); }
+#type-text .at { color: var(--yellow); box-shadow: inset 0 -3px 0 var(--yellow); }
+#type-text .at.space { box-shadow: inset 0 -3px 0 var(--yellow); }
+#type-text .at.bad { color: #000; background: var(--red); box-shadow: none; }
+#typeline.shake { animation: shake .2s steps(4); }
+#type-note { position: absolute; right: 8px; bottom: 1px; font-size: 18px; color: var(--dim); }
+#type-note.warn { color: var(--yellow); }
+
+#keyboard { position: absolute; left: 32px; top: 326px; width: 576px; height: 100px; }
+#keyboard .row { display: flex; gap: 4px; height: 25px; margin-bottom: 3px; }
+#keyboard .row:nth-child(4) { height: 14px; }
+#keyboard .k { position: relative; width: 34px; height: 25px; border: 2px solid #8a8a9a; color: #fff; font-size: 20px; line-height: 17px; text-align: center; }
+#keyboard .k.wide { width: 56px; font-size: 16px; }
+#keyboard .k.space { width: 190px; height: 14px; }
+#keyboard .k.off { border-color: #2c2c36; color: #3a3a44; }
+#keyboard .k.bump::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 1px; height: 2px; background: currentColor; }
+#keyboard .k.next { background: var(--yellow); border-color: var(--yellow); color: #000; }
+#keyboard .k.down { background: #fff; color: #000; }
+#keyboard .k.bad { background: var(--red); border-color: var(--red); color: #000; }
+#finger { position: absolute; right: 0; bottom: 0; width: 150px; text-align: right; color: var(--yellow); font-size: 22px; }
+
+#music { position: absolute; right: 12px; top: 30px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
+#hud .typing-stat { color: var(--dim); font-size: 22px; }
+
+/* Results of a typing battle */
+.results .typing-line { color: #fff; }
+.results .best { display: inline-block; margin-top: 4px; padding: 0 10px; color: #000; background: var(--yellow); }
+#miss .slip-line { margin: 0 0 10px; font-size: 30px; line-height: 32px; white-space: pre-wrap; }
+#miss .slip-line span { color: #fff; }
+#miss .slip-line .slip { color: #000; background: var(--red); }

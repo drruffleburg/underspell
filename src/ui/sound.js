@@ -30,7 +30,9 @@ function rebuild() {
   const old = ctx;
   ctx = null;
   old?.close().catch(() => {});
-  return context();
+  const c = context();
+  if (music.url) playMusic(); // its source died with the old context
+  return c;
 }
 
 let resuming = null; // a resume() started by a press, not yet finished
@@ -148,6 +150,7 @@ const tune = (notes, step, options) => notes.forEach((n, i) => n && tone(n, step
 export const sfx = {
   talk: (pitch) => tone(pitch * (0.94 + Math.random() * 0.12), 0.05, { volume: 0.025 }),
   key: () => tone(700, 0.03, { volume: 0.015 }),
+  wrong: () => tone(150, 0.09, { volume: 0.035 }),
   select: () => tune([520, 780], 0.06),
   letter: (i) => tone(380 * 2 ** (i / 12), 0.09, { volume: 0.04 }), // climbs a step per letter
   hit: () => { tone(320, 0.35, { type: 'sawtooth', slideTo: 50, volume: 0.09 }); tone(90, 0.25, { volume: 0.08 }); },
@@ -157,3 +160,71 @@ export const sfx = {
   win: () => tune([523, 523, 659, 784, 0, 659, 784, 1047], 0.13, { volume: 0.05 }),
   lose: () => tune([392, 349, 311, 262], 0.28, { type: 'triangle', volume: 0.09 }),
 };
+
+// ------------------------------------------------------------- music
+// Only on floors that speak no words (typing), so it never competes with a word.
+// The track is a WAV cut to exactly one loop, so it repeats without a gap.
+const music = { url: null, buffers: new Map(), source: null, gain: null };
+let musicOff = false;
+try { musicOff = localStorage.getItem('underspell.music') === '0'; } catch { /* storage blocked */ }
+export const isMusicOn = () => !musicOff;
+
+async function playMusic() {
+  stopSource();
+  const url = music.url;
+  if (!url || musicOff) return;
+  if (!music.buffers.has(url)) {
+    try {
+      const data = await (await fetch(url)).arrayBuffer();
+      const buffer = await new Promise((resolve, reject) => {
+        const p = context().decodeAudioData(data, resolve, reject);
+        p?.catch?.(() => {});
+      });
+      music.buffers.set(url, buffer);
+    } catch (error) {
+      console.warn(`Music not loaded: ${url}`, error);
+      return;
+    }
+  }
+  if (music.url !== url || musicOff) return; // stopped while loading
+  stopSource();
+  const c = context();
+  music.gain = c.createGain();
+  music.gain.gain.setValueAtTime(0.0001, c.currentTime);
+  music.gain.gain.exponentialRampToValueAtTime(0.16, c.currentTime + 1.2);
+  music.source = c.createBufferSource();
+  Object.assign(music.source, { buffer: music.buffers.get(url), loop: true });
+  music.source.connect(music.gain).connect(c.destination);
+  music.source.start();
+}
+
+function stopSource() {
+  try { music.source?.stop(); } catch { /* not started */ }
+  music.source = null;
+}
+
+/** Loops a track until stopMusic(). */
+export function startMusic(url) {
+  music.url = url;
+  playMusic();
+}
+
+export function stopMusic() {
+  music.url = null;
+  const { source, gain } = music;
+  music.source = null;
+  if (!source) return;
+  try {
+    const t = context().currentTime;
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    source.stop(t + 0.65);
+  } catch { source.stop?.(); }
+}
+
+export function toggleMusic() {
+  musicOff = !musicOff;
+  try { localStorage.setItem('underspell.music', musicOff ? '0' : '1'); } catch { /* storage blocked */ }
+  if (musicOff) stopSource();
+  else playMusic();
+}

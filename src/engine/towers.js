@@ -46,5 +46,29 @@ export const highestUnlocked = (tower, progress) => {
 
 /** Keeps the best stars per floor. Any win clears the floor. */
 export function recordClear(progress, floorId, stars) {
-  return { ...progress, [floorId]: { stars: Math.max(stars, progress[floorId]?.stars ?? 0) } };
+  return { ...progress, [floorId]: { ...progress[floorId], stars: Math.max(stars, progress[floorId]?.stars ?? 0) } };
+}
+
+/** Typing: keeps the best words per minute for a floor, as `wpm`. */
+export function recordBest(progress, floorId, wpm) {
+  return { ...progress, [floorId]: { ...progress[floorId], wpm: Math.max(wpm, progress[floorId]?.wpm ?? 0) } };
+}
+
+/**
+ * The lines for one typing battle: the floor's own lines, plus review lines
+ * from floors below. By default reviews come from the few floors just below
+ * (tower.reviewWindow), so old keys keep coming back without early drills
+ * filling late floors. A floor with `review` (floor ids, or "all") and
+ * `count` mixes that many from those floors instead.
+ */
+export function floorLines(tower, index, random = Math.random) {
+  const floor = tower.floors[index];
+  const below = tower.floors.slice(0, index).filter((f) => f.lines?.length);
+  const own = floor.lines ?? [];
+  const sources = floor.review === 'all' ? below
+    : floor.review ? below.filter((f) => floor.review.includes(f.id))
+      : below.slice(-(tower.reviewWindow ?? 4));
+  const count = floor.review ? floor.count : (tower.reviewLines ?? 0);
+  const pool = [...new Set(sources.flatMap((f) => f.lines))].filter((l) => !own.includes(l));
+  return [...own, ...shuffle(pool, random).slice(0, count)].map((text) => ({ text }));
 }
