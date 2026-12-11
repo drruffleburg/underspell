@@ -2,11 +2,12 @@
 // Each step is an async function that "awaits" the player, so the flow reads
 // like ordinary sequential code. Nothing here ever times the player out.
 import { Battle, RULES } from './engine/battle.js';
-import { SpellingProvider, blankOut, mentions } from './challenges/spelling.js';
+import { SpellingProvider, blankOut, mentions, shuffle } from './challenges/spelling.js';
+import { TypingProvider, LineTyper, keyFor, keysTaught } from './challenges/typing.js';
 import { diffLetters } from './engine/diff.js';
-import { floorWords, isUnlocked, highestUnlocked, recordClear } from './engine/towers.js';
+import { floorWords, floorLines, isUnlocked, highestUnlocked, recordClear, recordBest } from './engine/towers.js';
 import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet } from './engine/storage.js';
-import { sfx, loadClips, playClip, stopClip, unlock, isMuted, toggleMute } from './ui/sound.js';
+import { sfx, loadClips, playClip, stopClip, unlock, isMuted, toggleMute, startMusic, stopMusic, isMusicOn, toggleMusic } from './ui/sound.js';
 import * as scene from './ui/scene.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -16,11 +17,21 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(
 const starText = (n) => '★'.repeat(n) + `<span>${'☆'.repeat(3 - n)}</span>`;
 
 let config, manifest;
+let typingTowers = []; // typing/*.json: towers of lines to type, no recorded audio needed
+const TYPING_TOWERS = ['keys'];
+const TYPING_MUSIC = 'assets/music/home-row-hustle.wav';
+const MENU_MUSIC = 'assets/music/tower-lobby.wav';
+/** Every menu screen plays the lobby theme, with the MUSIC switch showing. */
+function menuMusic() {
+  $('#music').hidden = false;
+  startMusic(MENU_MUSIC);
+}
 let bossOverride = null; // ?boss= from review.html: every week uses that boss
 let boss; // the current boss's data file
 /**
  * The battle being fought: { words, bossId, label, back, retry } and, in a
  * tower, { tower, index }, or for weekly words, { week }. back() and retry() say where the buttons lead.
+ * A typing battle also has { lines, typing: { allowMistakes, hintDelay, taught, dictation } }.
  */
 let setup = null;
 let activeBattle = null; // the Battle in progress, if any
@@ -84,8 +95,11 @@ stage.addEventListener('click', focusInput);
 input.addEventListener('input', () => sfx.key());
 
 const drawMute = () => { $('#mute').textContent = isMuted() ? 'SFX OFF' : 'SFX ON'; };
-$('#mute').addEventListener('click', () => { toggleMute(); drawMute(); });
+$('#mute').addEventListener('click', (e) => { toggleMute(); drawMute(); e.currentTarget.blur(); });
 drawMute();
+const drawMusic = () => { $('#music').textContent = isMusicOn() ? 'MUSIC ON' : 'MUSIC OFF'; };
+$('#music').addEventListener('click', (e) => { toggleMusic(); drawMusic(); e.currentTarget.blur(); });
+drawMusic();
 
 // ------------------------------------------------------------- dialogue
 let lineNumber = 0;
@@ -116,7 +130,7 @@ async function say(text, { wait = true, quiet = false } = {}) {
 
 /** A random boss line, never one that would show a word from the list. */
 /** True if the line shows a word that is still to be spelled in this battle. */
-const spoils = (text) => Boolean(activeBattle) && setup.words.some(({ word }) => !activeBattle.provider.mastered.has(word) && mentions(text, word));
+const spoils = (text) => Boolean(activeBattle) && (setup.words ?? []).some(({ word }) => !activeBattle.provider.mastered.has(word) && mentions(text, word));
 const lastPick = {};
 function pick(kind) {
   const safe = [boss.lines[kind]].flat().filter((l) => !spoils(l));
@@ -179,7 +193,7 @@ function drawHud(battle) {
   $('#boss-hp').style.width = `${battle.bossHp * 100}%`;
   $('#hearts').innerHTML = Array.from({ length: battle.maxHearts }, (_, i) => `<svg viewBox="0 0 12 10" class="${i < battle.hearts ? '' : 'lost'}">${HEART}</svg>`).join('');
   const { mastered, total } = battle.provider.progress();
-  $('#count').textContent = `WORDS ${mastered}/${total}`;
+  $('#count').textContent = `${setup.lines ? 'LINES' : 'WORDS'} ${mastered}/${total}`;
 }
 
 // ------------------------------------------------------------- the battle
@@ -193,28 +207,44 @@ async function fight(next) {
     boss = await loadBossData(setup.bossId);
     await Promise.all([
       scene.loadBoss(setup.bossId, boss),
-      loadClips(setup.words.flatMap((w) => [w.audio, config.exampleSentence && w.sentenceAudio]).filter(Boolean)),
+      setup.lines
+        ? loadClips(setup.lines.map((l) => l.audio).filter(Boolean))
+        : loadClips(setup.words.flatMap((w) => [w.audio, config.exampleSentence && w.sentenceAudio]).filter(Boolean)),
     ]);
+    if (setup.lines && !setup.typing.dictation) boss = typingTalk(boss);
   } finally {
     starting = false;
   }
   stage.style.setProperty('--accent', boss.accent);
   escape = new AbortController();
-  const provider = new SpellingProvider(setup.words, { requeueAfter: config.requeueAfter });
+  const provider = setup.lines
+    ? new TypingProvider(setup.lines, { allowMistakes: setup.typing.allowMistakes, requeueAfter: config.requeueAfter })
+    : new SpellingProvider(setup.words, { requeueAfter: config.requeueAfter });
   const battle = new Battle({ provider, hearts: config.hearts, rules: config.rules });
   activeBattle = battle;
   screen.hidden = true;
   $('#battle').hidden = false;
   $('#answer-row').hidden = true;
+  $('#battle').classList.toggle('typing', Boolean(setup.lines));
+  $('#typeline').hidden = $('#keyboard').hidden = true;
+  $('#dialogue').hidden = false;
   $('#boss-name').textContent = boss.name;
   $('#player').textContent = config.playerName;
   drawHud(battle);
   scene.showBoss(true);
   battleOn = true;
+  const music = setup.lines && !setup.typing.dictation;
+  $('#music').hidden = !music;
+  if (music) startMusic(TYPING_MUSIC);
+  else stopMusic(); // spelling and dictation floors speak words
   try {
     await introduce();
-    $('#answer-row').hidden = false;
-    if (await rounds(battle)) return results(battle, false);
+    if (setup.lines) {
+      if (await typingRounds(battle)) return results(battle, false);
+    } else {
+      $('#answer-row').hidden = false;
+      if (await rounds(battle)) return results(battle, false);
+    }
   } catch (error) {
     if (error instanceof RanAway) return ranAway(battle);
     throw error;
@@ -242,6 +272,7 @@ async function introduce() {
   miss.hidden = false;
   await pressed();
   miss.hidden = true;
+  if (setup.lines) await handsHome();
 }
 
 const bosses = new Map();
@@ -267,6 +298,297 @@ async function rounds(battle) {
     else if (await takeHit(battle, result)) { battleOn = false; return true; }
   }
   return false;
+}
+
+// ------------------------------------------------------------- typing
+// A typing battle: a line appears, he types it key by key. A wrong key never
+// gets through: the cursor waits, the key flashes red, and the mistake counts.
+// A line with too many mistakes costs a heart and comes back later.
+const typeline = $('#typeline'), typeText = $('#type-text'), typeNote = $('#type-note'), keyboard = $('#keyboard');
+const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
+/** How a key is named on the results screen and the miss box. */
+const KEY_NAMES = { ' ': 'space', ';': 'semicolon', ',': 'comma', '.': 'period', '/': 'slash', "'": 'apostrophe', '?': 'Shift+?' };
+const keyName = (ch) => KEY_NAMES[ch] ?? (/[A-Z]/.test(ch) ? `Shift+${ch}` : ch.toUpperCase());
+const scoreOf = (s) => (s.slippedKeys ? { ...s, missedWords: s.slippedKeys.map(keyName) } : s);
+
+// Bosses were written for spelling. In a typing battle they talk about lines and typing.
+const TYPING_WORDS = { spell: 'type', spells: 'types', spelled: 'typed', spelling: 'typing', speller: 'typist', spellers: 'typists', word: 'line', words: 'lines' };
+function typingTalk(data) {
+  const swap = (text) => text.replace(/\b(spell(?:s|ed|ing|ers?)?|words?)\b/gi, (m) => {
+    const to = TYPING_WORDS[m.toLowerCase()];
+    if (m === m.toUpperCase()) return to.toUpperCase();
+    return m[0] === m[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to;
+  });
+  return { ...data, lines: Object.fromEntries(Object.entries(data.lines).map(([kind, v]) => [kind, Array.isArray(v) ? v.map(swap) : swap(v)])) };
+}
+
+/** The small keyboard. Keys not taught yet are dark. F and J have bumps. */
+function buildKeyboard(taught) {
+  const key = (k, label, extra = '') => `<div class="k ${extra} ${taught.has(k.endsWith('shift') ? 'shift' : k) ? '' : 'off'}" data-key="${escapeHtml(k)}">${escapeHtml(label)}</div>`;
+  keyboard.innerHTML = `
+    <div class="row" style="margin-left:62px">${[...ROWS[0]].map((k) => key(k, k.toUpperCase())).join('')}</div>
+    <div class="row" style="margin-left:72px">${[...ROWS[1]].map((k) => key(k, k.toUpperCase(), k === 'f' || k === 'j' ? 'bump' : '')).join('')}</div>
+    <div class="row" style="margin-left:28px">${key('left shift', 'SHIFT', 'wide')}${[...ROWS[2]].map((k) => key(k, k.toUpperCase())).join('')}${key('right shift', 'SHIFT', 'wide')}</div>
+    <div class="row" style="margin-left:178px">${key(' ', '', 'space')}</div>
+    <span id="finger"></span>`;
+}
+const keyEl = (k) => keyboard.querySelector(`[data-key="${CSS.escape(k)}"]`);
+
+/** Lights the key (and Shift) for the next character, and names the finger. null clears it. */
+function lightKeys(ch) {
+  for (const el of keyboard.querySelectorAll('.next')) el.classList.remove('next');
+  const finger = $('#finger');
+  if (finger) finger.textContent = '';
+  if (ch == null) return;
+  const k = keyFor(ch);
+  keyEl(k.key)?.classList.add('next');
+  if (k.shift) keyEl(k.shiftKey)?.classList.add('next');
+  if (finger) finger.textContent = (k.finger ?? '').toUpperCase();
+}
+function flashKey(k, cls) {
+  const el = keyEl(k);
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), 160);
+}
+
+// Which Shift is held, to suggest the other hand's Shift.
+let shiftHeld = null;
+addEventListener('keydown', (e) => { if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') shiftHeld = e.code === 'ShiftLeft' ? 'left shift' : 'right shift'; }, true);
+addEventListener('keyup', (e) => { if (e.key === 'Shift') shiftHeld = null; }, true);
+addEventListener('blur', () => { shiftHeld = null; });
+
+/** Draws the line: typed in white, the next key in yellow, the rest grey. Hidden letters show as _. */
+function drawLine(typer, { hidden = false, bad = false, slips = new Set() } = {}) {
+  const len = typer.text.length;
+  // VT323 letters are 0.4em wide (+1px spacing). Long lines shrink, then wrap to two rows.
+  const size = Math.max(26, Math.min(44, Math.floor(540 / (len * 0.4 + len / 30 + 1))));
+  typeText.style.fontSize = `${size}px`;
+  typeText.innerHTML = [...typer.text].map((ch, i) => {
+    const cls = [i < typer.at ? 'ok' : i === typer.at ? 'at' : '', slips.has(i) ? 'slip' : '', i === typer.at && bad ? 'bad' : ''].join(' ');
+    const shown = hidden && i >= typer.at ? '_' : ch;
+    return `<span class="${cls}">${escapeHtml(shown)}</span>`;
+  }).join('');
+}
+function typeNoteText(text, warn = false) {
+  typeNote.textContent = text;
+  typeNote.className = warn ? 'warn' : '';
+}
+
+/** The letters of a finished word fly at the boss from where they sit on the line. */
+function throwWord(from, to) {
+  if (scene.calm || to <= from) return;
+  const stageBox = stage.getBoundingClientRect();
+  const scale = stageBox.width / 640;
+  const spans = [...typeText.children].slice(from, to);
+  spans.forEach(async (span, i) => {
+    const r = span.getBoundingClientRect();
+    const x = (r.left - stageBox.left) / scale, y = (r.top - stageBox.top) / scale;
+    const el = Object.assign(document.createElement('span'), { className: 'fly', textContent: span.textContent });
+    Object.assign(el.style, { left: `${x}px`, top: `${y}px`, fontSize: typeText.style.fontSize });
+    stage.append(el);
+    await sleep(i * 35);
+    const dx = 316 - x + (Math.random() - 0.5) * 60, dy = 120 - y;
+    el.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) rotate(${i % 2 ? 200 : -200}deg) scale(.7)` }], { duration: 360, easing: 'ease-in', fill: 'forwards' });
+    await sleep(360);
+    el.remove();
+  });
+}
+
+let lastSlips = new Set(); // positions in the last line that had a wrong press
+
+/** Types one line, key by key. Resolves with the keystroke log when the last key is right. */
+function typeLine(challenge) {
+  const { text, dictation } = challenge.prompt;
+  const typer = new LineTyper(text);
+  const { hintDelay, allowMistakes } = setup.typing;
+  const slips = new Set();
+  let revealed = !dictation; // a dictated word shows once too many keys slip, so he can finish it
+  let hintTimer;
+  let wordStart = 0;
+  const draw = (bad = false) => drawLine(typer, { hidden: !revealed, bad });
+  // The hint lights at once on early floors; later it waits, so eyes stay on the line. After a slip it lights at once.
+  const hint = (now = false) => {
+    clearTimeout(hintTimer);
+    lightKeys(null);
+    if (!revealed || typer.done) return;
+    if (now || !hintDelay) lightKeys(typer.expected);
+    else hintTimer = setTimeout(() => lightKeys(typer.expected), hintDelay);
+  };
+  $('#dialogue').hidden = true;
+  typeline.hidden = keyboard.hidden = false;
+  typeline.classList.remove('done');
+  typeNoteText(dictation ? 'Tab: hear it again' : '');
+  if (document.activeElement !== document.body) document.activeElement?.blur?.();
+  draw();
+  hint();
+  return new Promise((resolve, reject) => {
+    const stop = () => { removeEventListener('keydown', onKey, true); clearTimeout(hintTimer); };
+    const onKey = (e) => {
+      if (confirming || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return; // Shift, Enter, Esc, Tab...
+      e.preventDefault(); // no scrolling on space, no quick find on ' and /
+      if (e.repeat) return; // a held key doesn't type twice, and isn't a mistake
+      if (e.getModifierState?.('CapsLock') && /[a-z]/i.test(e.key)) { typeNoteText('Caps Lock is on. Press it to turn it off.', true); return; }
+      const want = typer.expected;
+      const result = typer.press(e.key);
+      if (result === 'wrong') {
+        slips.add(typer.at);
+        sfx.wrong();
+        flashKey(keyFor(e.key).key, 'bad');
+        typeline.classList.remove('shake');
+        void typeline.offsetWidth;
+        typeline.classList.add('shake');
+        if (!revealed && typer.mistakes > allowMistakes) { revealed = true; typeNoteText('Here it is. Type it to go on.', true); }
+        draw(true);
+        hint(true);
+        return;
+      }
+      sfx.key();
+      flashKey(keyFor(e.key).key, 'down');
+      const k = keyFor(want);
+      if (k.shift && shiftHeld && shiftHeld !== k.shiftKey) typeNoteText(`Tip: the ${k.shiftKey} is easier for ${want}.`, true);
+      else if (typeNote.className === 'warn' && revealed) typeNoteText(dictation ? 'Tab: hear it again' : '');
+      draw();
+      if (want === ' ' || result === 'done') {
+        throwWord(wordStart, want === ' ' ? typer.at - 1 : typer.at);
+        wordStart = typer.at;
+      }
+      if (result === 'done') {
+        stop();
+        lightKeys(null);
+        typeline.classList.add('done');
+        lastSlips = slips;
+        resolve(typer.log());
+        return;
+      }
+      hint();
+    };
+    addEventListener('keydown', onKey, true);
+    whenAborted(reject, stop);
+  });
+}
+
+/** Before each battle: hands on the home row. Waits for F and J pressed together. */
+async function handsHome() {
+  buildKeyboard(setup.typing.taught);
+  keyboard.hidden = false;
+  lightKeys(null);
+  keyEl('f').classList.add('next');
+  keyEl('j').classList.add('next');
+  $('#finger').textContent = 'POINTERS';
+  say('* Put your pointer fingers on the bumps, and press F and J together.', { wait: false, quiet: true });
+  await new Promise((resolve, reject) => {
+    const down = {}; // key -> when it went down, while held
+    const stop = () => { removeEventListener('keydown', onDown, true); removeEventListener('keyup', onUp, true); };
+    const onDown = (e) => {
+      const k = e.key.toLowerCase();
+      if (confirming || (k !== 'f' && k !== 'j')) return;
+      e.preventDefault();
+      down[k] = e.timeStamp;
+      flashKey(k, 'down');
+      if (down.f && down.j && Math.abs(down.f - down.j) < 1500) { stop(); resolve(); }
+    };
+    const onUp = (e) => { delete down[e.key.toLowerCase()]; };
+    addEventListener('keydown', onDown, true);
+    addEventListener('keyup', onUp, true);
+    whenAborted(reject, stop);
+  });
+  lightKeys(null);
+  sfx.select();
+  await pause(250);
+}
+
+/** Line after line until the boss falls (false) or the player does (true). */
+async function typingRounds(battle) {
+  while (battle.nextChallenge()) {
+    scene.setFace('idle');
+    const { dictation, audio } = battle.current.prompt;
+    if (dictation) { currentClip = audio; hear(); }
+    const result = battle.submit(await typeLine(battle.current));
+    currentClip = null;
+    stopClip();
+    await pause(scene.calm ? 150 : 420); // the last word lands
+    typeline.hidden = true;
+    $('#dialogue').hidden = false;
+    if (result.correct) await landHit(battle, result);
+    else if (await takeTypingHit(battle, result)) { battleOn = false; return true; }
+  }
+  return false;
+}
+
+/** Too many slips: the boss hits back, and the line shows which keys slipped. Returns true when the battle is lost. */
+async function takeTypingHit(battle, result) {
+  scene.setFace('smug');
+  scene.bossAttack();
+  sfx.hurt();
+  drawHud(battle);
+  await say(pick('miss'));
+  const typer = Object.assign(new LineTyper(result.expected), { at: result.expected.length });
+  drawLine(typer, { slips: lastSlips });
+  const keys = [...new Set(result.slipped)].map((ch) => `${keyName(ch)} <span class="dim">(${keyFor(ch).finger})</span>`).join(',  ');
+  miss.innerHTML = `
+    <p class="card-title">${battle.current.prompt.dictation ? "It's spelled" : 'The line'}</p>
+    <p class="slip-line">${typeText.innerHTML}</p>
+    <p class="slipped">Slipped: ${keys}</p>
+    <div class="hint">This one comes back soon. Press Enter to go on.</div>`;
+  miss.classList.add('typing-miss');
+  miss.hidden = false;
+  await pressed();
+  miss.hidden = true;
+  miss.classList.remove('typing-miss');
+  if (!result.outOfHearts) return false;
+  if (!battle.rules.keepProgress) return true;
+  battle.rest();
+  drawHud(battle);
+  sfx.heal();
+  scene.setFace('idle');
+  await say(pick('rest'));
+  return false;
+}
+
+function endTyping() {
+  typeline.hidden = keyboard.hidden = true;
+  $('#dialogue').hidden = false;
+  lightKeys(null);
+}
+
+/** Floor 25 and the like: spelling words he has already beaten, said aloud, to type. */
+function dictationLines(n) {
+  const progress = loadProgress();
+  const ok = (w) => w.audio && /^[a-z']+$/i.test(w.word);
+  const beaten = [
+    ...manifest.lists.filter((l) => progress.weekly?.[l.id]).flatMap((l) => l.words),
+    ...manifest.towers.flatMap((t) => t.floors.filter((f) => f.words && progress[t.id]?.[f.id]).flatMap((f) => f.words)),
+  ].filter(ok);
+  // Not enough beaten yet: this week's words, then any week's.
+  const more = [...shuffle(thisWeek().words), ...shuffle(manifest.lists.flatMap((l) => l.words))].filter(ok);
+  const words = [...new Map([...shuffle(beaten), ...more].map((w) => [w.word.toLowerCase(), w])).values()].slice(0, n);
+  return words.map((w) => ({ text: w.word, audio: config.exampleSentence && w.sentenceAudio ? w.sentenceAudio : w.audio, dictation: true }));
+}
+
+function startTypingFloor(tower, index, preview = false) {
+  const floor = tower.floors[index];
+  const lines = floor.dictation ? dictationLines(floor.dictation) : floorLines(tower, index);
+  const waitFrom = tower.floors.findIndex((f) => f.id === tower.hintsWaitFrom);
+  fight({
+    lines,
+    words: floor.dictation ? lines.map((l) => ({ word: l.text })) : [], // so boss lines never show a dictated word
+    typing: {
+      allowMistakes: floor.allowMistakes ?? tower.allowMistakes ?? 1,
+      hintDelay: waitFrom >= 0 && index >= waitFrom ? (tower.hintDelay ?? 1200) : 0,
+      taught: keysTaught(tower, index),
+      dictation: Boolean(floor.dictation),
+    },
+    bossId: floor.boss,
+    label: `${tower.id.toUpperCase()} floor ${index + 1}: ${floor.name}`,
+    tower,
+    index,
+    preview,
+    back: () => towerScreen(tower, index),
+    retry: () => startTypingFloor(tower, index, preview),
+  });
 }
 
 // ------------------------------------------------------------- running away
@@ -307,11 +629,13 @@ async function ranAway(battle) {
   currentClip = null;
   stopClip();
   miss.hidden = true;
+  miss.classList.remove('typing-miss');
   $('#answer-row').hidden = true;
+  endTyping();
   input.value = '';
   input.disabled = true;
   if (battle.attempted.size) {
-    saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...battle.summary(false), result: 'Ran away' });
+    saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...scoreOf(battle.summary(false)), result: 'Ran away' });
   }
   escape = new AbortController();
   scene.setFace('smug');
@@ -321,7 +645,7 @@ async function ranAway(battle) {
 }
 
 async function landHit(battle, result) {
-  await throwLetters(result.given);
+  if (!setup.lines) await throwLetters(result.given);
   const { mastered, total } = battle.provider.progress();
   scene.setFace('hurt');
   scene.bossHit(battle.streak);
@@ -415,6 +739,7 @@ addEventListener('keydown', (e) => {
 function show(html, buttons, tall = false, back = buttons.find(([label]) => label === 'BACK')?.[1] ?? null) {
   $('#battle').hidden = true;
   screen.hidden = false;
+  menuMusic();
   goBack = back;
   screen.innerHTML = `${html}<nav class="menu ${tall ? 'tall' : ''}"></nav>`;
   const menu = screen.querySelector('.menu');
@@ -467,6 +792,7 @@ function weekly(focus = thisWeek()) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
+  menuMusic();
   goBack = title;
   screen.innerHTML = `<div class="weeks">
       <h2>WEEKLY WORDS</h2>
@@ -512,15 +838,35 @@ function weekly(focus = thisWeek()) {
 const towerProgress = (tower) => loadProgress()[tower.id] ?? {};
 const cleared = (tower) => tower.floors.filter((f) => towerProgress(tower)[f.id]).length;
 
-function towers() {
+/** Mastery towers come in two kinds: spelling and typing. Progress is kept apart. */
+function towers(focus) {
   scene.showBoss(false);
-  show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Pick a tower, then climb it one floor at a time.<br>Each floor opens when you beat the one below it.</p>
+  show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Spelling towers climb through words.<br>Typing towers teach your fingers the keys.</p>
       </div>`,
-  [...manifest.towers.map((t) => [`${t.name} (${t.grade})  ${cleared(t)}/${t.floors.length}`, () => towerScreen(t)]), ['BACK', title]], true);
+  [['SPELLING', spellingTowers], ['TYPING', typingTowerList], ['BACK', title]], true);
+  if (focus === 'typing') screen.querySelectorAll('.menu button')[1].focus();
 }
+
+const towerButton = (t) => [`${t.name} (${t.grade})  ${cleared(t)}/${t.floors.length}`, () => towerScreen(t)];
+
+function spellingTowers() {
+  scene.showBoss(false);
+  show(`<div class="towers"><h2>SPELLING TOWERS</h2><p class="dim">Pick a tower, then climb it one floor at a time.<br>Each floor opens when you beat the one below it.</p>
+      </div>`,
+  [...manifest.towers.map(towerButton), ['BACK', () => towers()]], true);
+}
+
+function typingTowerList() {
+  scene.showBoss(false);
+  show(`<div class="towers"><h2>TYPING TOWERS</h2><p class="dim">Learn to type without looking, a few keys at a time.<br>No clock: careful beats quick.</p>
+      </div>`,
+  [...typingTowers.map(towerButton), ['BACK', () => towers('typing')]], true);
+}
+const towerList = (tower) => (tower.kind === 'typing' ? typingTowerList : spellingTowers);
 
 /** preview: opened from review.html, so a win isn't saved as tower progress. */
 function startFloor(tower, index, preview = false) {
+  if (tower.kind === 'typing') return startTypingFloor(tower, index, preview);
   fight({
     words: floorWords(tower, index),
     bossId: tower.floors[index].boss,
@@ -540,7 +886,8 @@ function towerScreen(tower, focus) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
-  goBack = towers;
+  menuMusic();
+  goBack = towerList(tower);
   screen.innerHTML = `<div class="tower">
       <h2>${escapeHtml(tower.name)}</h2>
       <p class="dim">${escapeHtml(tower.grade)}  ·  ${cleared(tower)} of ${tower.floors.length} floors cleared</p>
@@ -557,12 +904,12 @@ function towerScreen(tower, focus) {
     b.innerHTML = `<span class="num">${i + 1}</span>${open
       ? `<span class="name">${escapeHtml(floor.name)}</span><span class="stars">${progress[floor.id] ? starText(stars) : 'NEW'}</span>`
       : '<span class="name">· · · locked · · ·</span>'}`;
-    b.onfocus = () => showFloorInfo(info, floor, i);
+    b.onfocus = () => showFloorInfo(info, floor, i, progress[floor.id]);
     b.onclick = () => { sfx.select(); startFloor(tower, i); };
     if (i === focus) b.dataset.default = '';
     floorList.prepend(b); // floor 1 at the bottom
   });
-  screen.querySelector('.menu button').onclick = () => { sfx.select(); towers(); };
+  screen.querySelector('.menu button').onclick = () => { sfx.select(); goBack(); };
   screen.querySelector('.tower').onkeydown = (e) => {
     const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step) return;
@@ -576,21 +923,23 @@ function towerScreen(tower, focus) {
   start.scrollIntoView({ block: 'center' });
 }
 
-async function showFloorInfo(info, floor, i) {
+async function showFloorInfo(info, floor, i, done) {
   const data = await loadBossData(floor.boss);
+  const best = done?.wpm ? `<p class="skill">Best: ${done.wpm} words a minute</p>` : '';
   info.innerHTML = `<div class="art">${data.layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${floor.boss}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>
     <p class="boss">${escapeHtml(data.name)}</p>
     <p class="skill">Floor ${i + 1}: ${escapeHtml(floor.name)}</p>
-    <p class="tip">${escapeHtml(floor.tip)}</p>`;
+    <p class="tip">${escapeHtml(floor.tip)}</p>${best}`;
 }
 // ------------------------------------------------------------- results
 function results(battle, won) {
   const s = battle.summary(won);
-  saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...s });
+  saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...scoreOf(s) });
+  endTyping();
   scene.showBoss(false);
   if (!won) sfx.lose();
   const { tower, index, week } = setup;
-  let heading = won ? 'YOU WON!' : 'THE WORDS SLIP AWAY...';
+  let heading = won ? 'YOU WON!' : setup.lines ? 'THE KEYS SLIP AWAY...' : 'THE WORDS SLIP AWAY...';
   let unlockedLine = '';
   let buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['TITLE', title]];
   if (week) {
@@ -605,7 +954,10 @@ function results(battle, won) {
     if (won) {
       const all = loadProgress();
       const before = all[tower.id] ?? {};
-      if (!setup.preview) saveProgress({ ...all, [tower.id]: recordClear(before, tower.floors[index].id, s.stars) });
+      let after = recordClear(before, tower.floors[index].id, s.stars);
+      if (s.wpm !== undefined) after = recordBest(after, tower.floors[index].id, s.wpm);
+      if (!setup.preview) saveProgress({ ...all, [tower.id]: after });
+      if (s.wpm !== undefined) s.best = { wpm: before[tower.floors[index].id]?.wpm ?? 0, isNew: !setup.preview && s.wpm > (before[tower.floors[index].id]?.wpm ?? 0) };
       heading = next ? `FLOOR ${index + 1} CLEARED!` : 'TOWER CLEARED!';
       if (setup.preview) unlockedLine = '<p class="dim">Preview from the options page: not saved to the tower.</p>';
       else if (next && !before[tower.floors[index].id]) unlockedLine = `<p class="unlocked">Floor ${index + 2} is open: ${escapeHtml(next.name)}</p>`;
@@ -615,14 +967,25 @@ function results(battle, won) {
     }
   }
   activeBattle = null;
-  const practice = s.missedWords.length
+  let practice = s.missedWords.length
     ? `<p class="dim">${won ? 'Tricky words you came back and beat:' : 'Words to practice before the rematch:'}</p><p class="practice">${s.missedWords.map(escapeHtml).join('  ·  ')}</p>`
     : '<p class="practice">Not a single miss!</p>';
+  let numbers = `<p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>`;
+  if (s.accuracy !== undefined) {
+    // Speed is a personal best, never a star: a slow careful run is still a perfect run.
+    const speed = !won || !s.best || setup.preview ? `${s.wpm} words a minute`
+      : s.best.isNew && s.best.wpm ? `<span class="best">NEW BEST: ${s.wpm} words a minute</span>`
+        : s.best.isNew ? `${s.wpm} words a minute: your best so far`
+          : `${s.wpm} words a minute  ·  your best ${s.best.wpm}`;
+    numbers = `<p class="typing-line">${s.accuracy}% of keys right  ·  ${s.firstTry}/${s.total} lines clean</p><p>${speed}</p>`;
+    const keys = s.slippedKeys.slice(0, 8).map((k) => `${keyName(k)}`);
+    practice = keys.length ? `<p class="dim">Keys that slipped:</p><p class="practice">${keys.map(escapeHtml).join('  ·  ')}</p>` : '<p class="practice">Not a single slip!</p>';
+  }
   show(`<div class="results">
       <h2>${heading}</h2>
-      ${won ? `<div class="stars">${starText(s.stars)}</div>` : '<p>But no word is lost for good.</p>'}
+      ${won ? `<div class="stars">${starText(s.stars)}</div>` : `<p>${s.accuracy !== undefined ? 'But every key gets easier.' : 'But no word is lost for good.'}</p>`}
       ${unlockedLine}
-      <p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>
+      ${numbers}
       ${practice}
     </div>`, buttons, false, (buttons.find(([label]) => ['TOWER', 'WEEKS'].includes(label)) ?? buttons.find(([label]) => label === 'TITLE'))[1]);
 }
@@ -655,9 +1018,10 @@ try {
   manifest = await getJson('audio/manifest.json');
   if (!manifest.lists.length) throw new Error('No weekly word lists. Run: npm run audio');
   manifest.towers ??= [];
+  typingTowers = await Promise.all(TYPING_TOWERS.map((id) => getJson(`typing/${id}.json`)));
   await document.fonts.load('28px VT323');
   // review.html can open any floor directly, locked or not: ?tower=k1&floor=12
-  const tower = manifest.towers.find((t) => t.id === params.get('tower'));
+  const tower = [...manifest.towers, ...typingTowers].find((t) => t.id === params.get('tower'));
   const floor = Number(params.get('floor'));
   if (tower && floor >= 1 && floor <= tower.floors.length) startFloor(tower, floor - 1, true);
   else title();

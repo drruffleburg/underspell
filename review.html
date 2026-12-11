@@ -80,7 +80,8 @@
   update();
   const manifest = await fetch('audio/manifest.json').then((r) => r.json());
   const select = document.querySelector('#floor');
-  select.innerHTML = (manifest.towers ?? []).map((t) => `<optgroup label="${t.name}">${t.floors.map((f, i) => `<option value="tower=${t.id}&floor=${i + 1}">Floor ${i + 1}: ${f.name} (${f.boss})</option>`).join('')}</optgroup>`).join('');
+  const typing = await Promise.all(['keys'].map((id) => fetch(`typing/${id}.json`).then((r) => r.json())));
+  select.innerHTML = [...(manifest.towers ?? []), ...typing].map((t) => `<optgroup label="${t.name}">${t.floors.map((f, i) => `<option value="tower=${t.id}&floor=${i + 1}">Floor ${i + 1}: ${f.name} (${f.boss})</option>`).join('')}</optgroup>`).join('');
   const updateFloor = () => { document.querySelector('#play-floor').href = `./?${select.value}`; };
   select.addEventListener('change', updateFloor);
   updateFloor();

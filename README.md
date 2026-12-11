@@ -36,6 +36,20 @@ An optional `order` sets where a tower appears in the menu (no `order` counts as
 
 Progress is saved per browser, like scores. `review.html` can open any floor directly, for checking; those plays don't count as progress.
 
+## Typing towers
+
+MASTERY TOWERS opens a choice of SPELLING (the towers above) or TYPING. Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file and its id to `TYPING_TOWERS` in `src/main.js`.
+
+`typing/keys.json` is the **Tower of Keys**: 28 floors of touch typing, home row first (floors 1 to 7), then the top row (8 to 14), the bottom row (15 to 20), then capitals and marks (21 to 28).
+
+- A floor has `keys` (the new keys it teaches, or `"shift"`), a `tip`, a `boss` and its own `lines`. Each battle mixes in `reviewLines` (2) from the `reviewWindow` (4) floors just below. A floor with `review` (floor ids, or `"all"`) and `count` mixes that many from those floors instead, on top of its own lines.
+- `allowMistakes`: a line with this many wrong keys or fewer still hits the boss (1 by default, 2 from floor 21). More, and the boss hits back, a heart is lost and the line returns later.
+- From the floor named in `hintsWaitFrom`, the hint keyboard lights the next key only after `hintDelay` ms, so eyes stay on the line. After a wrong key it lights at once.
+- `dictation: 8` (floor 25) says 8 spelling words he has already beaten, using their recorded audio, and he types them.
+- `npm test` checks that every line uses only keys taught on that floor or below.
+
+How a battle works: press F and J together to start (hands on the bumps). A wrong key never gets through: it flashes red and the cursor waits. Stars: 3 for no hearts lost, 2 for at least 95% of keys right, 1 for a win. Words per minute is shown only on the results screen, as a personal best per floor, never as a star. Menus loop the lobby theme and typing floors loop *Home Row Hustle* (`assets/music/`, made with the project's own `chipsynth.py`), crossfading between them. Spelling floors and floor 25 stay silent so music never competes with a spoken word. The MUSIC switch sits under SFX.
+
 ## Settings: `config.json`
 
 | Setting | Meaning |
@@ -54,6 +68,8 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 | --- | --- |
 | `src/engine/` | Rules, scoring, saved scores, letter comparison. No graphics, unit tested. |
 | `src/challenges/spelling.js` | Supplies and checks questions. Math would be a sibling of this file. |
+| `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
+| `typing/*.json` | Typing tower floors and lines |
 | `src/main.js` | The flow of the game, screen by screen. Start reading here. |
 | `src/ui/` | Pixel drawing and sound |
 | `src/engine/towers.js` | Which words a tower floor uses, and which floors are unlocked |

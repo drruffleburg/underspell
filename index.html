@@ -25,6 +25,8 @@
           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
         <button id="replay" class="box" type="button">♪ HEAR IT<small>Tab key</small></button>
       </form>
+      <div id="typeline" class="box" hidden><p id="type-text"></p><span id="type-note"></span></div>
+      <div id="keyboard" hidden></div>
       <div id="miss" class="box" hidden></div>
       <footer id="hud"><span id="player"></span><span id="hearts"></span><span id="count"></span><button id="flee" type="button" tabindex="-1">RUN <small>Esc</small></button></footer>
       <div id="run-box" class="box" hidden></div>
@@ -33,6 +35,7 @@
     <section id="screen" hidden></section>
     <canvas id="front" width="320" height="240"></canvas>
     <button id="mute" type="button" tabindex="-1"></button>
+    <button id="music" type="button" tabindex="-1" hidden></button>
   </main>
   <script type="module" src="src/main.js"></script>
 </body>

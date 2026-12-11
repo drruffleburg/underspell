@@ -30,7 +30,10 @@ function rebuild() {
   const old = ctx;
   ctx = null;
   old?.close().catch(() => {});
-  return context();
+  const c = context();
+  music.playing = null; // its source died with the old context
+  if (music.url) playMusic();
+  return c;
 }
 
 let resuming = null; // a resume() started by a press, not yet finished
@@ -148,6 +151,7 @@ const tune = (notes, step, options) => notes.forEach((n, i) => n && tone(n, step
 export const sfx = {
   talk: (pitch) => tone(pitch * (0.94 + Math.random() * 0.12), 0.05, { volume: 0.025 }),
   key: () => tone(700, 0.03, { volume: 0.015 }),
+  wrong: () => tone(150, 0.09, { volume: 0.035 }),
   select: () => tune([520, 780], 0.06),
   letter: (i) => tone(380 * 2 ** (i / 12), 0.09, { volume: 0.04 }), // climbs a step per letter
   hit: () => { tone(320, 0.35, { type: 'sawtooth', slideTo: 50, volume: 0.09 }); tone(90, 0.25, { volume: 0.08 }); },
@@ -157,3 +161,75 @@ export const sfx = {
   win: () => tune([523, 523, 659, 784, 0, 659, 784, 1047], 0.13, { volume: 0.05 }),
   lose: () => tune([392, 349, 311, 262], 0.28, { type: 'triangle', volume: 0.09 }),
 };
+
+// ------------------------------------------------------------- music
+// Menus play the lobby theme; typing floors their own track. Spelling floors
+// stay quiet so music never competes with a word. Changing track crossfades.
+// Each track is a WAV cut to exactly one loop, so it repeats without a gap.
+const VOLUME = 0.16, FADE = 1.2;
+const music = { url: null, buffers: new Map(), playing: null }; // playing: { source, gain, url }
+let musicOff = false;
+try { musicOff = localStorage.getItem('underspell.music') === '0'; } catch { /* storage blocked */ }
+export const isMusicOn = () => !musicOff;
+
+async function loadTrack(url) {
+  if (!music.buffers.has(url)) {
+    const data = await (await fetch(url)).arrayBuffer();
+    music.buffers.set(url, await new Promise((resolve, reject) => {
+      const p = context().decodeAudioData(data, resolve, reject);
+      p?.catch?.(() => {});
+    }));
+  }
+  return music.buffers.get(url);
+}
+
+async function playMusic() {
+  const url = music.url;
+  if (!url || musicOff) { fadeOut(); return; }
+  if (music.playing?.url === url) return;
+  let buffer;
+  try { buffer = await loadTrack(url); } catch (error) { console.warn(`Music not loaded: ${url}`, error); return; }
+  if (music.url !== url || musicOff || music.playing?.url === url) return; // changed while loading
+  fadeOut();
+  const c = context();
+  const t = c.currentTime;
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(VOLUME, t + FADE);
+  const source = c.createBufferSource();
+  Object.assign(source, { buffer, loop: true });
+  source.connect(gain).connect(c.destination);
+  source.start(t);
+  music.playing = { source, gain, url };
+}
+
+function fadeOut(seconds = FADE) {
+  const p = music.playing;
+  music.playing = null;
+  if (!p) return;
+  try {
+    const t = context().currentTime;
+    p.gain.gain.cancelScheduledValues(t);
+    p.gain.gain.setValueAtTime(Math.max(p.gain.gain.value, 0.0001), t);
+    p.gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+    p.source.stop(t + seconds + 0.05);
+  } catch { try { p.source.stop(); } catch { /* already stopped */ } }
+}
+
+/** Loops a track, crossfading from whatever was playing. The same track keeps playing. */
+export function startMusic(url) {
+  music.url = url;
+  playMusic();
+}
+
+export function stopMusic() {
+  music.url = null;
+  fadeOut(0.8);
+}
+
+export function toggleMusic() {
+  musicOff = !musicOff;
+  try { localStorage.setItem('underspell.music', musicOff ? '0' : '1'); } catch { /* storage blocked */ }
+  if (musicOff) fadeOut(0.3);
+  else playMusic();
+}
