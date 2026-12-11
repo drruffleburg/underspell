@@ -20,6 +20,12 @@ let config, manifest;
 let typingTowers = []; // typing/*.json: towers of lines to type, no recorded audio needed
 const TYPING_TOWERS = ['keys'];
 const TYPING_MUSIC = 'assets/music/home-row-hustle.wav';
+const MENU_MUSIC = 'assets/music/tower-lobby.wav';
+/** Every menu screen plays the lobby theme, with the MUSIC switch showing. */
+function menuMusic() {
+  $('#music').hidden = false;
+  startMusic(MENU_MUSIC);
+}
 let bossOverride = null; // ?boss= from review.html: every week uses that boss
 let boss; // the current boss's data file
 /**
@@ -230,6 +236,7 @@ async function fight(next) {
   const music = setup.lines && !setup.typing.dictation;
   $('#music').hidden = !music;
   if (music) startMusic(TYPING_MUSIC);
+  else stopMusic(); // spelling and dictation floors speak words
   try {
     await introduce();
     if (setup.lines) {
@@ -246,7 +253,6 @@ async function fight(next) {
   scene.setFace('beaten');
   for (const line of boss.lines.win) await say(line);
   $('#answer-row').hidden = true;
-  stopMusic();
   sfx.win();
   scene.dissolve();
   await sleep(2400);
@@ -626,8 +632,6 @@ async function ranAway(battle) {
   miss.classList.remove('typing-miss');
   $('#answer-row').hidden = true;
   endTyping();
-  stopMusic();
-  $('#music').hidden = true;
   input.value = '';
   input.disabled = true;
   if (battle.attempted.size) {
@@ -735,6 +739,7 @@ addEventListener('keydown', (e) => {
 function show(html, buttons, tall = false, back = buttons.find(([label]) => label === 'BACK')?.[1] ?? null) {
   $('#battle').hidden = true;
   screen.hidden = false;
+  menuMusic();
   goBack = back;
   screen.innerHTML = `${html}<nav class="menu ${tall ? 'tall' : ''}"></nav>`;
   const menu = screen.querySelector('.menu');
@@ -787,6 +792,7 @@ function weekly(focus = thisWeek()) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
+  menuMusic();
   goBack = title;
   screen.innerHTML = `<div class="weeks">
       <h2>WEEKLY WORDS</h2>
@@ -880,6 +886,7 @@ function towerScreen(tower, focus) {
   $('#battle').hidden = true;
   scene.showBoss(false);
   screen.hidden = false;
+  menuMusic();
   goBack = towerList(tower);
   screen.innerHTML = `<div class="tower">
       <h2>${escapeHtml(tower.name)}</h2>
@@ -929,8 +936,6 @@ function results(battle, won) {
   const s = battle.summary(won);
   saveBattle({ date: new Date().toISOString(), list: setup.label, boss: boss.name, rules: config.rules, ...scoreOf(s) });
   endTyping();
-  stopMusic();
-  $('#music').hidden = true;
   scene.showBoss(false);
   if (!won) sfx.lose();
   const { tower, index, week } = setup;

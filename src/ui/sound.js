@@ -31,7 +31,8 @@ function rebuild() {
   ctx = null;
   old?.close().catch(() => {});
   const c = context();
-  if (music.url) playMusic(); // its source died with the old context
+  music.playing = null; // its source died with the old context
+  if (music.url) playMusic();
   return c;
 }
 
@@ -162,48 +163,60 @@ export const sfx = {
 };
 
 // ------------------------------------------------------------- music
-// Only on floors that speak no words (typing), so it never competes with a word.
-// The track is a WAV cut to exactly one loop, so it repeats without a gap.
-const music = { url: null, buffers: new Map(), source: null, gain: null };
+// Menus play the lobby theme; typing floors their own track. Spelling floors
+// stay quiet so music never competes with a word. Changing track crossfades.
+// Each track is a WAV cut to exactly one loop, so it repeats without a gap.
+const VOLUME = 0.16, FADE = 1.2;
+const music = { url: null, buffers: new Map(), playing: null }; // playing: { source, gain, url }
 let musicOff = false;
 try { musicOff = localStorage.getItem('underspell.music') === '0'; } catch { /* storage blocked */ }
 export const isMusicOn = () => !musicOff;
 
-async function playMusic() {
-  stopSource();
-  const url = music.url;
-  if (!url || musicOff) return;
+async function loadTrack(url) {
   if (!music.buffers.has(url)) {
-    try {
-      const data = await (await fetch(url)).arrayBuffer();
-      const buffer = await new Promise((resolve, reject) => {
-        const p = context().decodeAudioData(data, resolve, reject);
-        p?.catch?.(() => {});
-      });
-      music.buffers.set(url, buffer);
-    } catch (error) {
-      console.warn(`Music not loaded: ${url}`, error);
-      return;
-    }
+    const data = await (await fetch(url)).arrayBuffer();
+    music.buffers.set(url, await new Promise((resolve, reject) => {
+      const p = context().decodeAudioData(data, resolve, reject);
+      p?.catch?.(() => {});
+    }));
   }
-  if (music.url !== url || musicOff) return; // stopped while loading
-  stopSource();
+  return music.buffers.get(url);
+}
+
+async function playMusic() {
+  const url = music.url;
+  if (!url || musicOff) { fadeOut(); return; }
+  if (music.playing?.url === url) return;
+  let buffer;
+  try { buffer = await loadTrack(url); } catch (error) { console.warn(`Music not loaded: ${url}`, error); return; }
+  if (music.url !== url || musicOff || music.playing?.url === url) return; // changed while loading
+  fadeOut();
   const c = context();
-  music.gain = c.createGain();
-  music.gain.gain.setValueAtTime(0.0001, c.currentTime);
-  music.gain.gain.exponentialRampToValueAtTime(0.16, c.currentTime + 1.2);
-  music.source = c.createBufferSource();
-  Object.assign(music.source, { buffer: music.buffers.get(url), loop: true });
-  music.source.connect(music.gain).connect(c.destination);
-  music.source.start();
+  const t = c.currentTime;
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(VOLUME, t + FADE);
+  const source = c.createBufferSource();
+  Object.assign(source, { buffer, loop: true });
+  source.connect(gain).connect(c.destination);
+  source.start(t);
+  music.playing = { source, gain, url };
 }
 
-function stopSource() {
-  try { music.source?.stop(); } catch { /* not started */ }
-  music.source = null;
+function fadeOut(seconds = FADE) {
+  const p = music.playing;
+  music.playing = null;
+  if (!p) return;
+  try {
+    const t = context().currentTime;
+    p.gain.gain.cancelScheduledValues(t);
+    p.gain.gain.setValueAtTime(Math.max(p.gain.gain.value, 0.0001), t);
+    p.gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+    p.source.stop(t + seconds + 0.05);
+  } catch { try { p.source.stop(); } catch { /* already stopped */ } }
 }
 
-/** Loops a track until stopMusic(). */
+/** Loops a track, crossfading from whatever was playing. The same track keeps playing. */
 export function startMusic(url) {
   music.url = url;
   playMusic();
@@ -211,20 +224,12 @@ export function startMusic(url) {
 
 export function stopMusic() {
   music.url = null;
-  const { source, gain } = music;
-  music.source = null;
-  if (!source) return;
-  try {
-    const t = context().currentTime;
-    gain.gain.setValueAtTime(gain.gain.value, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
-    source.stop(t + 0.65);
-  } catch { source.stop?.(); }
+  fadeOut(0.8);
 }
 
 export function toggleMusic() {
   musicOff = !musicOff;
   try { localStorage.setItem('underspell.music', musicOff ? '0' : '1'); } catch { /* storage blocked */ }
-  if (musicOff) stopSource();
+  if (musicOff) fadeOut(0.3);
   else playMusic();
 }

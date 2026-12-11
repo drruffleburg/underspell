@@ -48,7 +48,7 @@ MASTERY TOWERS opens a choice of SPELLING (the towers above) or TYPING. Typing t
 - `dictation: 8` (floor 25) says 8 spelling words he has already beaten, using their recorded audio, and he types them.
 - `npm test` checks that every line uses only keys taught on that floor or below.
 
-How a battle works: press F and J together to start (hands on the bumps). A wrong key never gets through: it flashes red and the cursor waits. Stars: 3 for no hearts lost, 2 for at least 95% of keys right, 1 for a win. Words per minute is shown only on the results screen, as a personal best per floor, never as a star. Typing floors play a looping chiptune, *Home Row Hustle* (`assets/music/`, made with the project's own `chipsynth.py`), with a MUSIC switch under SFX.
+How a battle works: press F and J together to start (hands on the bumps). A wrong key never gets through: it flashes red and the cursor waits. Stars: 3 for no hearts lost, 2 for at least 95% of keys right, 1 for a win. Words per minute is shown only on the results screen, as a personal best per floor, never as a star. Menus loop the lobby theme and typing floors loop *Home Row Hustle* (`assets/music/`, made with the project's own `chipsynth.py`), crossfading between them. Spelling floors and floor 25 stay silent so music never competes with a spoken word. The MUSIC switch sits under SFX.
 
 ## Settings: `config.json`
 
