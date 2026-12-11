@@ -525,11 +525,13 @@ async function takeTypingHit(battle, result) {
   miss.innerHTML = `
     <p class="card-title">${battle.current.prompt.dictation ? "It's spelled" : 'The line'}</p>
     <p class="slip-line">${typeText.innerHTML}</p>
-    <p class="card-tip">Slipped: ${keys}</p>
+    <p class="slipped">Slipped: ${keys}</p>
     <div class="hint">This one comes back soon. Press Enter to go on.</div>`;
+  miss.classList.add('typing-miss');
   miss.hidden = false;
   await pressed();
   miss.hidden = true;
+  miss.classList.remove('typing-miss');
   if (!result.outOfHearts) return false;
   if (!battle.rules.keepProgress) return true;
   battle.rest();
@@ -621,6 +623,7 @@ async function ranAway(battle) {
   currentClip = null;
   stopClip();
   miss.hidden = true;
+  miss.classList.remove('typing-miss');
   $('#answer-row').hidden = true;
   endTyping();
   stopMusic();

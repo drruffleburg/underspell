@@ -167,6 +167,11 @@ button { background: #000; cursor: pointer; }
 /* Results of a typing battle */
 .results .typing-line { color: #fff; }
 .results .best { display: inline-block; margin-top: 4px; padding: 0 10px; color: #000; background: var(--yellow); }
-#miss .slip-line { margin: 0 0 10px; font-size: 30px; line-height: 32px; white-space: pre-wrap; }
+/* The missed-line box stacks its rows, so a long line or slip list pushes the hint down instead of under it */
+#miss.typing-miss { top: 206px; height: 208px; padding: 10px 20px; display: flex; flex-direction: column; }
+#miss.typing-miss .card-title { margin: 0 0 4px; font-size: 30px; }
+#miss.typing-miss .hint { position: static; margin-top: auto; }
+#miss .slipped { margin: 0 0 6px; font-size: 24px; line-height: 25px; }
+#miss .slip-line { margin: 0 0 8px; font-size: 28px; line-height: 29px; white-space: pre-wrap; }
 #miss .slip-line span { color: #fff; }
 #miss .slip-line .slip { color: #000; background: var(--red); }
