@@ -75,5 +75,29 @@
     "#ffd23f",
     "#7fd6bd",
     "#6f97ff"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A gumball machine rolls in. It is full to the top. Count them? No way.",
+      "* \"Hiii! I'm GUMBLE! Every gumball has a number inside! Solve it, and it's yours!\""
+    ],
+    "turn": [
+      "* Gumble's knob clicks all by itself.",
+      "* \"Chomp chomp! Which one next?\"",
+      "* A gumball rattles around inside."
+    ],
+    "hit": [
+      "* CLUNK! A gumball drops out!",
+      "* \"Yay! Have a gumball!\"",
+      "* \"Another one! Wow!\""
+    ],
+    "miss": [
+      "* BUBBLES! That gumball rolls back in for later.",
+      "* \"Oops! Back in the machine. It'll come out again!\""
+    ],
+    "win": [
+      "* Every gumball spills out! A rainbow on the floor!",
+      "* \"Wow! You got ALL of them! Don't eat them all at once!\""
+    ]
+  }
 }

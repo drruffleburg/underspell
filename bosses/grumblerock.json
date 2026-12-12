@@ -70,5 +70,29 @@
     "#8d8a9c",
     "#5c596b",
     "#6fc25a"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* The ground shakes. A big mossy rock opens one eye.",
+      "* \"Hrrrm. I am GRUMBLEROCK. I deal in BIG numbers. Thousands of years of them.\""
+    ],
+    "turn": [
+      "* Grumblerock yawns. A boulder rolls past.",
+      "* \"Hrrm. About... a lot. Roughly.\"",
+      "* Moss grows a little. Very slowly."
+    ],
+    "hit": [
+      "* CRACK! A chip flies off!",
+      "* \"Hrrm! Good one!\"",
+      "* A pebble falls. Grumblerock sighs."
+    ],
+    "miss": [
+      "* RUMBLE RUMBLE! That one rolls back for later.",
+      "* \"Hrrm. Close. It'll roll back.\""
+    ],
+    "win": [
+      "* Grumblerock crumbles into a nice pile of gravel!",
+      "* \"Hrrm... good job. Wake me up next time too.\""
+    ]
+  }
 }

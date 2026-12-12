@@ -74,5 +74,29 @@
     "#ff7fae",
     "#ffd84a",
     "#4fb3a8"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A spider drops down on a thread. She is knitting rows and rows.",
+      "* \"Oh, hello, dear! I'm LOOMINA. Rows times stitches, that's my whole life.\""
+    ],
+    "turn": [
+      "* Loomina knits a row. Then another, just the same.",
+      "* \"Knit one, purl one. Times ten.\"",
+      "* \"Take your time, dear. I've got eight hands.\""
+    ],
+    "hit": [
+      "* \"Oh my! You dropped a stitch! On purpose!\"",
+      "* A row unravels!",
+      "* \"Clever, dear! Very clever.\""
+    ],
+    "miss": [
+      "* Yarn everywhere! That one gets knitted back in for later.",
+      "* \"A little tangle, dear. It'll be back.\""
+    ],
+    "win": [
+      "* The whole scarf unravels! Just one long string now!",
+      "* \"Oh, well done! I suppose I'll start a new one. A bigger one.\""
+    ]
+  }
 }

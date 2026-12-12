@@ -70,5 +70,29 @@
     "#5fc27a",
     "#ffd84a",
     "#ff9a5c"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* An old tree creaks open its eyes. Its rings go all the way round.",
+      "* \"Eh? I'm OLD BARKLEY. Counted my own rings once. Lost track. Help me out.\""
+    ],
+    "turn": [
+      "* Old Barkley counts his leaves. Grumbles. Starts over.",
+      "* \"Back in my day, numbers were bigger.\"",
+      "* A squirrel adds an acorn to the pile."
+    ],
+    "hit": [
+      "* \"Ow! My bark!\"",
+      "* \"Hmph. That's right. Don't let it go to your head.\"",
+      "* A pine cone falls on his own nose."
+    ],
+    "miss": [
+      "* WHOOSH! Leaves everywhere! That one goes back up the tree.",
+      "* \"Hmph. That one's a knot. It'll be back.\""
+    ],
+    "win": [
+      "* All of Old Barkley's leaves fall. He smiles a creaky smile.",
+      "* \"Good counting. Come back in spring. ...Or tomorrow.\""
+    ]
+  }
 }

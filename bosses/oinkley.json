@@ -70,5 +70,29 @@
       "* \"Court is adjourned! Come back any time.\"",
       "* \"The court will save your seat. It's the comfy one.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A judge in curly white hair bangs a tiny wooden hammer. Oink.",
+      "* \"ORDER! I am JUDGE OINKLEY. Yes or no? Bigger or smaller? The court will decide!\""
+    ],
+    "turn": [
+      "* \"The court is waiting. Patiently.\"",
+      "* Judge Oinkley straightens his wig.",
+      "* \"Consider the evidence. Then answer.\""
+    ],
+    "hit": [
+      "* \"OBJECTION! ...Overruled. By me. Ow.\"",
+      "* \"The court agrees!\"",
+      "* BANG goes the tiny hammer. \"Correct!\""
+    ],
+    "miss": [
+      "* SPLAT! A mud puddle! That one goes back on the list for later.",
+      "* \"The court will hear that one again.\""
+    ],
+    "win": [
+      "* \"The court rules... in YOUR favor! Case DISMISSED!\"",
+      "* Judge Oinkley tosses his wig in the air. \"Hooray for justice!\""
+    ]
   }
 }

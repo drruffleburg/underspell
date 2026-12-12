@@ -70,5 +70,29 @@
       "* \"Bye! I'll go chill in the freezer!\"",
       "* \"See you later! Stay cool!\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A giant ice cream cone slides in. It has two scoops, exactly the same.",
+      "* \"Hey there! I'm DOLLOP! Double scoops of pure DOOM! Solve my sums before I melt!\""
+    ],
+    "turn": [
+      "* Dollop drips a little. \"Hurry! ...No, take your time. I'm fine.\"",
+      "* \"Two scoops! Twice as nice!\"",
+      "* Dollop adds sprinkles. Counts them. Loses count."
+    ],
+    "hit": [
+      "* \"Brain freeze! BRAIN FREEZE!\"",
+      "* A scoop wobbles!",
+      "* \"Oof! That was a cold one!\""
+    ],
+    "miss": [
+      "* DRIP DROP! Ice cream splats! That one goes back in the freezer.",
+      "* \"Melty one! It'll be back.\""
+    ],
+    "win": [
+      "* Dollop melts into a big happy puddle!",
+      "* \"You win! I'm a milkshake now! Want a straw?\""
+    ]
   }
 }

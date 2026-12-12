@@ -1,0 +1,31 @@
+{
+  "id": "math-ten",
+  "name": "TOWER OF TEN",
+  "grade": "K & 1st",
+  "kind": "math",
+  "order": 0,
+  "perFloor": 12,
+  "reviewFacts": 3,
+  "refreshBoss": "gumble",
+  "floors": [
+    {"id": "dots-5", "name": "See it: dots 1 to 5", "boss": "gumble", "tip": "Look at the dots. Can you tell how many without counting one by one?", "make": "dots", "range": [1, 5], "warmup": 3, "warmupRange": [1, 9], "count": 10},
+    {"id": "dots-10", "name": "See it: dots 6 to 10", "boss": "boingo", "tip": "A full row is 5. See the 5, then count what's left: 5 and 2 more is 7.", "make": "dots", "range": [6, 10], "count": 10},
+    {"id": "more-less", "name": "One more, one less", "boss": "snailbert", "tip": "One more is the next number when you count. One less is the number just before.", "make": "moreLess", "range": [1, 19], "step": 1},
+    {"id": "count-on", "name": "Count on 1 and 2", "boss": "barkley", "tip": "Start at the big number and count on. 6 + 2: say 6, then 7, 8.", "facts": ["1..10+1..2"], "forms": ["a+b", "b+a"], "strategy": "countOn"},
+    {"id": "review-1", "name": "Review: see and count on", "boss": "blotch", "tip": "Dots, one more, one less, and counting on.", "review": ["dots-5", "dots-10", "more-less", "count-on"], "count": 12},
+    {"id": "partners-5", "name": "Partners of 5", "boss": "buzzwell", "tip": "Two numbers that make 5 are partners: 2 and 3, 1 and 4, 0 and 5.", "facts": ["0..5+_=5"], "forms": ["a+_=c", "a+b"], "strategy": "partners", "count": 10},
+    {"id": "partners-10", "name": "Partners of 10", "boss": "ottoline", "tip": "Partners of 10 are the best numbers to know. 7 and 3, 6 and 4, 8 and 2, 9 and 1, 5 and 5.", "facts": ["0..10+_=10"], "forms": ["a+_=c", "_+b=c", "a+b"], "strategy": "partners", "model": "tenFrame"},
+    {"id": "doubles-5", "name": "Doubles to 5 + 5", "boss": "dollop", "tip": "A double is a number plus itself. 3 + 3 is 6. Two scoops of the same!", "facts": ["1+1", "2+2", "3+3", "4+4", "5+5"], "forms": ["a+b"], "strategy": "doubles", "count": 5},
+    {"id": "add-10", "name": "Add within 10", "boss": "cactilda", "tip": "Start with the bigger number and count on, or use a partner fact you know.", "facts": ["1..9+1..9"], "max": 10, "forms": ["a+b"], "strategy": "countOn"},
+    {"id": "review-2", "name": "Review: partners and adding", "boss": "mothew", "tip": "Partners of 5 and 10, doubles, and adding within 10.", "review": ["partners-5", "partners-10", "doubles-5", "add-10"], "count": 12},
+    {"id": "take-away", "name": "Take away within 10", "boss": "cheeks", "tip": "Take away means some leave. 8 − 2: start at 8, count back 2: 7, 6.", "facts": ["1..9+1..9"], "max": 10, "forms": ["c-b"], "strategy": "countBack"},
+    {"id": "minus-partners", "name": "Subtract with partners of 10", "boss": "lanterna", "tip": "10 − 7: what is 7's partner? 7 and 3 make 10, so 10 − 7 = 3.", "facts": ["1..9+_=10"], "forms": ["c-a"], "strategy": "partners", "model": "tenFrame", "count": 9},
+    {"id": "teens", "name": "Teen numbers", "boss": "sharkles", "tip": "A teen number is 10 and some more. 14 is 10 and 4.", "facts": ["10+1..9"], "forms": ["a+b", "c=a+_"], "strategy": "teens"},
+    {"id": "ten-more", "name": "Ten more, ten less", "boss": "mustachio", "tip": "Ten more: the tens go up by one. 30 + 10 = 40. Ten less: down by one.", "make": "tens10", "count": 12},
+    {"id": "review-3", "name": "Review: take away and teens", "boss": "blendo", "tip": "Taking away, partners of 10, teen numbers and tens.", "review": ["take-away", "minus-partners", "teens", "ten-more"], "count": 12},
+    {"id": "skip-count", "name": "Count by 10s and 5s", "boss": "boingo", "tip": "Bounce by 5s: 5, 10, 15, 20. By 10s: 10, 20, 30.", "make": "skip", "steps": [5, 10], "max": 100},
+    {"id": "missing", "name": "Missing number", "boss": "huego", "tip": "3 + _ = 7: start at 3 and count up to 7. How many jumps?", "facts": ["1..9+1..9"], "max": 10, "forms": ["a+_=c", "_+b=c"]},
+    {"id": "ten-and", "name": "Ten and some more", "boss": "yesterbot", "tip": "10 + 8 is 18. 8 + 10 is 18 too. The 10 makes it a teen.", "facts": ["10+1..9"], "forms": ["a+b", "b+a"], "strategy": "teens"},
+    {"id": "final", "name": "Final: the Tower of Ten", "boss": "grammaw", "tip": "Everything in the tower. You know this!", "review": "all", "count": 15}
+  ]
+}

@@ -70,5 +70,29 @@
       "* \"Leaving? Mind the late fees.\"",
       "* \"SHHH... see you next chapter.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A fin glides between the bookshelves.",
+      "* \"SHHH! I am SHARKLES, Head Librarian. Every book has a number. Hundreds, tens and ones.\""
+    ],
+    "turn": [
+      "* Sharkles reshelves a book. Number order, of course.",
+      "* \"SHHH. Think quietly.\"",
+      "* Sharkles stamps a due date."
+    ],
+    "hit": [
+      "* \"Oh! Excellent! ...SHHH. I mean, excellent.\"",
+      "* A book falls off the shelf!",
+      "* \"Correct. Quietly correct.\""
+    ],
+    "miss": [
+      "* A storm of overdue notices! That one goes back on the shelf.",
+      "* \"SHHH. We'll check that one out again.\""
+    ],
+    "win": [
+      "* \"Fine! FINE! All my numbers, checked out!\"",
+      "* \"...Do bring them back sometime. SHHH.\""
+    ]
   }
 }

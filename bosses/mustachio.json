@@ -78,5 +78,29 @@
     "#ffffff",
     "#f4f1e4",
     "#c9d1e0"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A walrus in a tall white hat waddles in, stirring a pot.",
+      "* \"Bonjourno! I am CHEF MUSTACHIO! My recipe calls for tens, tens, and more tens!\""
+    ],
+    "turn": [
+      "* Chef Mustachio adds ten noodles. Then ten more.",
+      "* \"A pinch of ones! A bowl of tens!\"",
+      "* \"Stir, stir, stir. Mamma mia.\""
+    ],
+    "hit": [
+      "* \"Mamma mia! You took that right out of my pot!\"",
+      "* \"Delizioso!\"",
+      "* Chef Mustachio's hat falls over his eyes!"
+    ],
+    "miss": [
+      "* A puff of flour! That one goes back into the soup for later.",
+      "* \"Needs more cooking! It'll be back.\""
+    ],
+    "win": [
+      "* \"My soup! It is all gone! Every last noodle!\"",
+      "* \"Bravo! The best customer I have ever had. Come back tomorrow!\""
+    ]
+  }
 }

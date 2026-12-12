@@ -65,5 +65,29 @@
       "* \"The ROYAL PUDDLE returns! Bow! Or don't. Whatever.\""
     ]
   },
-  "attackColor": "#1c3fd6"
+  "attackColor": "#1c3fd6",
+  "math": {
+    "intro": [
+      "* The puddle on the floor stands up. It is wearing a crown.",
+      "* \"BOW BEFORE KING BLOTCH! I smudged every number in this kingdom!\""
+    ],
+    "turn": [
+      "* King Blotch drips on the floor. Royally.",
+      "* \"You'll have to KNOW them! You can't read them anyway! HA!\"",
+      "* Blotch adjusts his bottle-cap crown."
+    ],
+    "hit": [
+      "* \"MY BEAUTIFUL SMUDGE!\"",
+      "* \"How? It was COMPLETELY smudged!\"",
+      "* A drop of King Blotch dries up!"
+    ],
+    "miss": [
+      "* SPLORCH! Ink all over the page! That one returns later.",
+      "* \"Ha! Smudged! It'll be back.\""
+    ],
+    "win": [
+      "* \"I'm all dried up! The numbers are free!\"",
+      "* \"...You may keep the crown. It's a bottle cap.\""
+    ]
+  }
 }

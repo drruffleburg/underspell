@@ -4,9 +4,12 @@
 import { Battle, RULES } from './engine/battle.js';
 import { SpellingProvider, blankOut, mentions, shuffle } from './challenges/spelling.js';
 import { TypingProvider, LineTyper, keyFor, keysTaught } from './challenges/typing.js';
+import { MathProvider, floorQuestions, poolBelow, pickWeighted, copyQuestion, filterAnswer, SINGLE_KEY, ANSWER_NOTE } from './challenges/math.js';
+import { quickLimit, recordCopy, recordFact, weakness, isDue } from './engine/facts.js';
+import { picture, problemHtml, tenFrames, factGrid, chartLegend } from './ui/pictures.js';
 import { diffLetters } from './engine/diff.js';
 import { floorWords, floorLines, isUnlocked, highestUnlocked, recordClear, recordBest } from './engine/towers.js';
-import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet } from './engine/storage.js';
+import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet, loadFacts, saveFacts } from './engine/storage.js';
 import { sfx, loadClips, playClip, stopClip, unlock, isMuted, toggleMute, startMusic, stopMusic, isMusicOn, toggleMusic } from './ui/sound.js';
 import * as scene from './ui/scene.js';
 
@@ -21,6 +24,9 @@ let typingTowers = []; // typing/*.json: towers of lines to type, no recorded au
 const TYPING_TOWERS = ['keys'];
 const TYPING_MUSIC = 'assets/music/home-row-hustle.wav';
 const MENU_MUSIC = 'assets/music/tower-lobby.wav';
+let mathTowers = []; // math/*.json: towers of facts, no recorded audio needed
+const MATH_TOWERS = ['ten', 'twenty', 'times', 'parts'];
+const MATH_MUSIC = 'assets/music/number-garden.wav';
 /** Every menu screen plays the lobby theme, with the MUSIC switch showing. */
 function menuMusic() {
   $('#music').hidden = false;
@@ -193,7 +199,7 @@ function drawHud(battle) {
   $('#boss-hp').style.width = `${battle.bossHp * 100}%`;
   $('#hearts').innerHTML = Array.from({ length: battle.maxHearts }, (_, i) => `<svg viewBox="0 0 12 10" class="${i < battle.hearts ? '' : 'lost'}">${HEART}</svg>`).join('');
   const { mastered, total } = battle.provider.progress();
-  $('#count').textContent = `${setup.lines ? 'LINES' : 'WORDS'} ${mastered}/${total}`;
+  $('#count').textContent = `${setup.lines ? 'LINES' : setup.questions ? 'FACTS' : 'WORDS'} ${mastered}/${total}`;
 }
 
 // ------------------------------------------------------------- the battle
@@ -212,6 +218,7 @@ async function fight(next) {
         : loadClips(setup.words.flatMap((w) => [w.audio, config.exampleSentence && w.sentenceAudio]).filter(Boolean)),
     ]);
     if (setup.lines && !setup.typing.dictation) boss = typingTalk(boss);
+    if (setup.questions) boss = mathTalk(boss);
   } finally {
     starting = false;
   }
@@ -219,28 +226,36 @@ async function fight(next) {
   escape = new AbortController();
   const provider = setup.lines
     ? new TypingProvider(setup.lines, { allowMistakes: setup.typing.allowMistakes, requeueAfter: config.requeueAfter })
-    : new SpellingProvider(setup.words, { requeueAfter: config.requeueAfter });
+    : setup.questions ? new MathProvider(setup.questions, { requeueAfter: config.requeueAfter, ordered: Boolean(setup.placement) })
+      : new SpellingProvider(setup.words, { requeueAfter: config.requeueAfter });
   const battle = new Battle({ provider, hearts: config.hearts, rules: config.rules });
   activeBattle = battle;
   screen.hidden = true;
   $('#battle').hidden = false;
   $('#answer-row').hidden = true;
   $('#battle').classList.toggle('typing', Boolean(setup.lines));
-  $('#typeline').hidden = $('#keyboard').hidden = true;
+  $('#battle').classList.toggle('math', Boolean(setup.questions));
+  $('#typeline').hidden = $('#keyboard').hidden = $('#problem').hidden = true;
+  $('#hearts').hidden = Boolean(setup.placement); // a placement run can't be lost
+  answerKind = null;
   $('#dialogue').hidden = false;
   $('#boss-name').textContent = boss.name;
   $('#player').textContent = config.playerName;
   drawHud(battle);
   scene.showBoss(true);
   battleOn = true;
-  const music = setup.lines && !setup.typing.dictation;
+  const music = setup.questions ? MATH_MUSIC : setup.lines && !setup.typing.dictation ? TYPING_MUSIC : null;
   $('#music').hidden = !music;
-  if (music) startMusic(TYPING_MUSIC);
+  if (music) startMusic(music);
   else stopMusic(); // spelling and dictation floors speak words
   try {
     await introduce();
+    if (setup.placement) { $('#answer-row').hidden = false; return await placementRounds(battle); }
     if (setup.lines) {
       if (await typingRounds(battle)) return results(battle, false);
+    } else if (setup.questions) {
+      $('#answer-row').hidden = false;
+      if (await mathRounds(battle)) return results(battle, false);
     } else {
       $('#answer-row').hidden = false;
       if (await rounds(battle)) return results(battle, false);
@@ -262,12 +277,12 @@ async function fight(next) {
 /** The boss's entrance, then (in a tower) a card explaining the floor's skill. */
 async function introduce() {
   const met = loadMet();
-  const floor = setup.tower?.floors[setup.index];
+  const floor = setup.card ?? setup.tower?.floors[setup.index];
   const lines = floor?.intro ?? (met.includes(setup.bossId) ? [pick('again')] : boss.lines.intro);
   for (const line of lines) await say(line);
   if (!met.includes(setup.bossId)) saveMet([...met, setup.bossId]);
   if (!floor) return;
-  miss.innerHTML = `<p class="card-title">FLOOR ${setup.index + 1}  ·  ${escapeHtml(floor.name)}</p>
+  miss.innerHTML = `<p class="card-title">${setup.card ? '' : `FLOOR ${setup.index + 1}  ·  `}${escapeHtml(floor.name)}</p>
     <p class="card-tip">${escapeHtml(floor.tip)}</p><div class="hint">Press Enter to start.</div>`;
   miss.hidden = false;
   await pressed();
@@ -309,7 +324,8 @@ const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
 /** How a key is named on the results screen and the miss box. */
 const KEY_NAMES = { ' ': 'space', ';': 'semicolon', ',': 'comma', '.': 'period', '/': 'slash', "'": 'apostrophe', '?': 'Shift+?' };
 const keyName = (ch) => KEY_NAMES[ch] ?? (/[A-Z]/.test(ch) ? `Shift+${ch}` : ch.toUpperCase());
-const scoreOf = (s) => (s.slippedKeys ? { ...s, missedWords: s.slippedKeys.map(keyName) } : s);
+const scoreOf = (s) => (s.slippedKeys ? { ...s, missedWords: s.slippedKeys.map(keyName) }
+  : setup?.questions ? { ...s, missedWords: s.missedWords.map(factLabel), quick: activeBattle?.quickCount ?? 0 } : s);
 
 // Bosses were written for spelling. In a typing battle they talk about lines and typing.
 const TYPING_WORDS = { spell: 'type', spells: 'types', spelled: 'typed', spelling: 'typing', speller: 'typist', spellers: 'typists', word: 'line', words: 'lines' };
@@ -591,6 +607,297 @@ function startTypingFloor(tower, index, preview = false) {
   });
 }
 
+// ------------------------------------------------------------- math
+// A math battle: the question shows big in its own box, he types a number.
+// Time is measured but never shown. A first try that is right and quicker
+// than his threshold gets a QUICK! and lights its square on the fact chart.
+const problem = $('#problem');
+let answerKind = null; // the kind of answer the box expects, while a math question is open
+
+// Bosses were written for spelling. In a math battle they use their math lines, and the rest talk about numbers.
+const MATH_WORDS = { spell: 'solve', spells: 'solves', spelled: 'solved', spelling: 'solving', speller: 'solver', spellers: 'solvers', word: 'number', words: 'numbers', letter: 'number', letters: 'numbers' };
+function mathTalk(data) {
+  const swap = (text) => text.replace(/\b(spell(?:s|ed|ing|ers?)?|words?|letters?)\b/gi, (m) => {
+    const to = MATH_WORDS[m.toLowerCase()];
+    if (m === m.toUpperCase()) return to.toUpperCase();
+    return m[0] === m[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to;
+  });
+  const lines = Object.fromEntries(Object.entries(data.lines).map(([kind, v]) => [kind, Array.isArray(v) ? v.map(swap) : swap(v)]));
+  return { ...data, lines: { ...lines, ...data.math } };
+}
+
+// Letters are ignored on number floors; on < > = floors, comma and period stand in for < and >.
+input.addEventListener('input', () => {
+  if (!answerKind) return;
+  const typed = answerKind === 'compare' ? input.value.replace(/,/g, '<').replace(/\./g, '>') : input.value;
+  const kept = filterAnswer(typed, answerKind);
+  if (kept !== input.value) input.value = kept;
+});
+
+function showProblem(q) {
+  $('#dialogue').hidden = true;
+  answerKind = q.answer;
+  input.inputMode = ['number', 'estimate'].includes(q.answer) ? 'decimal' : 'text';
+  const pic = q.picture ? tenFrames(q.picture, 'big') : '';
+  problem.innerHTML = `${pic}<p class="problem-text">${problemHtml(q.prompt.text, escapeHtml)}</p>${ANSWER_NOTE[q.answer] ? `<span class="problem-note">${escapeHtml(ANSWER_NOTE[q.answer])}</span>` : ''}`;
+  problem.classList.toggle('long', q.text.length > 18);
+  problem.classList.toggle('with-pic', Boolean(pic));
+  problem.hidden = false;
+}
+function hideProblem() {
+  problem.hidden = true;
+  $('#dialogue').hidden = false;
+}
+
+const SAY = { y: 'yes', n: 'no', p: 'prime', c: 'composite' };
+const answerText = (q, value) => SAY[value] ?? value;
+/** How a question is named in the practice list and Past Scores: "9 + 6", "7 dots". */
+function factLabel(id) {
+  const q = setup?.questions?.find((x) => x.id === id);
+  if (!q) return id;
+  if (q.picture) return `${q.expected} dots`;
+  return q.text.replace(/ = \?$/, '');
+}
+/** The question with its answer filled in: "9 + 6 = 15". */
+function solved(q) {
+  const right = `<span class="good">${escapeHtml(answerText(q, q.expected))}</span>`;
+  if (q.picture) return `It's ${right}`;
+  const html = problemHtml(q.text, escapeHtml);
+  return html.includes('class="blank"') ? html.replace(/<span class="blank">[_?]<\/span>/, right) : `${html}: ${right}`;
+}
+
+function showMathMiss(q, { given }, hint) {
+  miss.innerHTML = `
+    <p class="card-title"><span class="dim">You typed</span> <span class="bad">${escapeHtml(answerText(q, given.toLowerCase()))}</span><span class="dim">  ·  </span>${solved(q)}</p>
+    ${q.explain ? `<p class="worked">${escapeHtml(q.explain)}</p>` : ''}
+    <div class="pic">${picture(q.model ?? (q.picture && { ...q.picture, type: 'tenFrame' }))}</div>
+    <div class="hint">${hint}</div>`;
+  miss.classList.add('math-miss');
+  miss.hidden = false;
+}
+
+/** Saves a first try to fact memory. Plays from review.html aren't saved. */
+function remember(q, correct, ms) {
+  let memory = loadFacts();
+  const quick = Boolean(correct && q.timed && ms <= quickLimit(memory, q.timed, config.math));
+  if (setup.preview) return quick;
+  if (q.copy) { if (correct) memory = recordCopy(memory, ms); } else if (q.fact) memory = recordFact(memory, q.fact, { correct, quick });
+  saveFacts(memory);
+  return quick;
+}
+
+/** Asks one question. Resolves with what was typed and how long it took, in ms. */
+async function askProblem(q) {
+  scene.setFace('idle');
+  showProblem(q);
+  const start = performance.now();
+  const given = await ask();
+  return { given, ms: performance.now() - start };
+}
+
+/** Question after question until the boss falls (false) or the player does (true). */
+async function mathRounds(battle) {
+  battle.quickCount = 0;
+  while (battle.nextChallenge()) {
+    const q = battle.current;
+    const first = !battle.attempted.has(q.id);
+    const { given, ms } = await askProblem(q);
+    const result = battle.submit(given);
+    if (first) result.quick = remember(q, result.correct, ms);
+    if (result.quick) battle.quickCount++;
+    hideProblem();
+    if (result.correct) await landHit(battle, result);
+    else if (await takeMathHit(battle, result)) { battleOn = false; return true; }
+  }
+  answerKind = null;
+  return false;
+}
+
+/** A miss: the boss hits back, then the trick is worked through with a picture. Returns true when the battle is lost. */
+async function takeMathHit(battle, result) {
+  const q = battle.current;
+  scene.setFace('smug');
+  scene.bossAttack();
+  sfx.hurt();
+  drawHud(battle);
+  await say(pick('miss'));
+  const repairing = battle.rules.repair;
+  showMathMiss(q, result, repairing ? 'Take a good look, then press Enter to try it again.' : "It'll be back soon. Press Enter to go on.");
+  await pressed();
+  miss.hidden = true;
+  miss.classList.remove('math-miss');
+  let { outOfHearts } = result;
+  if (repairing) {
+    const { given } = await askProblem(q);
+    const repair = battle.repair(given);
+    hideProblem();
+    outOfHearts = repair.outOfHearts;
+    drawHud(battle);
+    if (repair.correct) {
+      sfx.heal();
+      callout('HEART SAVED!');
+      await say('* You worked it out!', { quiet: true });
+    } else {
+      showMathMiss(q, repair, 'So close! One more look, then press Enter.');
+      await pressed();
+      miss.hidden = true;
+      miss.classList.remove('math-miss');
+    }
+  }
+  input.value = '';
+  if (!outOfHearts) return false;
+  if (!battle.rules.keepProgress) return true;
+  battle.rest();
+  drawHud(battle);
+  sfx.heal();
+  scene.setFace('idle');
+  await say(pick('rest'));
+  return false;
+}
+
+/** Fact memory as a weight: weak facts come up more in reviews and Refresh. */
+const factWeight = (memory) => (q) => (q.fact ? weakness(memory.facts[q.fact]) : 1);
+
+function startMathFloor(tower, index, preview = false) {
+  const floor = tower.floors[index];
+  fight({
+    questions: floorQuestions(tower, index, { weight: factWeight(loadFacts()) }),
+    words: [],
+    bossId: floor.boss,
+    label: `${tower.name} floor ${index + 1}: ${floor.name}`,
+    tower,
+    index,
+    preview,
+    back: () => towerScreen(tower, index),
+    retry: () => startFloor(tower, index, preview),
+  });
+}
+
+/** The highest floor cleared, or -1. */
+const topCleared = (tower) => tower.floors.findLastIndex((f) => towerProgress(tower)[f.id]);
+
+/** Facts met on cleared floors that are due: not known yet, or known but not seen for a week. */
+function dueFacts(tower) {
+  const memory = loadFacts();
+  const keys = new Set(poolBelow(tower, topCleared(tower)).map((q) => q.fact).filter(Boolean));
+  return [...keys].filter((k) => isDue(memory.facts[k])).length;
+}
+function factsDueText(tower) {
+  if (topCleared(tower) < 0) return '';
+  const n = dueFacts(tower);
+  return n ? `  ·  <span class="due">${n} fact${n === 1 ? '' : 's'} due</span>` : '';
+}
+
+/** Refresh: 15 from the floors already cleared, the facts most due first. Not a floor, so it never locks or unlocks anything. */
+function startRefresh(tower) {
+  const memory = loadFacts();
+  const weight = (q) => (q.fact ? weakness(memory.facts[q.fact]) * (isDue(memory.facts[q.fact]) ? 2 : 1) : 1);
+  fight({
+    questions: pickWeighted(poolBelow(tower, topCleared(tower)), 15, weight),
+    words: [],
+    bossId: tower.refreshBoss ?? tower.floors[0].boss,
+    label: `${tower.name}: Refresh`,
+    card: { name: 'REFRESH', tip: 'Facts from the floors you have cleared, the ones that need practice most.' },
+    tower,
+    refresh: true,
+    back: () => towerScreen(tower),
+    retry: () => startRefresh(tower),
+  });
+}
+
+function mathTowerButtons(tower) {
+  const buttons = [];
+  if (topCleared(tower) < tower.floors.length - 2) buttons.push(['TEST OUT', () => startPlacement(tower)]);
+  if (topCleared(tower) >= 0) buttons.push(['REFRESH', () => startRefresh(tower)]);
+  buttons.push(['FACT CHART', () => chartScreen(tower)]);
+  return buttons;
+}
+
+/** The fact chart: a 0-10 grid for adding and one for times, lit by how well each fact is known. */
+function chartScreen(tower) {
+  const memory = loadFacts();
+  const add = factGrid('+', memory), mul = factGrid('x', memory);
+  const known = (c) => `${c.known} known${c.quick ? `, ${c.quick} quick once` : ''}`;
+  show(`<div class="chart">
+      <h2>FACT CHART</h2>
+      <div class="grids">
+        <div><p>ADDING  <span class="dim">${known(add.counts)}</span></p>${add.html}</div>
+        <div><p>TIMES  <span class="dim">${known(mul.counts)}</span></p>${mul.html}</div>
+      </div>
+      ${chartLegend()}
+    </div>`, [['BACK', () => towerScreen(tower)]]);
+}
+
+// ------------------------------------------------------------- test out
+// A placement run at the tower's door: two questions from each floor, in
+// order, starting at the first floor not yet cleared. Both right (and quick,
+// on fact floors) passes the floor. The first floor that doesn't pass is where
+// the climb starts; every floor below it is cleared with no stars yet.
+function startPlacement(tower) {
+  const start = topCleared(tower) + 1;
+  const questions = [0, 1, 2].map(() => copyQuestion());
+  tower.floors.forEach((floor, i) => {
+    if (i < start || floor.review || i === tower.floors.length - 1) return;
+    const pool = floorQuestions({ ...tower, reviewFacts: 0, floors: tower.floors }, i).filter((q) => !q.copy);
+    for (const q of pool.slice(0, 2)) questions.push({ ...q, id: `${i}: ${q.id}`, floorIndex: i });
+  });
+  fight({
+    questions,
+    words: [],
+    bossId: tower.refreshBoss ?? tower.floors[0].boss,
+    label: `${tower.name}: Test out`,
+    card: { name: 'TEST OUT', tip: 'Two questions from each floor, climbing up. Get both right to skip the floor. No hearts to lose: when one is tricky, that is where your climb starts.' },
+    tower,
+    placement: true,
+    back: () => towerScreen(tower),
+    retry: () => startPlacement(tower),
+  });
+}
+
+async function placementRounds(battle) {
+  const { tower } = setup;
+  let stopAt = null;
+  while (battle.nextChallenge()) {
+    const q = battle.current;
+    const { given, ms } = await askProblem(q);
+    const { correct } = battle.provider.check(q, given);
+    const quick = remember(q, correct, ms);
+    battle.provider.master(q);
+    hideProblem();
+    if (q.copy) { drawHud(battle); continue; }
+    if (correct && (quick || !q.timed)) {
+      scene.setFace('hurt');
+      scene.bossHit(1);
+      sfx.hit();
+      drawHud(battle);
+      if (quick) callout('QUICK!');
+      await pause(scene.calm ? 200 : 600);
+    } else {
+      stopAt = q.floorIndex;
+      break;
+    }
+  }
+  battleOn = false;
+  answerKind = null;
+  $('#answer-row').hidden = true;
+  const start = topCleared(tower) + 1;
+  // Passed everything tested: the climb starts at the final floor.
+  const climb = stopAt ?? tower.floors.length - 1;
+  const all = loadProgress();
+  let progress = all[tower.id] ?? {};
+  for (let i = start; i < climb; i++) progress = recordClear(progress, tower.floors[i].id, 0);
+  if (!setup.preview) saveProgress({ ...all, [tower.id]: progress });
+  scene.setFace(climb > start ? 'beaten' : 'idle');
+  await say(climb > start ? `* You skip ${climb - start} floor${climb - start === 1 ? '' : 's'}! The climb starts at floor ${climb + 1}.` : '* Good to know! The climb starts right here.');
+  activeBattle = null;
+  scene.showBoss(false);
+  show(`<div class="results">
+      <h2>${climb > start ? 'FLOORS SKIPPED!' : 'READY TO CLIMB'}</h2>
+      <p>${climb > start ? `Floors ${start + 1} to ${climb} are cleared. Go back any time to win their stars.` : 'Start at the first floor. Every floor teaches a trick.'}</p>
+      <p class="unlocked">Your climb starts at floor ${climb + 1}: ${escapeHtml(tower.floors[climb].name)}</p>
+    </div>`, [['TOWER', () => towerScreen(tower, climb)], ['TITLE', title]], false, () => towerScreen(tower, climb));
+}
+
 // ------------------------------------------------------------- running away
 /** Opens the "Run away?" box. STAY is selected, so a stray Enter keeps fighting. */
 function askToRun() {
@@ -629,8 +936,8 @@ async function ranAway(battle) {
   currentClip = null;
   stopClip();
   miss.hidden = true;
-  miss.classList.remove('typing-miss');
-  $('#answer-row').hidden = true;
+  miss.classList.remove('typing-miss', 'math-miss');
+  $('#answer-row').hidden = $('#problem').hidden = true;
   endTyping();
   input.value = '';
   input.disabled = true;
@@ -653,6 +960,7 @@ async function landHit(battle, result) {
   drawHud(battle);
   if (result.comeback) callout('COMEBACK!');
   else if ([3, 5, 8, 12, 16, 20].includes(battle.streak)) { callout(`${battle.streak} IN A ROW!`); sfx.streak(); }
+  else if (result.quick) callout('QUICK!');
 
   let kind = result.comeback ? 'comeback' : 'hit';
   if (mastered === Math.ceil(total / 2)) kind = 'half';
@@ -841,10 +1149,11 @@ const cleared = (tower) => tower.floors.filter((f) => towerProgress(tower)[f.id]
 /** Mastery towers come in two kinds: spelling and typing. Progress is kept apart. */
 function towers(focus) {
   scene.showBoss(false);
-  show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Spelling towers climb through words.<br>Typing towers teach your fingers the keys.</p>
+  show(`<div class="towers"><h2>MASTERY TOWERS</h2><p class="dim">Spelling towers climb through words.<br>Typing towers teach your fingers the keys.<br>Math towers make number facts automatic.</p>
       </div>`,
-  [['SPELLING', spellingTowers], ['TYPING', typingTowerList], ['BACK', title]], true);
-  if (focus === 'typing') screen.querySelectorAll('.menu button')[1].focus();
+  [['SPELLING', spellingTowers], ['TYPING', typingTowerList], ['MATH', mathTowerList], ['BACK', title]], true);
+  const at = { typing: 1, math: 2 }[focus];
+  if (at) screen.querySelectorAll('.menu button')[at].focus();
 }
 
 const towerButton = (t) => [`${t.name} (${t.grade})  ${cleared(t)}/${t.floors.length}`, () => towerScreen(t)];
@@ -862,11 +1171,18 @@ function typingTowerList() {
       </div>`,
   [...typingTowers.map(towerButton), ['BACK', () => towers('typing')]], true);
 }
-const towerList = (tower) => (tower.kind === 'typing' ? typingTowerList : spellingTowers);
+function mathTowerList() {
+  scene.showBoss(false);
+  show(`<div class="towers"><h2>MATH TOWERS</h2><p class="dim">Each floor teaches one trick for a set of facts.<br>No clock: think it through, then answer.</p>
+      </div>`,
+  [...mathTowers.map(towerButton), ['BACK', () => towers('math')]], true);
+}
+const towerList = (tower) => ({ typing: typingTowerList, math: mathTowerList }[tower.kind] ?? spellingTowers);
 
 /** preview: opened from review.html, so a win isn't saved as tower progress. */
 function startFloor(tower, index, preview = false) {
   if (tower.kind === 'typing') return startTypingFloor(tower, index, preview);
+  if (tower.kind === 'math') return startMathFloor(tower, index, preview);
   fight({
     words: floorWords(tower, index),
     bossId: tower.floors[index].boss,
@@ -890,7 +1206,7 @@ function towerScreen(tower, focus) {
   goBack = towerList(tower);
   screen.innerHTML = `<div class="tower">
       <h2>${escapeHtml(tower.name)}</h2>
-      <p class="dim">${escapeHtml(tower.grade)}  ·  ${cleared(tower)} of ${tower.floors.length} floors cleared</p>
+      <p class="dim">${escapeHtml(tower.grade)}  ·  ${cleared(tower)} of ${tower.floors.length} floors cleared${tower.kind === 'math' ? factsDueText(tower) : ''}</p>
       <nav class="floors"></nav>
       <aside class="floor-info"></aside>
       <nav class="menu"><button type="button">BACK</button></nav>
@@ -909,8 +1225,23 @@ function towerScreen(tower, focus) {
     if (i === focus) b.dataset.default = '';
     floorList.prepend(b); // floor 1 at the bottom
   });
-  screen.querySelector('.menu button').onclick = () => { sfx.select(); goBack(); };
+  const menu = screen.querySelector('.tower .menu');
+  menu.querySelector('button').onclick = () => { sfx.select(); goBack(); };
+  if (tower.kind === 'math') {
+    for (const [label, action] of mathTowerButtons(tower).reverse()) {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
+      b.onclick = () => { sfx.select(); action(); };
+      menu.prepend(b);
+    }
+  }
   screen.querySelector('.tower').onkeydown = (e) => {
+    const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (side && menu.contains(document.activeElement)) {
+      e.preventDefault();
+      const all = [...menu.children];
+      all[(all.indexOf(document.activeElement) + side + all.length) % all.length].focus();
+      return;
+    }
     const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step) return;
     e.preventDefault();
@@ -939,7 +1270,7 @@ function results(battle, won) {
   scene.showBoss(false);
   if (!won) sfx.lose();
   const { tower, index, week } = setup;
-  let heading = won ? 'YOU WON!' : setup.lines ? 'THE KEYS SLIP AWAY...' : 'THE WORDS SLIP AWAY...';
+  let heading = won ? 'YOU WON!' : setup.lines ? 'THE KEYS SLIP AWAY...' : setup.questions ? 'THE NUMBERS SLIP AWAY...' : 'THE WORDS SLIP AWAY...';
   let unlockedLine = '';
   let buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['TITLE', title]];
   if (week) {
@@ -949,7 +1280,9 @@ function results(battle, won) {
     }
     buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['WEEKS', () => weekly(week)]];
   }
-  if (tower) {
+  if (setup.refresh) {
+    buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], ['TOWER', () => towerScreen(tower)]];
+  } else if (tower) {
     const next = tower.floors[index + 1];
     if (won) {
       const all = loadProgress();
@@ -966,11 +1299,15 @@ function results(battle, won) {
       buttons = [['TRY AGAIN', setup.retry], ['TOWER', () => towerScreen(tower, index)]];
     }
   }
+  const quick = battle.quickCount ?? 0;
   activeBattle = null;
-  let practice = s.missedWords.length
-    ? `<p class="dim">${won ? 'Tricky words you came back and beat:' : 'Words to practice before the rematch:'}</p><p class="practice">${s.missedWords.map(escapeHtml).join('  ·  ')}</p>`
+  const thing = setup.questions ? 'facts' : 'words';
+  const missed = setup.questions ? s.missedWords.map(factLabel) : s.missedWords;
+  let practice = missed.length
+    ? `<p class="dim">${won ? `Tricky ${thing} you came back and beat:` : `${thing[0].toUpperCase()}${thing.slice(1)} to practice before the rematch:`}</p><p class="practice">${missed.slice(0, 8).map(escapeHtml).join('  ·  ')}</p>`
     : '<p class="practice">Not a single miss!</p>';
-  let numbers = `<p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>`;
+  // Quick answers are counted, never timed on screen: stars stay about being right.
+  let numbers = `<p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>${setup.questions && quick ? `<p class="quick">${quick} quick answer${quick === 1 ? '' : 's'}</p>` : ''}`;
   if (s.accuracy !== undefined) {
     // Speed is a personal best, never a star: a slow careful run is still a perfect run.
     const speed = !won || !s.best || setup.preview ? `${s.wpm} words a minute`
@@ -983,7 +1320,7 @@ function results(battle, won) {
   }
   show(`<div class="results">
       <h2>${heading}</h2>
-      ${won ? `<div class="stars">${starText(s.stars)}</div>` : `<p>${s.accuracy !== undefined ? 'But every key gets easier.' : 'But no word is lost for good.'}</p>`}
+      ${won ? `<div class="stars">${starText(s.stars)}</div>` : `<p>${s.accuracy !== undefined ? 'But every key gets easier.' : setup.questions ? 'But every fact gets easier.' : 'But no word is lost for good.'}</p>`}
       ${unlockedLine}
       ${numbers}
       ${practice}
@@ -1019,9 +1356,10 @@ try {
   if (!manifest.lists.length) throw new Error('No weekly word lists. Run: npm run audio');
   manifest.towers ??= [];
   typingTowers = await Promise.all(TYPING_TOWERS.map((id) => getJson(`typing/${id}.json`)));
+  mathTowers = (await Promise.all(MATH_TOWERS.map((id) => getJson(`math/${id}.json`)))).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   await document.fonts.load('28px VT323');
   // review.html can open any floor directly, locked or not: ?tower=k1&floor=12
-  const tower = [...manifest.towers, ...typingTowers].find((t) => t.id === params.get('tower'));
+  const tower = [...manifest.towers, ...typingTowers, ...mathTowers].find((t) => t.id === params.get('tower'));
   const floor = Number(params.get('floor'));
   if (tower && floor >= 1 && floor <= tower.floors.length) startFloor(tower, floor - 1, true);
   else title();

@@ -62,5 +62,29 @@
       "* \"Abandon ship, eh? We'll meet again, matey!\"",
       "* \"ARRR! Fair winds until next time!\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A ship's bell rings. Eight arms climb over the railing, each holding a coin.",
+      "* \"ARRR! CAPTAIN ARRGYLE counts his treasure with every arm! Out-count me, matey!\""
+    ],
+    "turn": [
+      "* Arrgyle counts gold coins on all eight arms at once.",
+      "* \"Count true, or the parrot counts for ye! He can't count.\"",
+      "* The ship rocks gently. Take yer time."
+    ],
+    "hit": [
+      "* \"Blow me down! Right on the money!\"",
+      "* A coin rolls out of Arrgyle's sweater!",
+      "* \"Shiver me sums!\""
+    ],
+    "miss": [
+      "* SPLOOSH! Ink cloud! That one sails back later.",
+      "* \"Arr, that sum be slippery. It'll be back.\""
+    ],
+    "win": [
+      "* \"Ye've counted me out! Fair and square!\"",
+      "* \"The treasure's yours, matey. Every last coin.\""
+    ]
   }
 }

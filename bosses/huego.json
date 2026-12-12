@@ -66,5 +66,29 @@
       "* \"Au revoir! I will be... somewhere. You may not see me.\"",
       "* Huego blends into the wall. \"Bye!\" says the wall."
     ]
+  },
+  "math": {
+    "intro": [
+      "* A chameleon in a beret appears. He was there the whole time.",
+      "* \"Bonjour! I am HUEGO! I hide numbers in plain sight. Find the missing one!\""
+    ],
+    "turn": [
+      "* Huego turns the same color as the wall.",
+      "* \"Where is it hiding? Hmm?\"",
+      "* Huego paints a little blank square."
+    ],
+    "hit": [
+      "* \"Sacré bleu! You found that one!\"",
+      "* \"Magnifique!\"",
+      "* Huego turns pink with surprise!"
+    ],
+    "miss": [
+      "* SPLAT! Paint everywhere! That one hides again for later.",
+      "* \"Still hidden! It'll show up again.\""
+    ],
+    "win": [
+      "* Huego turns every color at once! \"You found them ALL!\"",
+      "* \"You are a true artist! I shall paint your picture!\""
+    ]
   }
 }

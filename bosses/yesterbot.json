@@ -62,5 +62,29 @@
       "* \"Leaving? I knew it. I saw it yesterday.\"",
       "* \"Until last time!\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A robot clanks in. The clock on its chest runs backwards.",
+      "* \"GREETINGS. I am YESTERBOT. I count BACKWARDS. Ten, nine, eight...\""
+    ],
+    "turn": [
+      "* Yesterbot's clock ticks backwards.",
+      "* \"CALCULATING. YESTERDAY.\"",
+      "* \"BEEP. BOOP. POOB. PEEB.\""
+    ],
+    "hit": [
+      "* \"Systems... damaged! Yesterday I was fine!\"",
+      "* \"CORRECT. I KNEW THAT. YESTERDAY.\"",
+      "* A gear pops out of Yesterbot!"
+    ],
+    "miss": [
+      "* The clock hands strike! That one gets rewound.",
+      "* \"REWINDING. IT WILL BE BACK.\""
+    ],
+    "win": [
+      "* \"Defeated! It will have been a great battle!\"",
+      "* \"See you yesterday!\""
+    ]
   }
 }

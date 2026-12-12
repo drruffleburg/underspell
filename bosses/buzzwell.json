@@ -71,5 +71,29 @@
       "* \"Bye! Bye!\"",
       "* \"See you later! Later!\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A bee zips in wearing a tiny hat.",
+      "* \"Howdy! I'm BUZZWELL! Everything I love comes in twos! Doubles! Doubles!\""
+    ],
+    "turn": [
+      "* Buzzwell flies in a figure eight. Twice.",
+      "* \"Two wings! Two eyes! Double the fun!\"",
+      "* \"Bzz bzz. (That's two bzzes.)\""
+    ],
+    "hit": [
+      "* \"Bzzt! You got me! Twice! Well, once.\"",
+      "* \"Double ouch!\"",
+      "* Buzzwell's tiny hat spins around."
+    ],
+    "miss": [
+      "* A pollen cloud! Achoo! Achoo! That one comes back around.",
+      "* \"Bzz! That one buzzed off. It'll be back.\""
+    ],
+    "win": [
+      "* \"You win! You win! (I said it twice.)\"",
+      "* \"Come back soon! Soon!\""
+    ]
   }
 }

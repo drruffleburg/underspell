@@ -70,5 +70,29 @@
     "#a8784a",
     "#f2e2c0",
     "#ffd84a"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* An owl in a square cap flaps down, holding a big book of sums.",
+      "* \"Hoo hoo! I am PROFESSOR HOOTENBERG. Today's lesson: everything!\""
+    ],
+    "turn": [
+      "* \"Show your work! In your head, that is.\"",
+      "* Professor Hootenberg turns a page.",
+      "* \"Hoo! Interesting. Most interesting.\""
+    ],
+    "hit": [
+      "* \"HOO! Correct! Most correct!\"",
+      "* \"Splendid reasoning!\"",
+      "* \"An A! An A plus!\""
+    ],
+    "miss": [
+      "* Feathers fly! That one goes back in the book for later.",
+      "* \"Hoo, let us revisit that one shortly.\""
+    ],
+    "win": [
+      "* \"Class dismissed! You get an A plus!\"",
+      "* \"I think YOU should be the professor now. Hoo!\""
+    ]
+  }
 }

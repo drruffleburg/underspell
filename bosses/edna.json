@@ -62,5 +62,29 @@
       "* Edna waves goodbye. Silently.",
       "* (Edna will wait right here. At the end.)"
     ]
+  },
+  "math": {
+    "intro": [
+      "* A shy little ghost floats out from behind a candle.",
+      "* (This is EDNA. She is like zero: very quiet, and very important.)"
+    ],
+    "turn": [
+      "* (Edna waits patiently.)",
+      "* (Edna counts on her fingers. She has none. She counts anyway.)",
+      "* (Edna floats a little higher.)"
+    ],
+    "hit": [
+      "* Edna gasps. Silently.",
+      "* (Edna claps. Without a sound.)",
+      "* (Edna flickers!)"
+    ],
+    "miss": [
+      "* A chilly gust! (That one will float back later.)",
+      "* (Edna hides that one behind the candle. It'll be back.)"
+    ],
+    "win": [
+      "* (Edna beams, then fades away, like zero added to anything.)",
+      "* (Thank you, she would say. If she said things.)"
+    ]
   }
 }

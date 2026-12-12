@@ -44,3 +44,7 @@ export const saveProgress = (progress, to) => save('underspell.towers', 1, progr
 /** Bosses already met get a short hello instead of their full introduction. */
 export const loadMet = (from) => load('underspell.met', 1, [], from);
 export const saveMet = (met, to) => save('underspell.met', 1, met, to);
+
+/** Math fact memory: see src/engine/facts.js. { facts: { "9+6": {...} }, copyMs: [...] } */
+export const loadFacts = (from) => load('underspell.facts', 1, { facts: {}, copyMs: [] }, from);
+export const saveFacts = (memory, to) => save('underspell.facts', 1, memory, to);
