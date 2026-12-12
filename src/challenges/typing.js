@@ -29,6 +29,34 @@ export function keyFor(ch) {
   return { key: base, shift, finger, shiftKey: shift ? (finger?.startsWith('left') ? 'right shift' : 'left shift') : null };
 }
 
+/**
+ * The number keypad, for ten-key towers. The right hand rests on 4, 5 and 6
+ * (5 has the bump), the thumb takes 0 and the pinky takes Enter. On a laptop
+ * without a keypad, the number row and the big Enter type the same characters.
+ * In a ten-key line, "\n" stands for Enter.
+ */
+export const PAD_FINGERS = {
+  pointer: '147',
+  middle: '258/',
+  ring: '369.*',
+  pinky: '\n+-',
+  thumb: '0',
+};
+const padFingerOf = Object.fromEntries(Object.entries(PAD_FINGERS).flatMap(([finger, keys]) => [...keys].map((k) => [k, finger])));
+export const padKeyFor = (ch) => ({ key: ch, shift: false, finger: padFingerOf[ch] ?? null });
+
+/** The character a keypad key types, whether or not Num Lock is on. Enter is "\n". */
+const NUMPAD = { NumpadDecimal: '.', NumpadComma: '.', NumpadDivide: '/', NumpadMultiply: '*', NumpadSubtract: '-', NumpadAdd: '+', NumpadEnter: '\n' };
+export function padChar({ code = '', key = '' }) {
+  if (/^Numpad\d$/.test(code)) return code.slice(-1);
+  if (NUMPAD[code]) return NUMPAD[code];
+  if (key === 'Enter') return '\n';
+  return key.length === 1 ? key : null;
+}
+
+/** A ten-key line: numbers split by spaces, each one followed by Enter, like typing answers. */
+export const enterLine = (text) => `${text.split(' ').filter(Boolean).join('\n')}\n`;
+
 /** Every key a line needs: base keys, plus "shift" if it has capitals or ?. */
 export function keysNeeded(text) {
   const keys = new Set();
@@ -143,6 +171,7 @@ export class TypingProvider {
     return {
       accuracy: presses ? Math.round((1000 * this.keys) / presses) / 10 : 100,
       wpm: wpm(this.chars, this.ms),
+      kpm: this.ms > 0 ? Math.round(this.chars / (this.ms / 60000)) : 0, // keys a minute, for ten-key
       slippedKeys: [...this.slipped.entries()].sort((a, b) => b[1] - a[1]).map(([ch]) => ch),
     };
   }

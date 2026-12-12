@@ -49,9 +49,9 @@ export function recordClear(progress, floorId, stars) {
   return { ...progress, [floorId]: { ...progress[floorId], stars: Math.max(stars, progress[floorId]?.stars ?? 0) } };
 }
 
-/** Typing: keeps the best words per minute for a floor, as `wpm`. */
-export function recordBest(progress, floorId, wpm) {
-  return { ...progress, [floorId]: { ...progress[floorId], wpm: Math.max(wpm, progress[floorId]?.wpm ?? 0) } };
+/** Typing: keeps the best speed for a floor, as `wpm` (or `kpm`, keys a minute, on ten-key towers). */
+export function recordBest(progress, floorId, speed, unit = 'wpm') {
+  return { ...progress, [floorId]: { ...progress[floorId], [unit]: Math.max(speed, progress[floorId]?.[unit] ?? 0) } };
 }
 
 /**

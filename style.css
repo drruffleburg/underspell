@@ -159,6 +159,15 @@ button { background: #000; cursor: pointer; }
 #keyboard .k.next { background: var(--yellow); border-color: var(--yellow); color: #000; }
 #keyboard .k.down { background: #fff; color: #000; }
 #keyboard .k.bad { background: var(--red); border-color: var(--red); color: #000; }
+/* Ten-key towers: the number keypad, the right hand's 4-5-6 home keys, Enter after each number */
+#keyboard .pad { position: absolute; left: 230px; top: 0; display: grid; grid-template-columns: repeat(4, 40px); grid-auto-rows: 17px; gap: 3px; }
+#keyboard .pad .k { width: auto; height: auto; font-size: 17px; line-height: 13px; }
+#keyboard .pad .k.tall { grid-row: span 2; display: flex; align-items: center; justify-content: center; }
+#keyboard .pad .k.enter { font-size: 11px; }
+#keyboard .pad .k.wide { grid-column: span 2; width: auto; font-size: 17px; }
+#keyboard .pad .k.lock { font-size: 11px; }
+#keyboard .pad-note { position: absolute; left: 0; bottom: 0; width: 200px; margin: 0; font-size: 16px; line-height: 1; color: var(--dim); }
+#type-text .enter { font-size: .7em; margin: 0 .4em 0 .15em; }
 #finger { position: absolute; right: 0; bottom: 0; width: 150px; text-align: right; color: var(--yellow); font-size: 22px; }
 
 #music { position: absolute; right: 12px; top: 30px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }

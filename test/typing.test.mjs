@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { LineTyper, TypingProvider, keyFor, keysNeeded, keysTaught, wpm } from '../src/challenges/typing.js';
+import { LineTyper, TypingProvider, keyFor, keysNeeded, keysTaught, wpm, enterLine, padChar, padKeyFor } from '../src/challenges/typing.js';
 import { floorLines, recordBest, recordClear } from '../src/engine/towers.js';
 import { Battle, typingStars } from '../src/engine/battle.js';
 
@@ -102,4 +102,44 @@ test('the best speed and best stars are both kept', () => {
   p = recordBest(p, 'f-j', 9);
   p = recordClear(p, 'f-j', 1);
   assert.deepEqual(p, { 'f-j': { stars: 2, wpm: 12 } });
+});
+
+const tenkey = towers.find((t) => t.id === 'tenkey');
+
+test('the Tower of Ten Keys teaches every digit, / and ., and uses nothing else', () => {
+  const all = tenkey.floors.flatMap((f) => f.keys ?? []);
+  assert.equal(new Set(all).size, all.length);
+  for (const k of '0123456789/.') assert.ok(all.includes(k), `${k} is never taught`);
+  for (const floor of tenkey.floors) for (const line of floor.lines ?? []) assert.match(line, /^[0-9./]+( [0-9./]+)*$/, `${floor.id}: ${line}`);
+  for (let run = 0; run < 20; run++) tenkey.floors.forEach((floor, i) => {
+    const lines = floorLines(tenkey, i).map((l) => l.text);
+    assert.ok(lines.length >= 8 && lines.length <= 10, `${floor.id}: ${lines.length} lines`);
+    assert.equal(new Set(lines).size, lines.length, floor.id);
+  });
+});
+
+test('ten-key: each number ends with Enter, the keypad works with Num Lock on or off, and the number row works too', () => {
+  assert.equal(enterLine('45 6'), '45\n6\n');
+  assert.equal(padChar({ code: 'Numpad4', key: 'ArrowLeft' }), '4');
+  assert.equal(padChar({ code: 'Numpad4', key: '4' }), '4');
+  assert.equal(padChar({ code: 'Digit4', key: '4' }), '4');
+  assert.equal(padChar({ code: 'NumpadEnter', key: 'Enter' }), '\n');
+  assert.equal(padChar({ code: 'Enter', key: 'Enter' }), '\n');
+  assert.equal(padChar({ code: 'NumpadDecimal', key: ',' }), '.');
+  assert.equal(padChar({ code: 'NumpadDivide', key: '/' }), '/');
+  assert.equal(padChar({ code: 'ShiftLeft', key: 'Shift' }), null);
+  assert.equal(padKeyFor('5').finger, 'middle');
+  assert.equal(padKeyFor('0').finger, 'thumb');
+  assert.equal(padKeyFor('\n').finger, 'pinky');
+  const t = new LineTyper(enterLine('45 6'));
+  for (const ch of ['4', '5', '\n', '6']) t.press(ch, 0);
+  assert.equal(t.press('\n', 3000), 'done');
+});
+
+test('ten-key speed is kept as keys a minute, apart from words a minute', () => {
+  const provider = new TypingProvider([{ text: '12\n' }], { random: () => 0 });
+  const c = provider.next();
+  provider.check(c, { mistakes: 0, slipped: [], ms: 3000 });
+  assert.equal(provider.stats().kpm, 60);
+  assert.deepEqual(recordBest(recordBest({}, '4-5-6', 60, 'kpm'), '4-5-6', 50, 'kpm'), { '4-5-6': { kpm: 60 } });
 });

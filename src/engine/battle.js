@@ -89,7 +89,7 @@ export class Battle {
     // 95% of keys right instead of 80% of words right first try.
     const typing = this.provider.stats?.();
     return {
-      ...(typing && { accuracy: typing.accuracy, wpm: typing.wpm, slippedKeys: typing.slippedKeys }),
+      ...(typing && { accuracy: typing.accuracy, wpm: typing.wpm, kpm: typing.kpm, slippedKeys: typing.slippedKeys }),
       result: won ? 'Won' : 'Lost',
       firstTry,
       total,
