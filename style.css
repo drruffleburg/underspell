@@ -159,6 +159,15 @@ button { background: #000; cursor: pointer; }
 #keyboard .k.next { background: var(--yellow); border-color: var(--yellow); color: #000; }
 #keyboard .k.down { background: #fff; color: #000; }
 #keyboard .k.bad { background: var(--red); border-color: var(--red); color: #000; }
+/* Ten-key towers: the number keypad, the right hand's 4-5-6 home keys, Enter after each number */
+#keyboard .pad { position: absolute; left: 230px; top: 0; display: grid; grid-template-columns: repeat(4, 40px); grid-auto-rows: 17px; gap: 3px; }
+#keyboard .pad .k { width: auto; height: auto; font-size: 17px; line-height: 13px; }
+#keyboard .pad .k.tall { grid-row: span 2; display: flex; align-items: center; justify-content: center; }
+#keyboard .pad .k.enter { font-size: 11px; }
+#keyboard .pad .k.wide { grid-column: span 2; width: auto; font-size: 17px; }
+#keyboard .pad .k.lock { font-size: 11px; }
+#keyboard .pad-note { position: absolute; left: 0; bottom: 0; width: 200px; margin: 0; font-size: 16px; line-height: 1; color: var(--dim); }
+#type-text .enter { font-size: .7em; margin: 0 .4em 0 .15em; }
 #finger { position: absolute; right: 0; bottom: 0; width: 150px; text-align: right; color: var(--yellow); font-size: 22px; }
 
 #music { position: absolute; right: 12px; top: 30px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
@@ -175,3 +184,63 @@ button { background: #000; cursor: pointer; }
 #miss .slip-line { margin: 0 0 8px; font-size: 28px; line-height: 29px; white-space: pre-wrap; }
 #miss .slip-line span { color: #fff; }
 #miss .slip-line .slip { color: #000; background: var(--red); }
+
+/* Math battles: the question sits big in its own box, where the dialogue goes */
+#problem { left: 32px; top: 250px; width: 576px; height: 96px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+#problem .problem-text { margin: 0; font-size: 60px; letter-spacing: 2px; white-space: nowrap; }
+#problem.long .problem-text { font-size: 42px; letter-spacing: 1px; }
+#problem.with-pic .problem-text { font-size: 40px; }
+#problem .blank { display: inline-block; min-width: .6em; padding: 0 4px; color: var(--yellow); border-bottom: 4px solid var(--yellow); line-height: .9; text-align: center; }
+#problem .problem-note { position: absolute; right: 8px; bottom: 1px; font-size: 18px; color: var(--dim); }
+#battle.math #dialogue { top: 250px; height: 96px; }
+#battle.math #replay { display: none; }
+#battle.math #answer { width: 576px; text-align: center; }
+
+/* Ten-frames, dot arrays and the number line */
+.frames { display: flex; gap: 10px; }
+.frame { display: grid; grid-template-columns: repeat(5, 20px); gap: 2px; padding: 2px; background: #8a8a9a; }
+.frame i { width: 20px; height: 20px; background: #000; position: relative; }
+.frame i.dot::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff; }
+.frame i.dot.add::after { background: var(--yellow); }
+.frames.big .frame { grid-template-columns: repeat(5, 28px); }
+.frames.big .frame i { width: 28px; height: 28px; }
+.array { display: flex; flex-direction: column; gap: 3px; }
+.array div { display: flex; gap: 3px; }
+.array i { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--yellow); }
+.numline { overflow: visible; }
+.numline line, .numline path { stroke: #fff; stroke-width: 2; fill: none; }
+.numline path { stroke: var(--yellow); }
+.numline text { fill: #fff; font: 18px VT323, monospace; text-anchor: middle; }
+.numline text.ten { fill: var(--yellow); }
+.numline text.jump { fill: var(--yellow); font-size: 20px; }
+
+/* The missed-fact box: the answer, the trick worked through, then its picture */
+#miss.math-miss { top: 196px; height: 218px; padding: 10px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#miss.math-miss .card-title { margin: 0 0 4px; font-size: 32px; }
+#miss.math-miss .bad { color: var(--red); }
+#miss.math-miss .good { color: #000; background: var(--green); padding: 0 6px; }
+#miss.math-miss .blank { color: var(--yellow); }
+#miss .worked { margin: 0 0 6px; font-size: 26px; line-height: 26px; color: var(--yellow); }
+#miss .pic { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#miss.math-miss .hint { position: static; margin-top: 4px; }
+.results .quick { color: var(--yellow); }
+.tower .due { color: var(--yellow); }
+.tower .menu { gap: 18px; }
+.tower .menu button { font-size: 24px; padding: 4px 22px; }
+
+/* The fact chart */
+.chart { position: absolute; inset: 0; }
+.chart h2 { margin: 12px 0 2px; font-size: 44px; font-weight: normal; }
+.chart .grids { display: flex; justify-content: center; gap: 28px; }
+.chart .grids p { margin: 0 0 4px; font-size: 22px; }
+.chart .grid { display: grid; grid-template-columns: repeat(12, 22px); gap: 2px; justify-content: center; }
+.chart .grid b { font-weight: normal; font-size: 17px; line-height: 22px; color: var(--dim); text-align: center; }
+.chart .grid .corner { color: var(--yellow); }
+.chart .grid i, .chart .legend i { width: 22px; height: 22px; background: #2c2c36; }
+.chart i.known { background: var(--green); }
+.chart i.quick { background: var(--yellow); box-shadow: inset 0 0 0 4px #c9a800; }
+.chart i.slow { background: #8c7a1e; }
+.chart i.missed { background: var(--red); }
+.chart .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin: 10px 30px 0; font-size: 19px; color: var(--dim); }
+.chart .legend span { display: flex; align-items: center; gap: 6px; }
+.chart .legend i { display: inline-block; width: 14px; height: 14px; }

@@ -38,7 +38,7 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 
 ## Typing towers
 
-MASTERY TOWERS opens a choice of SPELLING (the towers above) or TYPING. Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file and its id to `TYPING_TOWERS` in `src/main.js`.
+MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (below). Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file and its id to `TYPING_TOWERS` in `src/main.js`.
 
 `typing/keys.json` is the **Tower of Keys**: 28 floors of touch typing, home row first (floors 1 to 7), then the top row (8 to 14), the bottom row (15 to 20), then capitals and marks (21 to 28).
 
@@ -48,7 +48,41 @@ MASTERY TOWERS opens a choice of SPELLING (the towers above) or TYPING. Typing t
 - `dictation: 8` (floor 25) says 8 spelling words he has already beaten, using their recorded audio, and he types them.
 - `npm test` checks that every line uses only keys taught on that floor or below.
 
+`typing/tenkey.json` is the **Tower of Ten Keys**: 14 floors of number-keypad typing, so answers in the math towers go in fast. Home keys 4, 5 and 6 (floor 1), then 7-8-9, 1-2-3 and 0 (floors 2 to 6), then answers to 20, times table answers and big numbers (7 to 10), then `/` for fractions, `.` for decimals, mixed math answers, and a boss floor (11 to 14).
+
+- `"pad": "numpad"` makes a tower a ten-key tower. Its lines are numbers split by spaces; in the battle each number is followed by Enter (shown as ⏎), like typing an answer.
+- The keypad works with Num Lock on or off. With no keypad, the number row and the main Enter type the same thing, so it works on a laptop too.
+- Each battle starts with 4, 5 and 6 pressed together (the hand on the keypad's home keys). The hint keypad names the finger: pointer 1-4-7, middle 2-5-8 and /, ring 3-6-9 and ., thumb 0, pinky Enter.
+- Speed is kept as keys a minute (a personal best per floor), not words a minute.
+
 How a battle works: press F and J together to start (hands on the bumps). A wrong key never gets through: it flashes red and the cursor waits. Stars: 3 for no hearts lost, 2 for at least 95% of keys right, 1 for a win. Words per minute is shown only on the results screen, as a personal best per floor, never as a star. Menus loop the lobby theme and typing floors loop *Home Row Hustle* (`assets/music/`, made with the project's own `chipsynth.py`), crossfading between them. Spelling floors and floor 25 stay silent so music never competes with a spoken word. The MUSIC switch sits under SFX.
+
+## Math towers
+
+MASTERY TOWERS > MATH. Math towers are files in `math/`, loaded straight by the game (no audio). Each floor teaches one fact strategy (make ten, doubles, times 9 as times 10 minus one) rather than one times table. The design is in the project's `math-towers/math-towers-plan.html`.
+
+| File | Tower | Grade |
+| --- | --- | --- |
+| `math/ten.json` | Tower of Ten | K & 1st: seeing dots, partners of 5 and 10, adding and taking away within 10, teen numbers (19 floors) |
+| `math/twenty.json` | Tower of Twenty | 2nd: every add and subtract fact to 20, then tens, two-digit adding, making 100, place value (22 floors) |
+| `math/times.json` | Tower of Times | 3rd: every times and divide fact to 100, then times tens, rounding, breaking apart, fractions of (23 floors) |
+| `math/parts.json` | Tower of Parts | 4th & 5th: factors, primes, remainders, fractions, decimals, estimating (19 floors) |
+
+The Tower of Ratios (6th & 7th) is planned but not built. To add a tower, add its file and its id to `MATH_TOWERS` in `src/main.js`.
+
+- A floor asks **facts** in **forms**: `"facts": ["9+2..9"]` is 9 + 2 to 9 + 9, `"6x1..10"` is the 6 times table, `"0..10+_=10"` the partners of 10. `forms` says how each is asked: `a+b`, `b+a`, `a+_=c`, `_+b=c`, `c=a+_`, `c-a`, `c-b`, and for times `a*b`, `b*a`, `a*_=c`, `_*b=c`, `c/a`, `c/b`. `min` and `max` limit the answer. Or a floor uses `make`, a named generator in `src/challenges/math.js` (two-digit adding, remainders, fractions...).
+- `strategy` picks the worked line shown after a miss (`9 + 6 = 10 + 5 = 15`), and `model` the picture: `tenFrame`, `array` or `numberLine`.
+- Each battle is `perFloor` (12) of the floor's own questions plus `reviewFacts` (3) from floors below. Review floors (`review`, `count`) mix the floors they name; a review floor with its own `facts` asks those.
+- Answers: numbers compare as numbers (08 is 8). Remainders as `7 r 1`, `7r1` or `7 R1`. Fractions by value. Letters are ignored on number floors; Y/N, P/C and < > = floors take one key.
+
+**Fact memory and quiet speed.** Every first try at a fact is saved per browser: right or wrong, when, and whether it was quick. Time is never shown. Quick means faster than his own time to type a number (measured by three "type this number" questions on each tower's first floor and test out) plus `thinkAddMs` (2 s) or `thinkMulMs` (3 s); both are in `config.json`. A quick right answer gets a QUICK! flourish. A fact is **known** after quick answers on two different days with no miss since. Stars and floor clears never depend on speed.
+
+On a math tower's screen:
+- **FACT CHART**: a 0 to 10 grid for adding and one for times. Green: known. Bright yellow: quick once. Dark yellow: right, still slow. Red: missed last time. Grey: not met. Subtraction and division count towards the fact they come from (15 − 9 lights 9 + 6).
+- **REFRESH**: 15 questions from the floors already cleared, the facts most due first. The header shows how many facts are due (not known yet, or known but not seen for a week).
+- **TEST OUT**: two questions from each floor, climbing up from the first uncleared floor. Both right, and quick on fact floors, skips the floor. No hearts; the first floor that doesn't pass is where the climb starts. Skipped floors are cleared with no stars, so they can be replayed for stars.
+
+Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors loop *Number Garden*.
 
 ## Settings: `config.json`
 
@@ -56,18 +90,22 @@ How a battle works: press F and J together to start (hands on the bumps). A wron
 | --- | --- |
 | `currentWeek` | The week marked as this week on the weekly words screen, such as `11` |
 | `boss` | Boss for a weekly list with no `# boss:` line: any file name from `bosses/` |
-| `rules` | `classic` or `repair` (explained in `src/engine/battle.js`) |
+| `rules` | `classic` or `repair` (explained in `src/engine/battle.js`). Math battles follow it too: with repair he answers the missed fact again after seeing the trick |
 | `hearts` | Starting hearts |
 | `requeueAfter` | A missed word returns after this many others, `[min, max]` |
 | `exampleSentence` | Say a sentence with each word; needed for homophones |
 | `playerName` | Shown beside the hearts |
+| `math` | `copyMs`: typing time assumed before it is measured. `thinkAddMs`, `thinkMulMs`: thinking time added to make the quick threshold |
 
 ## Where things are
 
 | Path | What it does |
 | --- | --- |
 | `src/engine/` | Rules, scoring, saved scores, letter comparison. No graphics, unit tested. |
-| `src/challenges/spelling.js` | Supplies and checks questions. Math would be a sibling of this file. |
+| `src/challenges/spelling.js` | Supplies and checks questions |
+| `src/challenges/math.js` | The math sibling: fact strings, forms, generators, answer checking, worked strategies |
+| `src/engine/facts.js` | Math fact memory: quick answers, known facts, what's due |
+| `math/*.json` | Math tower floors |
 | `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
 | `typing/*.json` | Typing tower floors and lines |
 | `src/main.js` | The flow of the game, screen by screen. Start reading here. |

@@ -70,5 +70,29 @@
     "#e0955a",
     "#ffd8b0",
     "#7fd6bd"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* BOING! BOING! A kangaroo in a headband bounces in.",
+      "* \"Hiya! I'm BOINGO! I count by bouncing! Every bounce is a jump on the number line!\""
+    ],
+    "turn": [
+      "* Boingo bounces in place. BOING. BOING.",
+      "* \"Jump, jump, jump! That's how I count!\"",
+      "* Boingo is doing stretches. Bouncy ones."
+    ],
+    "hit": [
+      "* \"WHOA! That knocked my bounce right out!\"",
+      "* \"Nice jump!\"",
+      "* Boingo lands on her tail. Oof!"
+    ],
+    "miss": [
+      "* THUMP! A big stomp! That one bounces back for later.",
+      "* \"Boing! That one bounced away. It'll be back!\""
+    ],
+    "win": [
+      "* Boingo flops down. \"Phew! I'm all bounced out!\"",
+      "* \"You win! You're the bounciest counter I know!\""
+    ]
+  }
 }

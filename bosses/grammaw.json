@@ -71,5 +71,29 @@
       "* \"Oh good, a visitor. The pen was getting bored.\""
     ]
   },
-  "attackColor": "#ff3b47"
+  "attackColor": "#ff3b47",
+  "math": {
+    "intro": [
+      "* An old toad looks up from her knitting. She uncaps a red pen.",
+      "* \"Well, hello, dearie. Grammaw's been checking sums for four hundred years. Let's see yours.\""
+    ],
+    "turn": [
+      "* Grammaw licks the tip of her pen.",
+      "* \"No rush, dearie. I've got all century.\"",
+      "* Grammaw counts stitches. Then counts them again."
+    ],
+    "hit": [
+      "* \"Well, butter my lily pad!\"",
+      "* \"Correct! I'll give that a gold star.\"",
+      "* \"Oh my, you've been practicing!\""
+    ],
+    "miss": [
+      "* SWISH! The red pen marks it. That one comes back later.",
+      "* \"Not quite, dearie. We'll see it again.\""
+    ],
+    "win": [
+      "* \"The pen's empty! I'm free! FREE!\"",
+      "* \"Come give Grammaw a rematch when I'm back, hmm?\""
+    ]
+  }
 }

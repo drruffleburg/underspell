@@ -66,5 +66,29 @@
       "* \"Off you go! I'll keep the puddles nice and deep.\"",
       "* \"The Queen of Puddles will await your return.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A gray cloud drifts in, wearing a crown. It drips one drop at a time.",
+      "* \"I am DRIZZELDA, Queen of Puddles. Every raindrop counts. Literally.\""
+    ],
+    "turn": [
+      "* Drip. Drip. Drizzelda counts her raindrops.",
+      "* \"A tenth of a drizzle. A hundredth of a sprinkle.\"",
+      "* A tiny rainbow appears, then sulks away."
+    ],
+    "hit": [
+      "* \"My crown! It's slipping!\"",
+      "* \"Well. That was... correct.\"",
+      "* A sunbeam pokes through Drizzelda!"
+    ],
+    "miss": [
+      "* Pitter patter! That one floats back up into the clouds for later.",
+      "* \"A puddle! It'll be back.\""
+    ],
+    "win": [
+      "* The clouds part! Bright blue sky everywhere!",
+      "* \"Well. I suppose a clear blue day is nice too. Now and then.\""
+    ]
   }
 }

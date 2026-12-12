@@ -74,5 +74,29 @@
     "#e0a868",
     "#a86a30",
     "#4a2a1a"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A cookie in shiny armor marches in. Crumbs fall with every step.",
+      "* \"HALT! I am SIR CRUMBLEWICK! I break into equal parts for no one! ...Unless you can do the math.\""
+    ],
+    "turn": [
+      "* Sir Crumblewick polishes his shield. It's a plate.",
+      "* \"En garde! Count carefully!\"",
+      "* A crumb falls off. Sir Crumblewick pretends it didn't."
+    ],
+    "hit": [
+      "* \"A hit! A palpable hit!\"",
+      "* A piece of Sir Crumblewick breaks off. Exactly equal!",
+      "* \"Curses! Your sums are sharp!\""
+    ],
+    "miss": [
+      "* CRUMBS EVERYWHERE! That one retreats, but it will return.",
+      "* \"Ha! Parried! It'll come back.\""
+    ],
+    "win": [
+      "* Sir Crumblewick crumbles into perfectly equal pieces!",
+      "* \"The Cookie Jar is yours. Share it fairly, brave one!\""
+    ]
+  }
 }

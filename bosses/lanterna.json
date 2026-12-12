@@ -66,5 +66,29 @@
       "* \"Goodnight, little light. I'll be glowing here.\"",
       "* \"Go on. The stars will still be here.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A jellyfish floats down from the night sky, glowing softly.",
+      "* \"Hello, little light. I am LANTERNA. Every star up there has a number.\""
+    ],
+    "turn": [
+      "* Lanterna glows a little brighter. Then softer.",
+      "* \"Count the stars with me, slowly.\"",
+      "* A tiny spark drifts by."
+    ],
+    "hit": [
+      "* ZZT! Lanterna's glow flickers!",
+      "* \"Oh, nicely done.\"",
+      "* \"Bright! Very bright!\""
+    ],
+    "miss": [
+      "* ZAP! A little spark! That one floats back up for later.",
+      "* \"That star will twinkle back soon.\""
+    ],
+    "win": [
+      "* Lanterna's glow fades into a gentle twinkle.",
+      "* \"Thank you, little light. Now I can rest among the stars.\""
+    ]
   }
 }

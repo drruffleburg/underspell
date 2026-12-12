@@ -66,5 +66,29 @@
       "* \"Off you go! I'll hold your letters.\"",
       "* \"Leaving already? I only just got here.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* Something is coming. Very... very... slowly.",
+      "* \"Good day! I am SNAILBERT. I deliver numbers. Solve each one, and I hand it over.\""
+    ],
+    "turn": [
+      "* Snailbert curls up. \"No rush. Truly.\"",
+      "* Snailbert moves one inch. Exhausting.",
+      "* \"Slow and steady, as they say.\""
+    ],
+    "hit": [
+      "* \"Delivered! Most satisfying.\"",
+      "* \"Another parcel, signed for!\"",
+      "* Snailbert's sack gets lighter."
+    ],
+    "miss": [
+      "* Slime splatter! That one goes back in the sack. It'll be back.",
+      "* \"Return to sender! For now.\""
+    ],
+    "win": [
+      "* \"Every number delivered! My sack is so light!\"",
+      "* \"I shall rest now. For about three weeks.\""
+    ]
   }
 }

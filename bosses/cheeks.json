@@ -66,5 +66,29 @@
     "#f4e2b0",
     "#c9a070",
     "#ffffff"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A round hamster rolls in. Its cheeks are VERY full.",
+      "* \"Hmmf! Mmf! I'm CHEEKS! I stuffed my cheeks with seeds! Take some away, if you can!\""
+    ],
+    "turn": [
+      "* Cheeks counts her seeds. Then eats one. Then counts again.",
+      "* \"Mmf. Mmf mmf.\" (That means 'your turn'.)",
+      "* Cheeks rolls in a circle."
+    ],
+    "hit": [
+      "* \"PTOO!\" Seeds pop out of her cheek!",
+      "* \"Hey! Those were MY seeds!\"",
+      "* Cheeks gets a little less round."
+    ],
+    "miss": [
+      "* Sunflower seeds everywhere! That one goes back in her cheeks.",
+      "* \"Hmmf! Saved that one. It'll be back.\""
+    ],
+    "win": [
+      "* \"PTOOO!\" All the seeds pop out! Cheeks is just a little hamster now.",
+      "* \"You win! Want to share? I'll count them out.\""
+    ]
+  }
 }

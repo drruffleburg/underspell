@@ -74,5 +74,29 @@
       "* \"Leaving? I did not say you could. ...Fine. Come back soon.\"",
       "* \"Goodbye. I shall knock things over until you return.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A fluffy white cat in a tiara sits on a purple cushion.",
+      "* \"I am DUCHESS PURRINGTON. Only the finest, trickiest facts for me.\""
+    ],
+    "turn": [
+      "* Duchess Purrington licks one paw.",
+      "* \"I'm waiting. Elegantly.\"",
+      "* \"Prime, darling. Everything about me is prime.\""
+    ],
+    "hit": [
+      "* \"MROWR! How rude! How CORRECT!\"",
+      "* \"Hmph. Acceptable.\"",
+      "* The Duchess's tiara slips!"
+    ],
+    "miss": [
+      "* SCRATCH! That one goes back on the list for later.",
+      "* \"Hmph. Again, later.\""
+    ],
+    "win": [
+      "* Duchess Purrington rolls over. \"Fine! You win! Pet my tummy.\"",
+      "* \"...I shall allow you to be my favorite. Purrrr.\""
+    ]
   }
 }

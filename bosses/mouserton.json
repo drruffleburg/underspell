@@ -74,5 +74,29 @@
     "#ffd23f",
     "#d69a12",
     "#b6b0c6"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A very tall mouse in a coat walks in. The coat wobbles. A lot.",
+      "* \"Good day. I am MR. MOUSERTON. One mouse. Not three. Definitely not times three.\""
+    ],
+    "turn": [
+      "* The coat whispers: \"One, two, three...\" \"SHH!\"",
+      "* Mr. Mouserton taps his foot. Three times.",
+      "* \"I am counting nothing. I am one mouse.\""
+    ],
+    "hit": [
+      "* \"Ow! Ow! Ow!\" ...three voices say at once.",
+      "* The coat wobbles three times!",
+      "* \"Correct!\" says the pocket. \"SHH!\" says the hat."
+    ],
+    "miss": [
+      "* Cheese crumbs everywhere! That one scurries back for later.",
+      "* \"Ha! Ha! Ha!\" That one'll be back."
+    ],
+    "win": [
+      "* The coat falls over! Three little mice tumble out!",
+      "* \"Okay, okay! Three mice! One times three! You won fair and square!\""
+    ]
+  }
 }

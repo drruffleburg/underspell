@@ -74,5 +74,29 @@
     "#ff7fae",
     "#ffd84a",
     "#9fe0a8"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A cactus in a flowerpot takes a deep breath. \"Do re mi fa SO!\"",
+      "* \"Darling! I am CACTILDA! Music is ALL counting, you know. One-and-two-and!\""
+    ],
+    "turn": [
+      "* Cactilda taps the beat with a spine. One, two, three, four.",
+      "* \"Hmm hmm hmmm. A little warm-up scale.\"",
+      "* \"Take your time, darling. Rests are music too.\""
+    ],
+    "hit": [
+      "* \"OH! That note was too high!\"",
+      "* \"Bravo! Brava! Bravissimo!\"",
+      "* A flower pops off Cactilda's head!"
+    ],
+    "miss": [
+      "* \"LA LA LAAA!\" That one floats away on a high note. It'll be back.",
+      "* \"An off note, darling. We'll rehearse it again.\""
+    ],
+    "win": [
+      "* Cactilda takes a big bow. \"The show is OVER! You were the star!\"",
+      "* \"Flowers for you, darling! Well, just one. It's mine.\""
+    ]
+  }
 }

@@ -90,5 +90,29 @@
     "#c9b3f5",
     "#8d6fd1",
     "#ffd84a"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A huge moth flutters down. There are numbers in his teeth.",
+      "* \"Good evening! I am MOTHEW. Tonight I dine on sums. Solve them, and I cough them up.\""
+    ],
+    "turn": [
+      "* Mothew polishes his monocle.",
+      "* \"Mmm. This one tastes like a times table.\"",
+      "* Mothew nibbles a calculator. Crunchy."
+    ],
+    "hit": [
+      "* \"Hrk! I was SAVING that one!\"",
+      "* Mothew coughs up a number!",
+      "* \"That was my favorite snack!\""
+    ],
+    "miss": [
+      "* Wing dust everywhere! That one will be back.",
+      "* \"A chewy one! It'll be back.\""
+    ],
+    "win": [
+      "* \"BLEURGH! All of them! Every last number!\"",
+      "* \"...Actually, I feel much better. Same time tomorrow?\""
+    ]
+  }
 }

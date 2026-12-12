@@ -66,5 +66,29 @@
       "* \"UNPLUGGING? FINE. BLENDO WILL WAIT.\"",
       "* \"COME BACK FOR A REFILL.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A blender rolls in. Its buttons say PLUS, MINUS and PULSE.",
+      "* \"I AM BLENDO 3000. I BLEND NUMBERS INTO FACT FAMILY SMOOTHIES.\""
+    ],
+    "turn": [
+      "* \"WHIRRRR. MIXING. MIXING.\"",
+      "* Blendo hums. Its lid wobbles.",
+      "* \"ADD ONE BANANA. SUBTRACT ONE BANANA. SAME SMOOTHIE.\""
+    ],
+    "hit": [
+      "* \"ERROR! SMOOTHIE LEVEL DROPPING!\"",
+      "* \"CORRECT. BLENDO IS... IMPRESSED. BEEP.\"",
+      "* Blendo sputters out a strawberry!"
+    ],
+    "miss": [
+      "* SPLORT! That one goes back in the blender.",
+      "* \"RE-BLENDING. TRY AGAIN SOON.\""
+    ],
+    "win": [
+      "* \"POWERING... DOWN... YOU ARE... SMOOTH.\"",
+      "* \"PLEASE RATE BLENDO 3000 FIVE STARS.\""
+    ]
   }
 }

@@ -66,5 +66,29 @@
       "* \"Leaving? I'll keep the pencils sharp.\"",
       "* \"See ya! Practice makes pointy!\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A porcupine waddles in. His quills are all colored pencils.",
+      "* \"Name's QUILLIAM. I share my pencils out evenly. That's division, pal.\""
+    ],
+    "turn": [
+      "* Quilliam sharpens a pencil. Then shares it.",
+      "* \"Equal groups. Nobody gets more.\"",
+      "* \"Take your time. I'm sharp, not fast.\""
+    ],
+    "hit": [
+      "* \"Yowch! That was pointed!\"",
+      "* A pencil pops out!",
+      "* \"Sharp! Real sharp!\""
+    ],
+    "miss": [
+      "* SCRIBBLE! That one gets scribbled back on the list for later.",
+      "* \"Not quite even, pal. It'll be back.\""
+    ],
+    "win": [
+      "* All the pencils clatter to the floor! Quilliam is just fluff now!",
+      "* \"Okay, okay. You're the sharpest one here. I'm proud of you.\""
+    ]
   }
 }

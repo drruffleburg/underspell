@@ -78,5 +78,29 @@
     "#c8f0fb",
     "#6fc6ff",
     "#ffffff"
-  ]
+  ],
+  "math": {
+    "intro": [
+      "* A bathtub slides in on little gold feet. Something is splashing.",
+      "* \"Hiya! I'm OTTOLINE! My tub fills up to exactly ten! Or a hundred! Or one!\""
+    ],
+    "turn": [
+      "* Ottoline floats on her back.",
+      "* \"How much more to fill it up?\"",
+      "* Splish splash."
+    ],
+    "hit": [
+      "* \"Glub! That one sank me!\"",
+      "* \"Whee! Right to the top!\"",
+      "* A rubber duck flies out of the tub!"
+    ],
+    "miss": [
+      "* Big bubbles! That one floats away, but it will drift back soon.",
+      "* \"Splash! It'll be back.\""
+    ],
+    "win": [
+      "* GLUG GLUG GLUG! The water swirls down the drain!",
+      "* \"That was the BEST bath! Same time tomorrow?\""
+    ]
+  }
 }

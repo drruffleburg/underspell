@@ -1,0 +1,31 @@
+{
+  "id": "math-parts",
+  "name": "TOWER OF PARTS",
+  "grade": "4th & 5th",
+  "kind": "math",
+  "order": 3,
+  "perFloor": 12,
+  "reviewFacts": 3,
+  "refreshBoss": "hootenberg",
+  "floors": [
+    {"id": "factor-pairs", "name": "Factor pairs", "boss": "loomina", "tip": "Factor pairs multiply to a number. 24 = 6 × 4, and 3 × 8, and 2 × 12.", "make": "factorPair", "warmup": 3},
+    {"id": "divisible", "name": "Divisibility", "boss": "oinkley", "tip": "Even splits by 2. Ends in 0 or 5 splits by 5. Digits that add to a 3 or 9 split by 3 or 9. Answer Y or N.", "make": "divisible"},
+    {"id": "prime", "name": "Prime or composite", "boss": "purrington", "tip": "A prime has just two factors: 1 and itself. 7 is prime. 51 = 3 × 17, so it's composite. Answer P or C.", "make": "prime"},
+    {"id": "review-1", "name": "Review", "boss": "blotch", "tip": "Factors, divisibility and primes.", "review": ["factor-pairs", "divisible", "prime"], "count": 12},
+    {"id": "powers-10", "name": "Times and divide by 10, 100, 1000", "boss": "sharkles", "tip": "Times 100: two zeros on the end. Divide by 10: take one zero off.", "make": "powersOfTen"},
+    {"id": "two-by-one", "name": "Two-digit times one-digit", "boss": "arrgyle", "tip": "23 × 4: 20 × 4 = 80, 3 × 4 = 12, 80 + 12 = 92.", "make": "twoByOne"},
+    {"id": "remainders", "name": "Remainders", "boss": "cheeks", "tip": "29 ÷ 4: 4 × 7 = 28, 1 left over. Type 7 r 1.", "make": "remainder"},
+    {"id": "review-2", "name": "Review", "boss": "mothew", "tip": "Tens and hundreds, times, and remainders.", "review": ["powers-10", "two-by-one", "remainders"], "count": 12},
+    {"id": "fraction-of", "name": "Fraction of a number", "boss": "crumblewick", "tip": "3/4 of 20: one quarter of 20 is 5, so three quarters is 15.", "make": "fractionOf", "dens": [2, 3, 4, 5, 6, 8, 10], "nonUnit": true},
+    {"id": "equivalent", "name": "Equivalent fractions", "boss": "huego", "tip": "2/3 = _/12: 3 × 4 = 12, so 2 × 4 = 8. Same pizza, smaller slices.", "make": "equivFraction"},
+    {"id": "compare-half", "name": "Compare to one half", "boss": "oinkley", "tip": "Is the top more than half the bottom? 5/8: half of 8 is 4, 5 is more, so >.", "make": "compareHalf"},
+    {"id": "add-like", "name": "Add like fractions", "boss": "dollop", "tip": "Same bottom, add the tops: 3/8 + 2/8 = 5/8.", "make": "addLike"},
+    {"id": "review-3", "name": "Review", "boss": "blendo", "tip": "Fractions of numbers, equivalent fractions, comparing and adding.", "review": ["fraction-of", "equivalent", "compare-half", "add-like"], "count": 15},
+    {"id": "tenths", "name": "Tenths and hundredths", "boss": "drizzelda", "tip": "0.3 is 3 tenths, 3/10. 0.45 is 45 hundredths, 45/100.", "make": "tenths"},
+    {"id": "frac-decimal", "name": "Fractions as decimals", "boss": "lanterna", "tip": "1/4 is 25/100, so 0.25. 1/2 is 0.5. 1/5 is 2/10, 0.2.", "make": "fracToDecimal"},
+    {"id": "make-one", "name": "Make 1 with decimals", "boss": "ottoline", "tip": "0.6 + _ = 1: 6 tenths needs 4 more tenths, 0.4.", "make": "makeOne"},
+    {"id": "review-4", "name": "Review", "boss": "yesterbot", "tip": "Tenths, hundredths and decimals.", "review": ["tenths", "frac-decimal", "make-one"], "count": 12},
+    {"id": "estimate", "name": "Estimate", "boss": "grumblerock", "tip": "48 × 21 is about 50 × 20 = 1,000. Round each number to the nearest 10 first.", "make": "estimate"},
+    {"id": "final", "name": "Final", "boss": "hootenberg", "tip": "Everything in the tower, all mixed up.", "review": "all", "count": 20}
+  ]
+}

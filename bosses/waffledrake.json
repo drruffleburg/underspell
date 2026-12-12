@@ -71,5 +71,29 @@
       "* \"RAWR! Come back for second breakfast!\"",
       "* \"Bye! I'll stay warm in the toaster.\""
     ]
+  },
+  "math": {
+    "intro": [
+      "* A waffle with wings flies in. It has rows and rows of little squares.",
+      "* \"RAWR! I am WAFFLEDRAKE! Count my squares! Rows times columns! RAWR!\""
+    ],
+    "turn": [
+      "* Waffledrake breathes a little syrup.",
+      "* \"How many squares? RAWR?\"",
+      "* A blueberry falls into one of the squares."
+    ],
+    "hit": [
+      "* \"RAWR! That one burned!\"",
+      "* \"Correct! Crispy!\"",
+      "* A corner of Waffledrake breaks off!"
+    ],
+    "miss": [
+      "* SPLORP! Syrup everywhere! That one goes back on the plate for later.",
+      "* \"Sticky one! It'll be back. RAWR.\""
+    ],
+    "win": [
+      "* Waffledrake falls flat on a plate. \"...I am breakfast now.\"",
+      "* \"That was the best battle ever. RAWR. Gently.\""
+    ]
   }
 }
