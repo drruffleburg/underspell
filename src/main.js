@@ -3,7 +3,7 @@
 // like ordinary sequential code. Nothing here ever times the player out.
 import { Battle, RULES } from './engine/battle.js';
 import { SpellingProvider, blankOut, mentions, shuffle } from './challenges/spelling.js';
-import { TypingProvider, LineTyper, keyFor, keysTaught } from './challenges/typing.js';
+import { TypingProvider, LineTyper, keyFor, keysTaught, padKeyFor, padChar, enterLine } from './challenges/typing.js';
 import { diffLetters } from './engine/diff.js';
 import { floorWords, floorLines, isUnlocked, highestUnlocked, recordClear, recordBest } from './engine/towers.js';
 import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet } from './engine/storage.js';
@@ -18,7 +18,7 @@ const starText = (n) => '★'.repeat(n) + `<span>${'☆'.repeat(3 - n)}</span>`;
 
 let config, manifest;
 let typingTowers = []; // typing/*.json: towers of lines to type, no recorded audio needed
-const TYPING_TOWERS = ['keys'];
+const TYPING_TOWERS = ['keys', 'tenkey'];
 const TYPING_MUSIC = 'assets/music/home-row-hustle.wav';
 const MENU_MUSIC = 'assets/music/tower-lobby.wav';
 /** Every menu screen plays the lobby theme, with the MUSIC switch showing. */
@@ -31,7 +31,8 @@ let boss; // the current boss's data file
 /**
  * The battle being fought: { words, bossId, label, back, retry } and, in a
  * tower, { tower, index }, or for weekly words, { week }. back() and retry() say where the buttons lead.
- * A typing battle also has { lines, typing: { allowMistakes, hintDelay, taught, dictation } }.
+ * A typing battle also has { lines, typing: { allowMistakes, hintDelay, taught, dictation, pad } }.
+ * pad: a ten-key tower, typed on the number keypad (or the number row), with Enter after each number.
  */
 let setup = null;
 let activeBattle = null; // the Battle in progress, if any
@@ -307,7 +308,7 @@ async function rounds(battle) {
 const typeline = $('#typeline'), typeText = $('#type-text'), typeNote = $('#type-note'), keyboard = $('#keyboard');
 const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
 /** How a key is named on the results screen and the miss box. */
-const KEY_NAMES = { ' ': 'space', ';': 'semicolon', ',': 'comma', '.': 'period', '/': 'slash', "'": 'apostrophe', '?': 'Shift+?' };
+const KEY_NAMES = { '\n': 'Enter', ' ': 'space', ';': 'semicolon', ',': 'comma', '.': 'period', '/': 'slash', "'": 'apostrophe', '?': 'Shift+?' };
 const keyName = (ch) => KEY_NAMES[ch] ?? (/[A-Z]/.test(ch) ? `Shift+${ch}` : ch.toUpperCase());
 const scoreOf = (s) => (s.slippedKeys ? { ...s, missedWords: s.slippedKeys.map(keyName) } : s);
 
@@ -322,8 +323,21 @@ function typingTalk(data) {
   return { ...data, lines: Object.fromEntries(Object.entries(data.lines).map(([kind, v]) => [kind, Array.isArray(v) ? v.map(swap) : swap(v)])) };
 }
 
+/** Which key, Shift and finger make a character, on this battle's keyboard. */
+const keyOf = (ch) => (setup?.typing?.pad ? padKeyFor(ch) : keyFor(ch));
+
+/** The number keypad, for ten-key towers. 5 has the bump. Enter is always lit. */
+const PAD_ROWS = [['lock', '/', '*', '-'], ['7', '8', '9', '+'], ['4', '5', '6'], ['1', '2', '3', '\n'], ['0', '.']];
+function buildPad(taught) {
+  const key = (k, extra = '') => `<div class="k ${extra} ${k === '\n' || taught.has(k) ? '' : 'off'}" data-key="${escapeHtml(k)}">${{ '\n': 'ENTER', lock: 'NUM' }[k] ?? escapeHtml(k)}</div>`;
+  keyboard.innerHTML = `<div class="pad">${PAD_ROWS.flat().map((k) => key(k, { 5: 'bump', '+': 'tall', '\n': 'tall enter', 0: 'wide', lock: 'lock' }[k] ?? '')).join('')}</div>
+    <p class="pad-note">No keypad? The number row and the big Enter work too.</p>
+    <span id="finger"></span>`;
+}
+
 /** The small keyboard. Keys not taught yet are dark. F and J have bumps. */
 function buildKeyboard(taught) {
+  if (setup.typing.pad) return buildPad(taught);
   const key = (k, label, extra = '') => `<div class="k ${extra} ${taught.has(k.endsWith('shift') ? 'shift' : k) ? '' : 'off'}" data-key="${escapeHtml(k)}">${escapeHtml(label)}</div>`;
   keyboard.innerHTML = `
     <div class="row" style="margin-left:62px">${[...ROWS[0]].map((k) => key(k, k.toUpperCase())).join('')}</div>
@@ -340,7 +354,7 @@ function lightKeys(ch) {
   const finger = $('#finger');
   if (finger) finger.textContent = '';
   if (ch == null) return;
-  const k = keyFor(ch);
+  const k = keyOf(ch);
   keyEl(k.key)?.classList.add('next');
   if (k.shift) keyEl(k.shiftKey)?.classList.add('next');
   if (finger) finger.textContent = (k.finger ?? '').toUpperCase();
@@ -368,8 +382,8 @@ function drawLine(typer, { hidden = false, bad = false, slips = new Set() } = {}
   typeText.style.fontSize = `${size}px`;
   typeText.innerHTML = [...typer.text].map((ch, i) => {
     const cls = [i < typer.at ? 'ok' : i === typer.at ? 'at' : '', slips.has(i) ? 'slip' : '', i === typer.at && bad ? 'bad' : ''].join(' ');
-    const shown = hidden && i >= typer.at ? '_' : ch;
-    return `<span class="${cls}">${escapeHtml(shown)}</span>`;
+    const shown = hidden && i >= typer.at ? '_' : ch === '\n' ? '⏎' : ch;
+    return `<span class="${cls}${ch === '\n' ? ' enter' : ''}">${escapeHtml(shown)}</span>`;
   }).join('');
 }
 function typeNoteText(text, warn = false) {
@@ -427,16 +441,18 @@ function typeLine(challenge) {
   return new Promise((resolve, reject) => {
     const stop = () => { removeEventListener('keydown', onKey, true); clearTimeout(hintTimer); };
     const onKey = (e) => {
-      if (confirming || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return; // Shift, Enter, Esc, Tab...
+      // On a ten-key tower the keypad types digits even with Num Lock off, and Enter ends each number.
+      const ch = setup.typing.pad ? padChar(e) : e.key;
+      if (confirming || e.metaKey || e.ctrlKey || e.altKey || ch?.length !== 1) return; // Shift, Enter, Esc, Tab...
       e.preventDefault(); // no scrolling on space, no quick find on ' and /
       if (e.repeat) return; // a held key doesn't type twice, and isn't a mistake
-      if (e.getModifierState?.('CapsLock') && /[a-z]/i.test(e.key)) { typeNoteText('Caps Lock is on. Press it to turn it off.', true); return; }
+      if (e.getModifierState?.('CapsLock') && /[a-z]/i.test(ch)) { typeNoteText('Caps Lock is on. Press it to turn it off.', true); return; }
       const want = typer.expected;
-      const result = typer.press(e.key);
+      const result = typer.press(ch);
       if (result === 'wrong') {
         slips.add(typer.at);
         sfx.wrong();
-        flashKey(keyFor(e.key).key, 'bad');
+        flashKey(keyOf(ch).key, 'bad');
         typeline.classList.remove('shake');
         void typeline.offsetWidth;
         typeline.classList.add('shake');
@@ -446,13 +462,14 @@ function typeLine(challenge) {
         return;
       }
       sfx.key();
-      flashKey(keyFor(e.key).key, 'down');
-      const k = keyFor(want);
+      flashKey(keyOf(ch).key, 'down');
+      const k = keyOf(want);
       if (k.shift && shiftHeld && shiftHeld !== k.shiftKey) typeNoteText(`Tip: the ${k.shiftKey} is easier for ${want}.`, true);
       else if (typeNote.className === 'warn' && revealed) typeNoteText(dictation ? 'Tab: hear it again' : '');
       draw();
-      if (want === ' ' || result === 'done') {
-        throwWord(wordStart, want === ' ' ? typer.at - 1 : typer.at);
+      const gap = want === ' ' || want === '\n';
+      if (gap || result === 'done') {
+        throwWord(wordStart, gap ? typer.at - 1 : typer.at);
         wordStart = typer.at;
       }
       if (result === 'done') {
@@ -470,27 +487,34 @@ function typeLine(challenge) {
   });
 }
 
-/** Before each battle: hands on the home row. Waits for F and J pressed together. */
+/**
+ * Before each battle: hands on the home keys. Waits for F and J pressed
+ * together, or on a ten-key tower, 4, 5 and 6.
+ */
 async function handsHome() {
+  const { pad } = setup.typing;
+  const home = pad ? ['4', '5', '6'] : ['f', 'j'];
+  const keyOfEvent = (e) => (pad ? padChar(e) : e.key.toLowerCase());
   buildKeyboard(setup.typing.taught);
   keyboard.hidden = false;
   lightKeys(null);
-  keyEl('f').classList.add('next');
-  keyEl('j').classList.add('next');
-  $('#finger').textContent = 'POINTERS';
-  say('* Put your pointer fingers on the bumps, and press F and J together.', { wait: false, quiet: true });
+  for (const k of home) keyEl(k).classList.add('next');
+  $('#finger').textContent = pad ? 'RIGHT HAND' : 'POINTERS';
+  say(pad ? '* Pointer on 4, middle on the bump on 5, ring on 6. Press all three together.'
+    : '* Put your pointer fingers on the bumps, and press F and J together.', { wait: false, quiet: true });
   await new Promise((resolve, reject) => {
     const down = {}; // key -> when it went down, while held
     const stop = () => { removeEventListener('keydown', onDown, true); removeEventListener('keyup', onUp, true); };
     const onDown = (e) => {
-      const k = e.key.toLowerCase();
-      if (confirming || (k !== 'f' && k !== 'j')) return;
+      const k = keyOfEvent(e);
+      if (confirming || !home.includes(k)) return;
       e.preventDefault();
       down[k] = e.timeStamp;
       flashKey(k, 'down');
-      if (down.f && down.j && Math.abs(down.f - down.j) < 1500) { stop(); resolve(); }
+      const times = home.map((h) => down[h]);
+      if (times.every(Boolean) && Math.max(...times) - Math.min(...times) < 1500) { stop(); resolve(); }
     };
-    const onUp = (e) => { delete down[e.key.toLowerCase()]; };
+    const onUp = (e) => { delete down[keyOfEvent(e)]; };
     addEventListener('keydown', onDown, true);
     addEventListener('keyup', onUp, true);
     whenAborted(reject, stop);
@@ -527,7 +551,7 @@ async function takeTypingHit(battle, result) {
   await say(pick('miss'));
   const typer = Object.assign(new LineTyper(result.expected), { at: result.expected.length });
   drawLine(typer, { slips: lastSlips });
-  const keys = [...new Set(result.slipped)].map((ch) => `${keyName(ch)} <span class="dim">(${keyFor(ch).finger})</span>`).join(',  ');
+  const keys = [...new Set(result.slipped)].map((ch) => `${keyName(ch)} <span class="dim">(${keyOf(ch).finger})</span>`).join(',  ');
   miss.innerHTML = `
     <p class="card-title">${battle.current.prompt.dictation ? "It's spelled" : 'The line'}</p>
     <p class="slip-line">${typeText.innerHTML}</p>
@@ -570,7 +594,8 @@ function dictationLines(n) {
 
 function startTypingFloor(tower, index, preview = false) {
   const floor = tower.floors[index];
-  const lines = floor.dictation ? dictationLines(floor.dictation) : floorLines(tower, index);
+  const lines = floor.dictation ? dictationLines(floor.dictation)
+    : floorLines(tower, index).map((l) => (tower.pad ? { text: enterLine(l.text) } : l));
   const waitFrom = tower.floors.findIndex((f) => f.id === tower.hintsWaitFrom);
   fight({
     lines,
@@ -580,6 +605,7 @@ function startTypingFloor(tower, index, preview = false) {
       hintDelay: waitFrom >= 0 && index >= waitFrom ? (tower.hintDelay ?? 1200) : 0,
       taught: keysTaught(tower, index),
       dictation: Boolean(floor.dictation),
+      pad: Boolean(tower.pad),
     },
     bossId: floor.boss,
     label: `${tower.id.toUpperCase()} floor ${index + 1}: ${floor.name}`,
@@ -925,7 +951,8 @@ function towerScreen(tower, focus) {
 
 async function showFloorInfo(info, floor, i, done) {
   const data = await loadBossData(floor.boss);
-  const best = done?.wpm ? `<p class="skill">Best: ${done.wpm} words a minute</p>` : '';
+  const best = done?.kpm ? `<p class="skill">Best: ${done.kpm} keys a minute</p>`
+    : done?.wpm ? `<p class="skill">Best: ${done.wpm} words a minute</p>` : '';
   info.innerHTML = `<div class="art">${data.layers.map((l) => `<img alt="" class="${l.mirror ? 'flip' : ''}" src="assets/bosses/${floor.boss}/${l.image === 'face' ? 'idle' : l.image}.png">`).join('')}</div>
     <p class="boss">${escapeHtml(data.name)}</p>
     <p class="skill">Floor ${i + 1}: ${escapeHtml(floor.name)}</p>
@@ -955,9 +982,12 @@ function results(battle, won) {
       const all = loadProgress();
       const before = all[tower.id] ?? {};
       let after = recordClear(before, tower.floors[index].id, s.stars);
-      if (s.wpm !== undefined) after = recordBest(after, tower.floors[index].id, s.wpm);
+      // Ten-key speed is keys a minute (a number is short); other typing is words a minute.
+      const unit = tower.pad ? 'kpm' : 'wpm';
+      const was = before[tower.floors[index].id]?.[unit] ?? 0;
+      if (s[unit] !== undefined) after = recordBest(after, tower.floors[index].id, s[unit], unit);
       if (!setup.preview) saveProgress({ ...all, [tower.id]: after });
-      if (s.wpm !== undefined) s.best = { wpm: before[tower.floors[index].id]?.wpm ?? 0, isNew: !setup.preview && s.wpm > (before[tower.floors[index].id]?.wpm ?? 0) };
+      if (s[unit] !== undefined) s.best = { speed: was, isNew: !setup.preview && s[unit] > was };
       heading = next ? `FLOOR ${index + 1} CLEARED!` : 'TOWER CLEARED!';
       if (setup.preview) unlockedLine = '<p class="dim">Preview from the options page: not saved to the tower.</p>';
       else if (next && !before[tower.floors[index].id]) unlockedLine = `<p class="unlocked">Floor ${index + 2} is open: ${escapeHtml(next.name)}</p>`;
@@ -973,10 +1003,11 @@ function results(battle, won) {
   let numbers = `<p>Score ${s.score}  ·  ${s.firstTry}/${s.total} first try  ·  Best streak ${s.bestStreak}</p>`;
   if (s.accuracy !== undefined) {
     // Speed is a personal best, never a star: a slow careful run is still a perfect run.
-    const speed = !won || !s.best || setup.preview ? `${s.wpm} words a minute`
-      : s.best.isNew && s.best.wpm ? `<span class="best">NEW BEST: ${s.wpm} words a minute</span>`
-        : s.best.isNew ? `${s.wpm} words a minute: your best so far`
-          : `${s.wpm} words a minute  ·  your best ${s.best.wpm}`;
+    const rate = setup.typing?.pad ? `${s.kpm} keys a minute` : `${s.wpm} words a minute`;
+    const speed = !won || !s.best || setup.preview ? rate
+      : s.best.isNew && s.best.speed ? `<span class="best">NEW BEST: ${rate}</span>`
+        : s.best.isNew ? `${rate}: your best so far`
+          : `${rate}  ·  your best ${s.best.speed}`;
     numbers = `<p class="typing-line">${s.accuracy}% of keys right  ·  ${s.firstTry}/${s.total} lines clean</p><p>${speed}</p>`;
     const keys = s.slippedKeys.slice(0, 8).map((k) => `${keyName(k)}`);
     practice = keys.length ? `<p class="dim">Keys that slipped:</p><p class="practice">${keys.map(escapeHtml).join('  ·  ')}</p>` : '<p class="practice">Not a single slip!</p>';
