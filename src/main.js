@@ -12,6 +12,7 @@ import { floorWords, floorLines, isUnlocked, highestUnlocked, recordClear, recor
 import { loadBattles, saveBattle, loadProgress, saveProgress, loadMet, saveMet, loadFacts, saveFacts } from './engine/storage.js';
 import { sfx, loadClips, playClip, stopClip, unlock, isMuted, toggleMute, startMusic, stopMusic, isMusicOn, toggleMusic } from './ui/sound.js';
 import * as scene from './ui/scene.js';
+import { openWorld, openRoom } from './ui/underworld.js';
 
 const $ = (selector) => document.querySelector(selector);
 const stage = $('#stage'), input = $('#answer'), replay = $('#replay'), lineEl = $('#line'), miss = $('#miss'), screen = $('#screen');
@@ -1100,9 +1101,10 @@ addEventListener('keydown', (e) => {
 });
 
 function title() {
+  exploring = false;
   scene.showBoss(false);
   const letters = [...'UNDERSPELL'].map((c, i) => `<i style="transform:translateY(${[0, 3, -2, 4, 0, 14, 8, 12, 9, 16][i]}px)${i > 4 ? ';color:var(--yellow)' : ''}">${c}</i>`).join('');
-  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WEEKLY WORDS', weekly], ['MASTERY TOWERS', towers], ['PAST SCORES', scores]], true, null);
+  show(`<h1>${letters}</h1><p class="sub">Where lost words fall.</p>`, [['WANDER BELOW', () => underworld()], ['WEEKLY WORDS', () => weekly()], ['MASTERY TOWERS', () => towers()], ['PAST SCORES', scores]], true, null);
 }
 
 // ------------------------------------------------------------- weekly words
@@ -1127,7 +1129,8 @@ function weekly(focus = thisWeek()) {
   scene.showBoss(false);
   screen.hidden = false;
   menuMusic();
-  goBack = title;
+  const leave = exploring ? () => underworld('board') : title;
+  goBack = leave;
   screen.innerHTML = `<div class="weeks">
       <h2>WEEKLY WORDS</h2>
       <p class="dim">Pick a week to battle its words. This week is week ${thisWeek().week}.</p>
@@ -1150,7 +1153,7 @@ function weekly(focus = thisWeek()) {
     if (list === focus) b.dataset.default = '';
     grid.append(b);
   }
-  screen.querySelector('.menu button').onclick = () => { sfx.select(); title(); };
+  screen.querySelector('.menu button').onclick = () => { sfx.select(); leave(); };
   const columns = 9;
   screen.querySelector('.weeks').onkeydown = (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key];
@@ -1223,6 +1226,8 @@ function startFloor(tower, index, preview = false) {
 
 /** The floors, bottom to top. Locked floors can't be chosen. */
 function towerScreen(tower, focus) {
+  // Wandering the Underworld, "the tower" is the tower itself: back to the floor's room, or the lobby.
+  if (exploring) return towerRoom(tower, focus ?? -1, focus == null ? 'board' : 'boss');
   const progress = towerProgress(tower);
   focus ??= highestUnlocked(tower, progress);
   $('#battle').hidden = true;
@@ -1289,6 +1294,70 @@ async function showFloorInfo(info, floor, i, done) {
     <p class="skill">Floor ${i + 1}: ${escapeHtml(floor.name)}</p>
     <p class="tip">${escapeHtml(floor.tip)}</p>${best}`;
 }
+// ------------------------------------------------------------- the underworld
+// WANDER BELOW: the same towers and battles, reached by walking a cave
+// (src/ui/underworld.js draws it). While exploring, every way back to "the
+// tower" leads to the tower's rooms instead of its floor list.
+let exploring = false;
+const allTowers = () => [...manifest.towers, ...typingTowers, ...mathTowers];
+const ROOM_MUSIC = { typing: TYPING_MUSIC, math: MATH_MUSIC };
+
+function enterView(back, music = MENU_MUSIC) {
+  $('#battle').hidden = true;
+  scene.showBoss(false);
+  screen.hidden = false;
+  $('#music').hidden = false;
+  startMusic(music);
+  goBack = back;
+}
+
+/** The cave. at: the tower id (or 'board') to stand outside, or nothing for the stairs down from the title. */
+function underworld(at) {
+  exploring = true;
+  enterView(title);
+  openWorld(screen, {
+    towers: allTowers().map((tower) => ({ tower, cleared: cleared(tower), total: tower.floors.length })),
+    at,
+    onTower: (tower) => towerRoom(tower, -1, 'door'),
+    onBoard: () => weekly(),
+    onLeave: title,
+    sfx,
+  });
+}
+
+/** One floor of a tower, as a room. index -1 is the lobby. */
+let roomLoad = 0;
+async function towerRoom(tower, index, arrive) {
+  exploring = true;
+  const mine = ++roomLoad;
+  const progress = towerProgress(tower);
+  if (index >= tower.floors.length || (index >= 0 && !isUnlocked(tower, progress, index))) index = highestUnlocked(tower, progress);
+  const floor = tower.floors[index];
+  const kind = tower.kind === 'typing' || tower.kind === 'math' ? tower.kind : 'spelling';
+  const names = await Promise.all(tower.floors.map((f) => loadBossData(f.boss).then((b) => b.name)));
+  let boss = null;
+  if (floor) {
+    const data = await loadBossData(floor.boss);
+    boss = { data, images: await scene.bossImages(floor.boss, data) };
+  }
+  if (mine !== roomLoad) return; // another room was asked for meanwhile
+  enterView(() => underworld(tower.id), ROOM_MUSIC[kind] ?? MENU_MUSIC);
+  openRoom(screen, {
+    tower,
+    kind,
+    index,
+    arrive,
+    boss,
+    floors: tower.floors.map((f, i) => ({ name: f.name, bossName: names[i], open: isUnlocked(tower, progress, i), cleared: Boolean(progress[f.id]), stars: progress[f.id]?.stars ?? 0 })),
+    extras: kind === 'math' ? mathTowerButtons(tower) : [],
+    panelNote: kind === 'math' ? `${cleared(tower)} of ${tower.floors.length} floors cleared${factsDueText(tower).replace(/<[^>]+>/g, '')}` : '',
+    onFight: () => startFloor(tower, index),
+    goFloor: (i, how) => towerRoom(tower, i, how),
+    onExit: () => underworld(tower.id),
+    sfx,
+  });
+}
+
 // ------------------------------------------------------------- results
 function results(battle, won) {
   const s = battle.summary(won);
@@ -1324,7 +1393,7 @@ function results(battle, won) {
       heading = next ? `FLOOR ${index + 1} CLEARED!` : 'TOWER CLEARED!';
       if (setup.preview) unlockedLine = '<p class="dim">Preview from the options page: not saved to the tower.</p>';
       else if (next && !before[tower.floors[index].id]) unlockedLine = `<p class="unlocked">Floor ${index + 2} is open: ${escapeHtml(next.name)}</p>`;
-      buttons = next ? [['NEXT FLOOR', () => startFloor(tower, index + 1, setup.preview)], ['TOWER', () => towerScreen(tower, index + 1)]] : [['TOWER', () => towerScreen(tower, index)], ['TITLE', title]];
+      buttons = next ? [['NEXT FLOOR', () => startFloor(tower, index + 1, setup.preview)], ['TOWER', () => towerScreen(tower, exploring ? index : index + 1)]] : [['TOWER', () => towerScreen(tower, index)], ['TITLE', title]];
     } else {
       buttons = [['TRY AGAIN', setup.retry], ['TOWER', () => towerScreen(tower, index)]];
     }

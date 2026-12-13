@@ -244,3 +244,41 @@ button { background: #000; cursor: pointer; }
 .chart .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin: 10px 30px 0; font-size: 19px; color: var(--dim); }
 .chart .legend span { display: flex; align-items: center; gap: 6px; }
 .chart .legend i { display: inline-block; width: 14px; height: 14px; }
+
+/* The Underworld: a walkable cave (and tower rooms) drawn on its own canvas, words in boxes on top */
+.world { position: absolute; inset: 0; outline: none; text-align: left; }
+.world canvas { pointer-events: auto; cursor: pointer; }
+.world .box { border-width: 4px; }
+.world .prompt { left: 16px; right: 16px; bottom: 10px; height: 70px; padding: 6px 14px; font-size: 24px; line-height: 27px; pointer-events: none; }
+.world .prompt p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.world .prompt b { font-weight: normal; color: var(--yellow); }
+.world .prompt .key { position: absolute; right: 12px; color: var(--yellow); background: #000; padding-left: 10px; }
+.world .gold, .world .st { color: var(--yellow); }
+.world .st.off { color: #3a3a44; }
+.world .place { position: absolute; left: 0; right: 0; top: 16px; text-align: center; opacity: 0; pointer-events: none; text-shadow: 3px 3px 0 #000; }
+.world .place b { display: block; font-weight: normal; font-size: 40px; color: var(--yellow); letter-spacing: 2px; }
+.world .place span { font-size: 22px; color: #fff; }
+.world .place.show { animation: place 3.2s steps(16) forwards; }
+@keyframes place { 0% { opacity: 0; transform: translateY(-8px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.world .tag { position: absolute; transform: translateX(-50%); padding: 0 8px; font-size: 20px; color: #000; background: var(--yellow); white-space: nowrap; pointer-events: none; }
+.room-head { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; justify-content: space-between; align-items: center; padding: 0 110px 0 14px; font-size: 24px; text-shadow: 2px 2px 0 #000; pointer-events: none; }
+.room-head b { font-weight: normal; color: var(--yellow); }
+.world .lift { left: 150px; top: 56px; width: 340px; padding: 10px 16px 8px; text-align: center; z-index: 2; }
+.world .lift-title { margin: 0 0 6px; color: var(--yellow); font-size: 30px; }
+.lift-grid { display: flex; flex-wrap: wrap-reverse; gap: 5px; justify-content: flex-start; padding: 0 3px; }
+.lift-grid button { width: 34px; height: 30px; border: 3px solid #8a7a5a; border-radius: 50%; padding: 0; background: #2a2032; font-size: 22px; outline: none; }
+.lift-grid button.done { border-color: var(--yellow); }
+.lift-grid button.here { background: #5a4420; }
+.lift-grid button:focus { background: var(--yellow); color: #000; border-color: #fff; }
+.lift-grid button:disabled { color: #4a4a58; border-color: #2c2c36; cursor: default; }
+.lift-grid .house { display: inline-block; width: 14px; height: 12px; background: currentColor; clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.world .lift-info { min-height: 26px; margin: 8px 0 0; font-size: 22px; line-height: 24px; }
+.world .lift-help { margin: 4px 0 0; font-size: 18px; }
+.world .panel { left: 170px; width: 300px; }
+.world .panel p { margin: 0 0 6px; font-size: 20px; }
+.panel-menu { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px 0; }
+.panel-menu button { position: relative; border: 0; padding: 4px 30px; outline: none; background: none; font-size: 28px; }
+.panel-menu button::before { content: '♥'; position: absolute; left: 6px; color: transparent; }
+.panel-menu button:focus { color: var(--yellow); }
+.panel-menu button:focus::before { color: var(--red); }
+.world .panel .lift-title { font-size: 30px; margin-bottom: 2px; }
