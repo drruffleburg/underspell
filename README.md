@@ -7,6 +7,19 @@ A spelling boss battle in the browser. Static files, no dependencies, no build s
 `npm start`, then open http://localhost:5173/ to play or http://localhost:5173/review.html to compare design options.
 (Opening `index.html` directly won't work: browsers block loading data files that way.)
 
+## Wander Below (the Underworld)
+
+WANDER BELOW on the title screen opens a small cave to walk around: a menu you can walk through. Every other menu still works the same, for quick playtesting.
+
+- **Lantern Square** in the middle: the stairs back up to the title, and the WEEKLY WORDS board.
+- **The Whispering Stacks** (west): the spelling towers. **The Clackety Caverns** (north-east): the typing towers. **The Counting Garden** (south-east): the math towers.
+- Walk with the arrow keys (or WASD), or tap where to go. Walk to a door and press Enter. Esc goes back out.
+- Towers light a window (or a key, or a cube) for each part cleared, and fly a star when every floor is done.
+- Inside, the door leads to the **lobby**. Every floor is a room: its boss guards the stairs up behind a locked gate, until the boss is beaten. Stairs down lead back. The **elevator** rides to any open floor. Math lobbies have a board with TEST OUT, REFRESH and FACT CHART. The top floor has a trophy that turns gold.
+- After a battle, TOWER leads back to that floor's room.
+
+All of it is drawn in code in `src/ui/underworld.js` (no image files besides the bosses). A new tower needs a spot in `SPOTS` there; until it has one it takes a spare spot in its area (`npm test` checks).
+
 ## Weekly words
 
 WEEKLY WORDS on the title screen opens a grid of weeks. This week is marked and selected; any week can be picked. Stars for each week are saved per browser.
@@ -109,7 +122,7 @@ Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors 
 | `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
 | `typing/*.json` | Typing tower floors and lines |
 | `src/main.js` | The flow of the game, screen by screen. Start reading here. |
-| `src/ui/` | Pixel drawing and sound |
+| `src/ui/` | Pixel drawing and sound. `underworld.js` is the walkable cave and tower rooms |
 | `src/engine/towers.js` | Which words a tower floor uses, and which floors are unlocked |
 | `towers/*.json` | Mastery tower floors and words |
 | `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor. |

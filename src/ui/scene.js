@@ -30,13 +30,17 @@ const loadImage = (src) => new Promise((resolve, reject) => {
 });
 
 const loadedBosses = new Map();
-export async function loadBoss(id, data) {
+/** A boss's pictures by name ('idle', 'wing'...), loaded once. */
+export async function bossImages(id, data) {
   if (!loadedBosses.has(id)) {
     const names = [...new Set(data.layers.map((l) => l.image).filter((n) => n !== 'face')), 'idle', 'smug', 'hurt', 'beaten'];
     const loaded = await Promise.all(names.map((n) => loadImage(`assets/bosses/${id}/${n}.png`)));
     loadedBosses.set(id, Object.fromEntries(names.map((n, i) => [n, loaded[i]])));
   }
-  images = loadedBosses.get(id);
+  return loadedBosses.get(id);
+}
+export async function loadBoss(id, data) {
+  images = await bossImages(id, data);
   boss = data;
 }
 
@@ -84,8 +88,12 @@ function zigzag(x) {
   return points;
 }
 
-function drawLayer(layer, t) {
-  const img = images[layer.image === 'face' ? face : layer.image];
+/**
+ * Draws one layer of a boss, moving as its layer says. (cx, foot) is the
+ * bottom middle of the 144x104 picture. Also used for bosses in tower rooms.
+ */
+export function paintLayer(ctx, pictures, faceName, layer, t, cx, foot) {
+  const img = pictures[layer.image === 'face' ? faceName : layer.image];
   const s = calm ? 0 : Math.sin(t * 2.4);
   let x = 0, y = 0, sx = layer.mirror ? -1 : 1, sy = 1;
   if (layer.motion === 'bob') y = s * 2;
@@ -97,13 +105,14 @@ function drawLayer(layer, t) {
   if (layer.motion === 'hop') y = -Math.abs(calm ? 0 : Math.sin(t * 2.6)) * 7;
   let turn = 0;
   if (layer.motion === 'wobble') turn = s * 0.035;
-  back.save();
-  back.translate(BOSS_X + 72 + Math.round(x), BOSS_Y + 104 + Math.round(y));
-  back.rotate(turn);
-  back.scale(sx, sy);
-  back.drawImage(img, -72, -104);
-  back.restore();
+  ctx.save();
+  ctx.translate(cx + Math.round(x), foot + Math.round(y));
+  ctx.rotate(turn);
+  ctx.scale(sx, sy);
+  ctx.drawImage(img, -72, -104);
+  ctx.restore();
 }
+const drawLayer = (layer, t) => paintLayer(back, images, face, layer, t, BOSS_X + 72, BOSS_Y + 104);
 
 let last = performance.now();
 function frame(now) {
