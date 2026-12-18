@@ -107,9 +107,15 @@ export class LineTyper {
     return 'wrong';
   }
 
-  /** What check() is given. */
+  /** Ends the line early, where the cursor is: one slip too many on a tower with endLineOnMiss. */
+  cut(now = performance.now()) {
+    this.endedAt = now;
+    this.cutShort = true;
+  }
+
+  /** What check() is given. `typed` is how many characters went in (fewer than the line if it was cut). */
   log() {
-    return { mistakes: this.mistakes, slipped: [...this.slipped], ms: (this.endedAt ?? 0) - (this.startedAt ?? 0) };
+    return { mistakes: this.mistakes, slipped: [...this.slipped], ms: (this.endedAt ?? 0) - (this.startedAt ?? 0), typed: this.at };
   }
 }
 
@@ -142,10 +148,10 @@ export class TypingProvider {
   }
 
   /** answer: a LineTyper's log(). */
-  check(challenge, { mistakes, slipped, ms }) {
-    this.keys += challenge.expected.length;
+  check(challenge, { mistakes, slipped, ms, typed = challenge.expected.length }) {
+    this.keys += typed;
     this.wrong += mistakes;
-    this.chars += challenge.expected.length;
+    this.chars += typed;
     this.ms += ms;
     for (const ch of slipped) this.slipped.set(ch, (this.slipped.get(ch) ?? 0) + 1);
     return { correct: mistakes <= this.allowMistakes, expected: challenge.expected, given: challenge.expected, mistakes, slipped };

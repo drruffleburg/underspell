@@ -67,6 +67,7 @@ MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (be
 - The keypad works with Num Lock on or off. With no keypad, the number row and the main Enter type the same thing, so it works on a laptop too.
 - Each battle starts with 4, 5 and 6 pressed together (the hand on the keypad's home keys). The hint keypad names the finger: pointer 1-4-7, middle 2-5-8 and /, ring 3-6-9 and ., thumb 0, pinky Enter.
 - Speed is kept as keys a minute (a personal best per floor), not words a minute.
+- `"endLineOnMiss": true` (ten-key only, for now): one slip more than `allowMistakes` ends the line on the spot. The boss hits, the slipped key shows for a moment, and the next line starts at once, with no boss talk or box to close. The missed line still comes back later. Add it to another typing tower to try it there.
 
 How a battle works: press F and J together to start (hands on the bumps). A wrong key never gets through: it flashes red and the cursor waits. Stars: 3 for no hearts lost, 2 for at least 95% of keys right, 1 for a win. Words per minute is shown only on the results screen, as a personal best per floor, never as a star. Menus loop the lobby theme and typing floors loop *Home Row Hustle* (`assets/music/`, made with the project's own `chipsynth.py`), crossfading between them. Spelling floors and floor 25 stay silent so music never competes with a spoken word. The MUSIC switch sits under SFX.
 

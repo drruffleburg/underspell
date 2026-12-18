@@ -38,7 +38,8 @@ let boss; // the current boss's data file
 /**
  * The battle being fought: { words, bossId, label, back, retry } and, in a
  * tower, { tower, index }, or for weekly words, { week }. back() and retry() say where the buttons lead.
- * A typing battle also has { lines, typing: { allowMistakes, hintDelay, taught, dictation, pad } }.
+ * A typing battle also has { lines, typing: { allowMistakes, hintDelay, taught, dictation, pad, endOnMiss } }.
+ * endOnMiss: one slip too many ends the line at once and the boss hits (the tower's endLineOnMiss).
  * pad: a ten-key tower, typed on the number keypad (or the number row), with Enter after each number.
  */
 let setup = null;
@@ -434,7 +435,7 @@ let lastSlips = new Set(); // positions in the last line that had a wrong press
 function typeLine(challenge) {
   const { text, dictation } = challenge.prompt;
   const typer = new LineTyper(text);
-  const { hintDelay, allowMistakes } = setup.typing;
+  const { hintDelay, allowMistakes, endOnMiss } = setup.typing;
   const slips = new Set();
   let revealed = !dictation; // a dictated word shows once too many keys slip, so he can finish it
   let hintTimer;
@@ -475,6 +476,15 @@ function typeLine(challenge) {
         typeline.classList.add('shake');
         if (!revealed && typer.mistakes > allowMistakes) { revealed = true; typeNoteText('Here it is. Type it to go on.', true); }
         draw(true);
+        if (endOnMiss && typer.mistakes > allowMistakes) {
+          // One slip too many: the line ends here and the boss hits, no need to finish it.
+          stop();
+          typer.cut();
+          lightKeys(null);
+          lastSlips = slips;
+          resolve(typer.log());
+          return;
+        }
         hint(true);
         return;
       }
@@ -550,12 +560,42 @@ async function typingRounds(battle) {
     const result = battle.submit(await typeLine(battle.current));
     currentClip = null;
     stopClip();
+    if (!result.correct && setup.typing.endOnMiss) {
+      if (await quickTypingHit(battle, result)) { battleOn = false; return true; }
+      continue;
+    }
     await pause(scene.calm ? 150 : 420); // the last word lands
     typeline.hidden = true;
     $('#dialogue').hidden = false;
     if (result.correct) await landHit(battle, result);
     else if (await takeTypingHit(battle, result)) { battleOn = false; return true; }
   }
+  return false;
+}
+
+/**
+ * On a tower with endLineOnMiss: the line stopped at the slip. The boss hits
+ * at once, the slipped key shows for a moment, and the next line comes up,
+ * with no boss talk or box to close. The missed line comes back later.
+ * Returns true when the battle is lost.
+ */
+async function quickTypingHit(battle, result) {
+  scene.setFace('smug');
+  scene.bossAttack();
+  sfx.hurt();
+  drawHud(battle);
+  const keys = [...new Set(result.slipped)].map(keyName).join(', ');
+  typeNoteText(`Slipped: ${keys}. New line!`, true);
+  await pause(scene.calm ? 500 : 900);
+  if (!result.outOfHearts) return false;
+  typeline.hidden = true;
+  $('#dialogue').hidden = false;
+  if (!battle.rules.keepProgress) return true;
+  battle.rest();
+  drawHud(battle);
+  sfx.heal();
+  scene.setFace('idle');
+  await say(pick('rest'));
   return false;
 }
 
@@ -623,6 +663,7 @@ function startTypingFloor(tower, index, preview = false) {
       taught: keysTaught(tower, index),
       dictation: Boolean(floor.dictation),
       pad: Boolean(tower.pad),
+      endOnMiss: Boolean(tower.endLineOnMiss),
     },
     bossId: floor.boss,
     label: `${tower.id.toUpperCase()} floor ${index + 1}: ${floor.name}`,
