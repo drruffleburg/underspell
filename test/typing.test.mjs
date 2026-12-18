@@ -64,7 +64,7 @@ test('a wrong key never gets through, and every wrong press counts', () => {
   assert.equal(t.at, 1);
   assert.equal(t.press('d', 200), 'right');
   assert.equal(t.press(';', 600), 'done');
-  assert.deepEqual(t.log(), { mistakes: 2, slipped: ['d'], ms: 600 });
+  assert.deepEqual(t.log(), { mistakes: 2, slipped: ['d'], ms: 600, typed: 3 });
 });
 
 test('keys, shifts and fingers', () => {
@@ -142,4 +142,15 @@ test('ten-key speed is kept as keys a minute, apart from words a minute', () => 
   provider.check(c, { mistakes: 0, slipped: [], ms: 3000 });
   assert.equal(provider.stats().kpm, 60);
   assert.deepEqual(recordBest(recordBest({}, '4-5-6', 60, 'kpm'), '4-5-6', 50, 'kpm'), { '4-5-6': { kpm: 60 } });
+});
+
+test('a line cut short at a slip counts only the keys typed', () => {
+  const t = new LineTyper('456\n');
+  t.press('4', 0); t.press('7', 100); t.press('7', 200);
+  t.cut(300);
+  assert.deepEqual(t.log(), { mistakes: 2, slipped: ['5'], ms: 300, typed: 1 });
+  const provider = new TypingProvider([{ text: '456\n' }], { random: () => 0 });
+  const result = provider.check(provider.next(), t.log());
+  assert.ok(!result.correct);
+  assert.equal(provider.stats().accuracy, Math.round(1000 / 3) / 10);
 });

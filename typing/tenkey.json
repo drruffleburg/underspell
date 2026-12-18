@@ -4,6 +4,7 @@
   "grade": "Number keypad",
   "kind": "typing",
   "pad": "numpad",
+  "endLineOnMiss": true,
   "reviewLines": 2,
   "reviewWindow": 4,
   "allowMistakes": 1,
