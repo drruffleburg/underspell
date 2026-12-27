@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Underspell pets and eggs (test page)</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+<style>
+  @font-face { font-family: VT323; src: url(assets/fonts/vt323.woff2) format('woff2'); }
+  body { margin: 0 auto; max-width: 980px; padding: 32px 20px 96px; background: #000; color: #eee; font: 17px/1.5 system-ui, sans-serif; }
+  h1, h2, h3, button, .pixel { font-family: VT323, monospace; font-weight: normal; font-variant-ligatures: none; }
+  h1 { font-size: 56px; line-height: 1; margin: 0 0 8px; }
+  h2 { font-size: 34px; margin: 44px 0 6px; }
+  h3 { font-size: 26px; line-height: 1.1; margin: 0; }
+  p { margin: 0 0 10px; max-width: 72ch; }
+  code { color: #ffe14a; }
+  img { image-rendering: pixelated; display: block; }
+  button { font-size: 22px; line-height: 1; padding: 7px 14px; color: #000; background: #ffe14a; border: 0; cursor: pointer; }
+  button:disabled { background: #333; color: #999; cursor: default; }
+  button:focus-visible, .floor:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .dim { color: #aaa; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .card { border: 3px solid #555; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .card img { width: 144px; height: 144px; margin: 0 auto; }
+  .card p { margin: 0; }
+  .card button { margin-top: auto; }
+  .odds { display: grid; grid-template-columns: max-content 1fr max-content; gap: 2px 10px; align-items: center; font-size: 20px; line-height: 1.1; }
+  .bar { height: 10px; background: #222; } .bar i { display: block; height: 100%; }
+  #bag { display: flex; flex-wrap: wrap; gap: 14px; min-height: 196px; }
+  .egg { border: 3px solid #555; padding: 10px 14px; width: 168px; text-align: center; display: grid; gap: 6px; justify-items: center; }
+  .egg.nest { border-color: #ff9a3c; } .egg.ready { border-color: #7dff8a; }
+  .egg img { width: 96px; height: 96px; }
+  .egg.ready img { animation: wobble .5s steps(4) infinite; }
+  @keyframes wobble { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+  #said { position: sticky; top: 0; z-index: 1; margin: 12px 0; padding: 8px 14px; max-width: none; border: 3px solid #fff; background: #000; font-size: 24px; line-height: 1.2; }
+  .tower { display: grid; grid-template-columns: 220px 1fr; gap: 4px 14px; align-items: center; margin: 10px 0; }
+  .tower .pixel { font-size: 22px; line-height: 1.05; } .tower small { display: block; font-size: 18px; }
+  .floors { display: flex; flex-wrap: wrap; gap: 4px; }
+  .floor { min-width: 30px; height: 28px; padding: 0 4px; font-size: 20px; border: 2px solid transparent; }
+  .floor.yes { background: #2f9e4a; color: #fff; } .floor.no { background: #4a4a55; color: #ddd; }
+  .floor:disabled { background: #000; border-color: #333; color: #666; }
+  .floor.next { border-color: #ffe14a; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; } .key span { display: flex; gap: 8px; align-items: center; } .key i { font-style: normal; display: grid; place-items: center; box-sizing: border-box; }
+  .pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
+  .pet { border: 3px solid var(--rarity); padding: 12px; text-align: center; }
+  .pet img { width: 96px; height: 96px; margin: 0 auto 6px; }
+  .pet p { margin: 0; font-size: 15px; line-height: 1.3; } .pet .rarity { font-size: 20px; color: var(--rarity); }
+  .pet.unmet { border-color: #333; } .pet.unmet img { filter: brightness(0) invert(.22); }
+  dialog { width: 420px; max-width: 90vw; border: 4px solid var(--rarity, #fff); background: #000; color: #eee; text-align: center; padding: 24px; }
+  dialog::backdrop { background: rgba(0, 0, 0, .8); }
+  dialog img { width: 240px; height: 240px; margin: 0 auto 12px; }
+  dialog .rarity { font-size: 30px; color: var(--rarity); margin: 0; } dialog h3 { font-size: 44px; }
+  dialog img.shaking { animation: wobble .3s steps(4) infinite; }
+  @media (max-width: 620px) { .tower { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { img { animation: none !important; } }
+</style>
+</head>
+<body>
+<h1>PETS AND EGGS: test page</h1>
+<p>This isn't in the game yet. Everything here is pretend: nothing is saved, and reloading starts over. The names, rarities, odds and prices are placeholders from <code>pets/pets.json</code>. Change that file and reload to see your own.</p>
+
+<h2>1. Pick an egg</h2>
+<p>Better eggs take more bosses, and have better odds of a rare pet.</p>
+<div class="cards" id="eggs"></div>
+
+<h2>2. Beat bosses to hatch it</h2>
+<p id="nest-note"></p>
+<div id="bag"></div>
+<p id="said" class="pixel" role="status">Pick a green boss below to beat it.</p>
+<div class="key dim"><span><i class="floor yes pixel">1</i> counts</span><span><i class="floor no pixel">1</i> too easy, or already done: no credit</span><span><i class="floor yes next pixel">1</i> his next floor (or this week)</span></div>
+<div id="towers"></div>
+
+<h2>3. Pets</h2>
+<p><label><input type="checkbox" id="show-all"> Show the pets not hatched yet</label></p>
+<div class="pets" id="pets"></div>
+
+<dialog id="hatching"></dialog>
+
+<script type="module">
+  import { emptyPets, bossCredit, floorsBelow, isReady, inNest, buyProblem, buyEgg, moveToNest, beatBoss, hatchEgg } from './src/engine/pets.js';
+  import { isUnlocked, recordClear } from './src/engine/towers.js';
+
+  const $ = (selector) => document.querySelector(selector);
+  const json = (url) => fetch(url).then((r) => r.json());
+  const [catalog, config, manifest, typing, math] = await Promise.all([json('pets/pets.json'), json('config.json'), json('audio/manifest.json'),
+    Promise.all(['keys', 'tenkey'].map((id) => json(`typing/${id}.json`))), Promise.all(['ten', 'twenty', 'times', 'parts'].map((id) => json(`math/${id}.json`)))]);
+  const towers = [...manifest.towers, ...math, ...typing];
+  const find = (list, id) => list.find((x) => x.id === id);
+  const coin = catalog.coins.name;
+
+  // A pretend player: part way up some towers, with a few old weeks beaten.
+  let pets = emptyPets();
+  let progress = { weekly: Object.fromEntries(manifest.lists.filter((l) => l.week < 6).map((l) => [l.id, { stars: 3 }])) };
+  for (const [id, n] of Object.entries({ k1: 30, g3: 8, 'math-ten': 19, 'math-twenty': 10, keys: 12, tenkey: 2 })) {
+    for (const f of find(towers, id).floors.slice(0, n)) progress[id] = recordClear(progress[id] ?? {}, f.id, 2);
+  }
+  const rulesNow = () => ({ progress, towers, currentWeek: config.currentWeek, rules: catalog.rules });
+
+  const WHY = {
+    'this-week': "This week's words always count.",
+    'new-week': 'First time beating that week, so it counts.',
+    'old-week': "He already beat that week, so it doesn't count again.",
+    'at-level': 'That boss is near his level, so it counts.',
+    'too-easy': "Too easy, so it doesn't count.",
+  };
+  const PROBLEM = { 'not-for-sale': 'PRIZE ONLY', 'too-many-eggs': 'TOO MANY EGGS' };
+
+  function drawEggs() {
+    $('#eggs').innerHTML = catalog.eggs.map((e) => `<div class="card">
+      <img alt="" src="assets/eggs/${e.id}/whole.png"><h3>${e.name}</h3><p class="dim">${e.about}</p>
+      <p>Hatches after <strong>${e.bosses} bosses</strong></p>
+      <div class="odds pixel">${catalog.rarities.map((r) => `<span style="color:${r.color}">${r.name}</span><span class="bar"><i style="width:${e.odds[r.id] ?? 0}%;background:${r.color}"></i></span><span>${e.odds[r.id] ?? 0}%</span>`).join('')}</div>
+      <button data-egg="${e.id}"></button></div>`).join('');
+    for (const b of document.querySelectorAll('[data-egg]')) {
+      const { price } = find(catalog.eggs, b.dataset.egg);
+      const problem = buyProblem(pets, b.dataset.egg, catalog);
+      b.textContent = PROBLEM[problem] ?? (price ? `BUY FOR ${price} ${coin}` : 'TAKE IT (FREE)');
+      b.disabled = Boolean(problem);
+      b.onclick = () => { pets = buyEgg(pets, b.dataset.egg, catalog); draw(); };
+    }
+  }
+
+  function drawBag() {
+    const { nests } = catalog.rules;
+    const nest = inNest(pets, catalog);
+    $('#nest-note').textContent = `He has ${pets.coins} ${coin}. Each boss that counts earns ${catalog.coins.win}, plus ${catalog.coins.star} a star, and warms the ${nests === 1 ? 'egg' : `${nests} eggs`} in the nest.`;
+    $('#bag').innerHTML = pets.eggs.map((egg) => {
+      const type = find(catalog.eggs, egg.type), ready = isReady(egg, catalog), warm = nest.includes(egg);
+      const picture = ready ? 'hatching' : egg.wins * 2 >= type.bosses ? 'cracked' : 'whole';
+      return `<div class="egg ${ready ? 'ready' : warm ? 'nest' : ''}"><img alt="" src="assets/eggs/${egg.type}/${picture}.png"><h3>${type.name}</h3>
+        <span class="dim">${ready ? 'Ready!' : `${egg.wins} of ${type.bosses} bosses`}</span>
+        ${ready ? `<button data-hatch="${egg.id}">HATCH</button>` : warm ? '<span class="pixel" style="color:#ff9a3c;font-size:22px">IN THE NEST</span>' : `<button data-move="${egg.id}">TO THE NEST</button>`}</div>`;
+    }).join('') || '<p class="dim">No eggs yet. Pick one above.</p>';
+    for (const b of document.querySelectorAll('[data-move]')) b.onclick = () => { pets = moveToNest(pets, Number(b.dataset.move)); draw(); };
+    for (const b of document.querySelectorAll('[data-hatch]')) b.onclick = () => hatch(Number(b.dataset.hatch));
+  }
+
+  /** One square per boss: green if beating it would count right now. */
+  function drawTowers() {
+    const row = (name, note, squares) => {
+      const el = Object.assign(document.createElement('div'), { className: 'tower' });
+      el.innerHTML = `<div class="pixel">${name}<small class="dim">${note}</small></div><div class="floors"></div>`;
+      for (const { label, title, fight, next, locked } of squares) {
+        const { counts } = bossCredit(fight, rulesNow());
+        const b = Object.assign(document.createElement('button'), { textContent: label, title, disabled: Boolean(locked), className: `floor ${counts ? 'yes' : 'no'} ${next ? 'next' : ''}` });
+        b.setAttribute('aria-label', `${title}: ${locked ? 'locked' : counts ? 'counts' : "doesn't count"}`);
+        b.onclick = () => win(fight, title);
+        el.lastChild.append(b);
+      }
+      return el;
+    };
+    $('#towers').replaceChildren(
+      row('WEEKLY WORDS', `week ${config.currentWeek} is this week`, manifest.lists.map((week) => ({ label: week.week, title: `Week ${week.week}`, fight: { week }, next: week.week === config.currentWeek }))),
+      ...towers.map((tower) => {
+        const done = progress[tower.id] ?? {};
+        const squares = tower.floors.map((f, index) => ({ label: index + 1, title: `${tower.name} floor ${index + 1}`, fight: { tower, index }, locked: !isUnlocked(tower, done, index), next: isUnlocked(tower, done, index) && !done[f.id] }));
+        if (tower.kind === 'math' && done[tower.floors[0].id]) squares.push({ label: 'REFRESH', title: `${tower.name} Refresh`, fight: { tower, refresh: true } });
+        return row(tower.name, tower.grade, squares);
+      }),
+    );
+  }
+
+  /** Pretends he beat that boss with 2 stars. */
+  function win(fight, name) {
+    const credit = bossCredit(fight, rulesNow());
+    const { state, coins, warmed, ready } = beatBoss(pets, credit, 2, catalog);
+    const below = credit.why === 'too-easy' && !fight.refresh ? ` It is ${floorsBelow(fight.tower, fight.index, rulesNow())} floors below his level.` : '';
+    pets = state;
+    if (fight.week) progress = { ...progress, weekly: recordClear(progress.weekly, fight.week.id, 2) };
+    else if (!fight.refresh) progress = { ...progress, [fight.tower.id]: recordClear(progress[fight.tower.id] ?? {}, fight.tower.floors[fight.index].id, 2) };
+    const egg = ready.length ? ' An egg is ready to hatch!' : warmed.length ? ' The egg gets warmer.' : credit.counts ? ' (No egg in the nest.)' : '';
+    $('#said').textContent = `${name}: ${WHY[credit.why]}${below}${coins ? ` +${coins} ${coin}.` : ''}${egg}`;
+    draw();
+  }
+
+  async function hatch(id) {
+    const { type } = find(pets.eggs, id);
+    const { state, pet, isNew } = hatchEgg(pets, id, catalog);
+    pets = state;
+    const rarity = find(catalog.rarities, pet.rarity);
+    const box = $('#hatching');
+    box.style.removeProperty('--rarity');
+    box.innerHTML = `<img class="shaking" alt="" src="assets/eggs/${type}/hatching.png"><h3>...</h3>`;
+    box.showModal();
+    await new Promise((r) => setTimeout(r, 1200));
+    box.style.setProperty('--rarity', rarity.color);
+    box.innerHTML = `<img alt="" src="assets/pets/${pet.id}/happy.png"><p class="rarity pixel">${rarity.name}</p><h3>${pet.name}</h3>
+      <p>${pet.about}</p><p class="dim">${isNew ? 'New pet!' : `He has ${pets.pets[pet.id].count} of these now.`}</p><button>YAY</button>`;
+    box.querySelector('button').onclick = () => box.close();
+    box.querySelector('button').focus();
+    draw();
+  }
+
+  function drawPets() {
+    const all = $('#show-all').checked;
+    $('#pets').innerHTML = catalog.pets.map((p) => {
+      const rarity = find(catalog.rarities, p.rarity), have = pets.pets[p.id];
+      return `<div class="pet ${have || all ? '' : 'unmet'}" style="--rarity:${rarity.color}"><img alt="" src="assets/pets/${p.id}/${have ? 'happy' : 'idle'}.png">
+        <p class="rarity pixel">${rarity.name}</p>${have || all ? `<h3>${p.name}${have?.count > 1 ? ` x${have.count}` : ''}</h3><p class="dim">${p.about}</p>` : '<h3>???</h3>'}</div>`;
+    }).join('');
+  }
+  $('#show-all').onchange = drawPets;
+
+  function draw() { drawEggs(); drawBag(); drawTowers(); drawPets(); }
+  draw();
+</script>
+</body>
+</html>

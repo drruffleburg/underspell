@@ -48,3 +48,7 @@ export const saveMet = (met, to) => save('underspell.met', 1, met, to);
 /** Math fact memory: see src/engine/facts.js. { facts: { "9+6": {...} }, copyMs: [...] } */
 export const loadFacts = (from) => load('underspell.facts', 1, { facts: {}, copyMs: [] }, from);
 export const saveFacts = (memory, to) => save('underspell.facts', 1, memory, to);
+
+/** Pets, eggs and coins: see src/engine/pets.js. Not used by the game yet. */
+export const loadPets = (from) => load('underspell.pets', 1, { coins: 0, lastEgg: 0, eggs: [], pets: {} }, from);
+export const savePets = (pets, to) => save('underspell.pets', 1, pets, to);

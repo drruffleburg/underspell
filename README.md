@@ -98,6 +98,43 @@ On a math tower's screen:
 
 Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors loop *Number Garden*.
 
+## Pets and eggs (not in the game yet)
+
+The rules, data and sample art for a pet system are built and tested, but nothing in the game uses them yet. `http://localhost:5173/pets.html` is a test page for trying it out: pick an egg, beat pretend bosses, hatch it. Nothing there is saved, and the game doesn't link to it.
+
+How it works: he takes an egg, bosses that count warm it, and after enough of them it hatches into a pet by chance. Better eggs take more bosses and have better odds.
+
+**Everything in `pets/pets.json` is a placeholder**, and changing it needs no code. `npm test` checks that the file still adds up.
+
+| Part | Meaning |
+| --- | --- |
+| `rarities` | Lowest to highest, with a `name` and `color`. Eggs and pets use the `id` (`r1`, `r2`...), so a rarity can be renamed in one place |
+| `eggs` | Worst to best. `bosses`: how many to beat. `odds`: the percent chance of each rarity, adding up to 100. `price`: in coins, 0 is free, and leaving it out means the egg can only be given as a prize |
+| `pets` | `rarity` and an `about` line. Pets of the same rarity are equally likely |
+| `coins` | What the money is called, and how much a boss that counts earns: `win`, plus `star` for each star |
+| `rules` | `startAt`: the towers where his level starts. `nearFloors`: how far below his level still counts. `nests`: eggs that warm at once. `maxEggs`: eggs he can hold |
+
+**Which bosses count** (`bossCredit` in `src/engine/pets.js`), for both eggs and coins:
+
+- This week's words always count, however often he plays them. Any other week counts the first time he beats it.
+- His level in a subject is the first floor he hasn't beaten, starting from the tower in `startAt`. That floor counts, anything harder counts, and so do the `nearFloors` (5) floors just below it, for practice. Easier floors never count, so the K/1st tower is no use for farming.
+- Trying a harder tower early doesn't change what counts in the tower he's climbing. Each typing tower is a climb of its own.
+- A math REFRESH counts like the highest floor beaten in its tower. Losses, TEST OUT and previews never count.
+
+**Art:** `assets/pets/<id>/` has `idle.png` and `happy.png`, `assets/eggs/<id>/` has `whole.png`, `cracked.png` and `hatching.png`, all 48x48. `npm run pets` draws them and **overwrites** any hand edits. `npm run pets -- pip starry` redraws only those.
+
+**To put it in the game:** load `pets/pets.json` as `catalog` at start up, then in `results()` in `src/main.js`, before the win is saved as progress:
+
+```js
+if (won) {
+  const credit = bossCredit(setup, { progress: loadProgress(), towers: allTowers(), currentWeek: config.currentWeek, rules: catalog.rules });
+  const { state, coins, warmed, ready } = beatBoss(loadPets(), credit, s.stars, catalog);
+  savePets(state);
+}
+```
+
+Still to build then: the screens for eggs, hatching and the pet collection. Once players have saved pets, keep the ids in `pets.json` the same (names can still change). `startAt` is one setting for everyone who plays the site, so players of other grades would need a way to pick their own.
+
 ## Settings: `config.json`
 
 | Setting | Meaning |
@@ -120,6 +157,7 @@ Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors 
 | `src/challenges/math.js` | The math sibling: fact strings, forms, generators, answer checking, worked strategies |
 | `src/engine/facts.js` | Math fact memory: quick answers, known facts, what's due |
 | `math/*.json` | Math tower floors |
+| `src/engine/pets.js`, `pets/pets.json`, `pets.html` | Pets and eggs: rules, placeholder data and a test page. Not in the game yet |
 | `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
 | `typing/*.json` | Typing tower floors and lines |
 | `src/main.js` | The flow of the game, screen by screen. Start reading here. |
