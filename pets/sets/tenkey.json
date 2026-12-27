@@ -1,15 +1,15 @@
 {
-  "theme": "",
+  "theme": "Number pads, calculators, telephones and tills",
   "pets": [
-    { "id": "tenkey-01", "name": "TEN KEY PET 1", "level": 1, "types": ["ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-02", "name": "TEN KEY PET 2", "level": 1, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-03", "name": "TEN KEY PET 3", "level": 1, "types": ["leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-04", "name": "TEN KEY PET 4", "level": 2, "types": ["stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-05", "name": "TEN KEY PET 5", "level": 2, "types": ["fire", "storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-06", "name": "TEN KEY PET 6", "level": 2, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-07", "name": "TEN KEY PET 7", "level": 3, "types": ["shadow", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-08", "name": "TEN KEY PET 8", "level": 3, "types": ["water", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-09", "name": "TEN KEY PET 9", "level": 3, "types": ["ice", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "tenkey-10", "name": "TEN KEY PET 10", "level": "tower", "types": ["light", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+    { "id": "tenkey-01", "name": "NUMBRR", "level": 1, "types": ["ice"], "about": "Zero degrees and loving it." },
+    { "id": "tenkey-02", "name": "BEEPLING", "level": 1, "types": ["light"], "about": "One beep means yes. Two beeps mean snack." },
+    { "id": "tenkey-03", "name": "COUNTERPILLAR", "level": 1, "types": ["leaf"], "about": "Counts to three, then starts again." },
+    { "id": "tenkey-04", "name": "PADLOX", "level": 2, "types": ["stone"], "about": "Only opens up to friends. And hay." },
+    { "id": "tenkey-05", "name": "PELICASH", "level": 2, "types": ["water", "light"], "about": "Keeps the change in his bill." },
+    { "id": "tenkey-06", "name": "CALCULYNX", "level": 2, "types": ["storm"], "about": "Always pounces on the right answer." },
+    { "id": "tenkey-07", "name": "TELEPHOENIX", "level": 3, "types": ["fire", "storm"], "moves": "float", "about": "Goes out in flames. Always calls back." },
+    { "id": "tenkey-08", "name": "DECIMALAMUTE", "level": 3, "types": ["ice", "storm"], "about": "That dot on his face is very important." },
+    { "id": "tenkey-09", "name": "HALFOX", "level": 3, "types": ["fire", "ice"], "about": "Half fire. Half ice. Perfectly room temperature." },
+    { "id": "tenkey-10", "name": "CALCULOSSUS", "level": "tower", "types": ["light", "stone"], "about": "Ten buttons. Zero mistakes." }
   ]
 }

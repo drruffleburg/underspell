@@ -1,15 +1,15 @@
 {
-  "theme": "",
+  "theme": "Every kind of pattern, and a quilt made of all of them",
   "pets": [
-    { "id": "g2-01", "name": "PATTERN PET 1", "level": 1, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-02", "name": "PATTERN PET 2", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-03", "name": "PATTERN PET 3", "level": 1, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-04", "name": "PATTERN PET 4", "level": 2, "types": ["water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-05", "name": "PATTERN PET 5", "level": 2, "types": ["ice", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-06", "name": "PATTERN PET 6", "level": 2, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-07", "name": "PATTERN PET 7", "level": 3, "types": ["leaf", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-08", "name": "PATTERN PET 8", "level": 3, "types": ["stone", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-09", "name": "PATTERN PET 9", "level": 3, "types": ["fire", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "g2-10", "name": "PATTERN PET 10", "level": "tower", "types": ["storm", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+    { "id": "g2-01", "name": "STRIPLET", "level": 1, "types": ["fire"], "about": "Practices his roar in the mirror. Meow." },
+    { "id": "g2-02", "name": "ZIGGLE", "level": 1, "types": ["storm"], "about": "Has never gone anywhere in a straight line." },
+    { "id": "g2-03", "name": "SPOOKADOT", "level": 1, "types": ["shadow"], "moves": "float", "about": "Picked out the sheet himself." },
+    { "id": "g2-04", "name": "KALEIDOFISH", "level": 2, "types": ["water"], "moves": "float", "about": "Changes pattern every time you blink." },
+    { "id": "g2-05", "name": "PENGUKNIT", "level": 2, "types": ["ice"], "about": "Grandma knit it. He never takes it off." },
+    { "id": "g2-06", "name": "SWIRLICORN", "level": 2, "types": ["light"], "about": "Her horn is soft serve. Please do not lick." },
+    { "id": "g2-07", "name": "PLAIDYPUS", "level": 3, "types": ["leaf", "water"], "about": "Nobody knows what he is. He is plaid." },
+    { "id": "g2-08", "name": "GIRAFFITI", "level": 3, "types": ["stone", "fire"], "about": "Paints anything he can reach. So, everything." },
+    { "id": "g2-09", "name": "CHECKMARE", "level": 3, "types": ["shadow", "light"], "moves": "hop", "about": "Moves two ahead and one to the side." },
+    { "id": "g2-10", "name": "QUILTASAURUS", "level": "tower", "types": ["leaf", "fire"], "about": "Every patch on him is an old friend." }
   ]
 }
