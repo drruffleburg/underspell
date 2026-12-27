@@ -1,15 +1,15 @@
 {
-  "theme": "",
+  "theme": "Each one has as many of something as its number, from one tooth to ten flowers",
   "pets": [
-    { "id": "math-ten-01", "name": "TEN PET 1", "level": 1, "types": ["stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-02", "name": "TEN PET 2", "level": 1, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-03", "name": "TEN PET 3", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-04", "name": "TEN PET 4", "level": 2, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-05", "name": "TEN PET 5", "level": 2, "types": ["water", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-06", "name": "TEN PET 6", "level": 2, "types": ["ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-07", "name": "TEN PET 7", "level": 3, "types": ["light", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-08", "name": "TEN PET 8", "level": 3, "types": ["leaf", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-09", "name": "TEN PET 9", "level": 3, "types": ["stone", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
-    { "id": "math-ten-10", "name": "TEN PET 10", "level": "tower", "types": ["fire", "leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+    { "id": "math-ten-01", "name": "SOLO", "level": 1, "types": ["stone"], "about": "One rock. One tooth. One big dream." },
+    { "id": "math-ten-02", "name": "TWOASTER", "level": 1, "types": ["fire"], "about": "Two slices. He made one for you." },
+    { "id": "math-ten-03", "name": "TRIKITE", "level": 1, "types": ["storm"], "moves": "float", "about": "Three bows on his tail. He tied them himself." },
+    { "id": "math-ten-04", "name": "LUCKY FOUR", "level": 2, "types": ["leaf"], "moves": "hop", "about": "Found himself in a field. Felt lucky." },
+    { "id": "math-ten-05", "name": "HIGH FIVE", "level": 2, "types": ["water", "fire"], "about": "Five arms, so five high fives at once." },
+    { "id": "math-ten-06", "name": "SIXFLAKE", "level": 2, "types": ["ice"], "moves": "float", "about": "Six points. Count quickly, he melts." },
+    { "id": "math-ten-07", "name": "PEACOLOR", "level": 3, "types": ["light", "water"], "about": "Seven feathers. Red thinks he is in charge." },
+    { "id": "math-ten-08", "name": "SPIDER PLANT", "level": 3, "types": ["leaf", "stone"], "about": "Eight legs. Needs water on Sundays." },
+    { "id": "math-ten-09", "name": "NINELIVES", "level": 3, "types": ["shadow", "light"], "about": "Nine hearts. You only get five." },
+    { "id": "math-ten-10", "name": "TENDRIL", "level": "tower", "types": ["fire", "leaf"], "about": "Ten flowers. Breathes fire. Waters himself." }
   ]
 }
