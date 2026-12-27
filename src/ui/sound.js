@@ -13,11 +13,12 @@
 //   where Safari allows it to start). Decoded clips still work in the new one.
 // - iPhones play web audio through the ringer, so the silent switch mutes it.
 //   Asking for "playback" makes it play like a video instead.
+import { loadSwitch, saveSwitch } from '../engine/storage.js';
+
 let ctx;
 let clips = new Map();
 let playing; // { source, done } for the clip now playing
-let muted = false;
-try { muted = localStorage.getItem('underspell.muted') === '1'; } catch { /* storage blocked */ }
+let muted = loadSwitch('underspell.muted', false);
 
 // Only on touch devices: on a Mac this would make Underspell tabs cut each other off.
 try { if (navigator.audioSession && navigator.maxTouchPoints > 0) navigator.audioSession.type = 'playback'; } catch { /* not supported */ }
@@ -74,24 +75,24 @@ export const isMuted = () => muted;
 /** Mutes the effects only. The spelling words always play. */
 export function toggleMute() {
   muted = !muted;
-  try { localStorage.setItem('underspell.muted', muted ? '1' : '0'); } catch { /* storage blocked */ }
+  saveSwitch('underspell.muted', muted);
+}
+
+/** Fetches and decodes one sound file. */
+async function decode(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Missing audio: ${url}`);
+  const data = await res.arrayBuffer();
+  // Old Safari only has the callback form of decodeAudioData.
+  return new Promise((resolve, reject) => {
+    const p = context().decodeAudioData(data, resolve, () => reject(new Error(`Can't decode audio: ${url}`)));
+    p?.catch?.(() => {});
+  });
 }
 
 /** Load every clip up front, so a missing file is caught before the battle. Already-loaded clips are kept. */
 export async function loadClips(urls) {
-  const loaded = await Promise.all(urls.map(async (url) => {
-    if (clips.has(url)) return [url, clips.get(url)];
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Missing audio: ${url}`);
-    const data = await res.arrayBuffer();
-    // Old Safari only has the callback form of decodeAudioData.
-    const buffer = await new Promise((resolve, reject) => {
-      const p = context().decodeAudioData(data, resolve, () => reject(new Error(`Can't decode audio: ${url}`)));
-      p?.catch?.(() => {});
-    });
-    return [url, buffer];
-  }));
-  clips = new Map(loaded);
+  clips = new Map(await Promise.all(urls.map(async (url) => [url, clips.get(url) ?? await decode(url)])));
 }
 
 /** Resolves when the clip ends (or is replaced by another). */
@@ -166,30 +167,28 @@ export const sfx = {
 // Menus play the lobby theme; typing floors their own track. Spelling floors
 // stay quiet so music never competes with a word. Changing track crossfades.
 // Each track is a WAV cut to exactly one loop, so it repeats without a gap.
+export const TRACKS = {
+  lobby: 'assets/music/tower-lobby.wav',
+  typing: 'assets/music/home-row-hustle.wav',
+  math: 'assets/music/number-garden.wav',
+};
 const VOLUME = 0.16, FADE = 1.2;
 const music = { url: null, buffers: new Map(), playing: null }; // playing: { source, gain, url }
-let musicOff = false;
-try { musicOff = localStorage.getItem('underspell.music') === '0'; } catch { /* storage blocked */ }
-export const isMusicOn = () => !musicOff;
+let musicOn = loadSwitch('underspell.music', true);
+export const isMusicOn = () => musicOn;
 
 async function loadTrack(url) {
-  if (!music.buffers.has(url)) {
-    const data = await (await fetch(url)).arrayBuffer();
-    music.buffers.set(url, await new Promise((resolve, reject) => {
-      const p = context().decodeAudioData(data, resolve, reject);
-      p?.catch?.(() => {});
-    }));
-  }
+  if (!music.buffers.has(url)) music.buffers.set(url, await decode(url));
   return music.buffers.get(url);
 }
 
 async function playMusic() {
   const url = music.url;
-  if (!url || musicOff) { fadeOut(); return; }
+  if (!url || !musicOn) { fadeOut(); return; }
   if (music.playing?.url === url) return;
   let buffer;
   try { buffer = await loadTrack(url); } catch (error) { console.warn(`Music not loaded: ${url}`, error); return; }
-  if (music.url !== url || musicOff || music.playing?.url === url) return; // changed while loading
+  if (music.url !== url || !musicOn || music.playing?.url === url) return; // changed while loading
   fadeOut();
   const c = context();
   const t = c.currentTime;
@@ -228,8 +227,8 @@ export function stopMusic() {
 }
 
 export function toggleMusic() {
-  musicOff = !musicOff;
-  try { localStorage.setItem('underspell.music', musicOff ? '0' : '1'); } catch { /* storage blocked */ }
-  if (musicOff) fadeOut(0.3);
-  else playMusic();
+  musicOn = !musicOn;
+  saveSwitch('underspell.music', musicOn);
+  if (musicOn) playMusic();
+  else fadeOut(0.3);
 }

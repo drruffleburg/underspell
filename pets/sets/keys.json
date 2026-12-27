@@ -1,0 +1,15 @@
+{
+  "theme": "Keyboards, clicks, and every other kind of key",
+  "pets": [
+    { "id": "keys-01", "name": "CLICKADEE", "level": 1, "types": ["storm"], "moves": "hop", "about": "Click, click, click. He types in his sleep." },
+    { "id": "keys-02", "name": "SMUDGE", "level": 1, "types": ["shadow"], "about": "Nobody knows who left him on the screen." },
+    { "id": "keys-03", "name": "SCROLLY", "level": 1, "types": ["water"], "about": "Surfs all day and never gets wet." },
+    { "id": "keys-04", "name": "YETYPER", "level": 2, "types": ["ice"], "about": "Types with two fingers. They are huge." },
+    { "id": "keys-05", "name": "KEY LIME", "level": 2, "types": ["leaf", "light"], "about": "Sour in the morning. Sweet by lunch." },
+    { "id": "keys-06", "name": "TABBIT", "level": 2, "types": ["leaf"], "moves": "hop", "about": "Why walk when you can jump five spaces?" },
+    { "id": "keys-07", "name": "TURNKEY", "level": 3, "types": ["stone", "light"], "about": "Wind him up and off he goes." },
+    { "id": "keys-08", "name": "HOTKEY", "level": 3, "types": ["fire", "storm"], "about": "A shortcut with hooves." },
+    { "id": "keys-09", "name": "SPACEBEAR", "level": 3, "types": ["shadow", "light"], "moves": "float", "about": "Takes up the whole bottom row." },
+    { "id": "keys-10", "name": "TYPE-REX", "level": "tower", "types": ["shadow", "fire"], "about": "Tiny arms. A hundred words a minute." }
+  ]
+}

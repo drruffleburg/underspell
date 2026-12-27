@@ -1,0 +1,15 @@
+{
+  "theme": "Twins, doubles and things that add up",
+  "pets": [
+    { "id": "math-twenty-01", "name": "COPYCAT", "level": 1, "types": ["shadow"], "about": "Does everything you do. Does everything you do." },
+    { "id": "math-twenty-02", "name": "DRIPDROP", "level": 1, "types": ["water"], "moves": "hop", "about": "Two drops. One puddle. Best friends." },
+    { "id": "math-twenty-03", "name": "TWINSICLE", "level": 1, "types": ["ice"], "about": "Break it in half and you get two friends." },
+    { "id": "math-twenty-04", "name": "ABACUB", "level": 2, "types": ["light"], "about": "He counts on his beads. And on you." },
+    { "id": "math-twenty-05", "name": "TWOCERATOPS", "level": 2, "types": ["leaf", "stone"], "about": "One horn short. Nobody brings it up." },
+    { "id": "math-twenty-06", "name": "DALMINO", "level": 2, "types": ["stone"], "about": "Five spots on each side. Always makes ten." },
+    { "id": "math-twenty-07", "name": "TWOCAN", "level": 3, "types": ["fire", "leaf"], "moves": "hop", "about": "If one can't, the other one can." },
+    { "id": "math-twenty-08", "name": "BATTERAM", "level": 3, "types": ["storm", "shadow"], "about": "One horn is plus. One is minus. Both tickle." },
+    { "id": "math-twenty-09", "name": "HYDRANGIE", "level": 3, "types": ["shadow", "leaf"], "about": "Pick one flower and two grow back." },
+    { "id": "math-twenty-10", "name": "TWENTACLES", "level": "tower", "types": ["water", "storm"], "moves": "float", "about": "Twenty arms. One hug takes all afternoon." }
+  ]
+}

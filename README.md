@@ -18,7 +18,7 @@ WANDER BELOW on the title screen opens a small cave to walk around: a menu you c
 - Inside, the door leads to the **lobby**. Every floor is a room: its boss guards the stairs up behind a locked gate, until the boss is beaten. Stairs down lead back. The **elevator** rides to any open floor. Math lobbies have a board with TEST OUT, REFRESH and FACT CHART. The top floor has a trophy that turns gold.
 - After a battle, TOWER leads back to that floor's room.
 
-All of it is drawn in code in `src/ui/underworld.js` (no image files besides the bosses). A new tower needs a spot in `SPOTS` there; until it has one it takes a spare spot in its area (`npm test` checks).
+All of it is drawn in code in `src/world/` (no image files besides the bosses). A new tower needs a spot in `SPOTS` in `src/world/map.js`; until it has one it takes a spare spot in its area (`npm test` checks).
 
 ## Weekly words
 
@@ -51,7 +51,7 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 
 ## Typing towers
 
-MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (below). Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file and its id to `TYPING_TOWERS` in `src/main.js`.
+MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (below). Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file, and its name to `TOWER_FILES` in `src/game.js`.
 
 `typing/keys.json` is the **Tower of Keys**: 28 floors of touch typing, home row first (floors 1 to 7), then the top row (8 to 14), the bottom row (15 to 20), then capitals and marks (21 to 28).
 
@@ -82,7 +82,7 @@ MASTERY TOWERS > MATH. Math towers are files in `math/`, loaded straight by the 
 | `math/times.json` | Tower of Times | 3rd: every times and divide fact to 100, then times tens, rounding, breaking apart, fractions of (23 floors) |
 | `math/parts.json` | Tower of Parts | 4th & 5th: factors, primes, remainders, fractions, decimals, estimating (19 floors) |
 
-The Tower of Ratios (6th & 7th) is planned but not built. To add a tower, add its file and its id to `MATH_TOWERS` in `src/main.js`.
+The Tower of Ratios (6th & 7th) is planned but not built. To add a tower, add its file, and its name to `TOWER_FILES` in `src/game.js`.
 
 - A floor asks **facts** in **forms**: `"facts": ["9+2..9"]` is 9 + 2 to 9 + 9, `"6x1..10"` is the 6 times table, `"0..10+_=10"` the partners of 10. `forms` says how each is asked: `a+b`, `b+a`, `a+_=c`, `_+b=c`, `c=a+_`, `c-a`, `c-b`, and for times `a*b`, `b*a`, `a*_=c`, `_*b=c`, `c/a`, `c/b`. `min` and `max` limit the answer. Or a floor uses `make`, a named generator in `src/challenges/math.js` (two-digit adding, remainders, fractions...).
 - `strategy` picks the worked line shown after a miss (`9 + 6 = 10 + 5 = 15`), and `model` the picture: `tenFrame`, `array` or `numberLine`.
@@ -97,6 +97,52 @@ On a math tower's screen:
 - **TEST OUT**: two questions from each floor, climbing up from the first uncleared floor. Both right, and quick on fact floors, skips the floor. No hearts; the first floor that doesn't pass is where the climb starts. Skipped floors are cleared with no stars, so they can be replayed for stars.
 
 Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors loop *Number Garden*.
+
+## Undermon: pets and eggs
+
+Undermon is the name for the pets, for one or many. The code and files just say `pets`. UNDERMON on the title screen shows every tower's incubator and how much of each collection he has found. The same incubator stands in the tower's lobby in the Underworld.
+
+**In a tower**
+
+- Every tower has its own ten Undermon, its own incubator and its own egg, so spelling, typing and math each move along separately. Nothing earned in one tower helps another.
+- Winning on a floor earns **hatch points** for that tower's egg. With enough points the egg shakes, and he hatches it when he likes.
+- An egg **always hatches one he doesn't have yet**, so luck only decides which. PICK AN EGG shows the chance of each rarity before he takes one.
+- Eggs are free, and come in three levels. The incubator holds level 1 at first, level 2 a third of the way up the tower, and level 3 two thirds of the way up. He can change the egg at any time, but the points in the old one are lost.
+- Finishing the tower gives him a GOLDEN EGG with the tower's champion inside. It is ready at once.
+
+**In the weekly words**, each week has one of its own. A win counts every word he spelled right first try, and the egg is ready once each word has counted 3 times. Any week can be earned at any time.
+
+**A hatched Undermon** can be given a name, and he can pick one to follow him around the Underworld. They don't do anything in battles.
+
+### What a win is worth
+
+| Part | Points |
+| --- | --- |
+| The floor | 10, 15 or 20: the bottom, middle and top third of the tower. A win on the same floor within 3 days halves it each time, so there is little to gain from repeating an easy one. A math REFRESH counts as 10 |
+| New stars | 5 for each star he didn't have on that floor |
+| Old misses fixed | 3 for each word, fact or key he missed before and now got right first try, up to 5 of them |
+| Best speed | 5, in the typing towers |
+
+An egg costs more in a taller tower. The numbers are set so that he has most of a tower's collection by the time he reaches the top, and the rest after going back for stars. A lost battle earns nothing, and neither do TEST OUT and previews. Floors he beat before there were Undermon count towards his first eggs.
+
+### Changing them
+
+Undermon are saved per browser. **Adding or drawing one: see [pets/README.md](pets/README.md).** `http://localhost:5173/pets.html` shows them all; the game doesn't link to it.
+
+The rest is in `pets/catalog.json`, and changing it needs no code:
+
+| Part | Meaning |
+| --- | --- |
+| `sets` | Each tower's three rarities, for its level 1, 2 and 3 |
+| `rarities`, `types`, `titles` | Their names and colors. `types` also have the trail one leaves when it follows him |
+| `eggs` | The three levels. `perFloor`: the hatch points one needs, for each floor of the tower |
+| `ownLevel` | The percent chance that a level 2 or 3 egg hatches one of its own level, and not a lower one he missed |
+| `towerEgg`, `weekEgg`, `incubators` | Names. `times`: how often each weekly word must count |
+| `points` | The table above |
+
+Once players have saved Undermon, keep the ids the same. Anything else about them can change.
+
+**Art:** `assets/eggs/` (48x48) and `assets/incubators/` (64x64) are drawn by `npm run pets -- eggs`, which **overwrites** any hand edits.
 
 ## Settings: `config.json`
 
@@ -115,18 +161,17 @@ Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors 
 
 | Path | What it does |
 | --- | --- |
-| `src/engine/` | Rules, scoring, saved scores, letter comparison. No graphics, unit tested. |
-| `src/challenges/spelling.js` | Supplies and checks questions |
-| `src/challenges/math.js` | The math sibling: fact strings, forms, generators, answer checking, worked strategies |
-| `src/engine/facts.js` | Math fact memory: quick answers, known facts, what's due |
-| `math/*.json` | Math tower floors |
-| `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
-| `typing/*.json` | Typing tower floors and lines |
-| `src/main.js` | The flow of the game, screen by screen. Start reading here. |
-| `src/ui/` | Pixel drawing and sound. `underworld.js` is the walkable cave and tower rooms |
-| `src/engine/towers.js` | Which words a tower floor uses, and which floors are unlocked |
-| `towers/*.json` | Mastery tower floors and words |
-| `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor. |
+| `src/main.js` | Start up: loads the game and opens the title screen. Start reading here |
+| `src/game.js` | Loads the settings, weeks, towers and bosses. New typing and math towers are listed here |
+| `src/screens/` | The menus. `results.js` takes a battle from start to finish: `play()` fights it, saves a win and shows how it went |
+| `src/battle/` | A battle on screen. `fight.js` is the flow, and `spelling.js`, `typing.js` and `math.js` are what differs |
+| `src/challenges/` | The questions and what counts as right, one file per kind of battle. No graphics, unit tested |
+| `src/engine/` | The rules: hearts and stars (`battle.js`), open floors (`towers.js`), fact memory (`facts.js`), pets and eggs (`pets.js`), what is saved (`storage.js`). No graphics, unit tested |
+| `src/world/` | The Underworld. `cave.js` is walking about outside, `room.js` is inside a tower, `map.js` is the layout, `follower.js` is the pet that follows him, and the rest draw things |
+| `src/ui/` | The battle's drawing, sound and small page helpers. A boss file's `motion` and `attack` names are in `boss-art.js` and `attacks.js` |
+| `towers/`, `typing/`, `math/` | Tower floors, with their words, lines or facts |
+| `pets/`, `pets.html` | Undermon: `catalog.json` has the settings, `sets/` the pets of each tower, and the page shows them all. The screens are `src/screens/pets.js`, `pet-page.js` and `hatch-points.js` |
+| `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor |
 | `scripts/` | Local server, audio, art generator, balance simulator |
 
 Other commands: `npm test`, `npm run simulate` (win-rate estimates), `npm run voices` (voice samples).

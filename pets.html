@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Every Underspell pet (test page)</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+<style>
+  @font-face { font-family: VT323; src: url(assets/fonts/vt323.woff2) format('woff2'); }
+  body { margin: 0 auto; max-width: 1180px; padding: 32px 20px 96px; background: #000; color: #eee; font: 17px/1.5 system-ui, sans-serif; }
+  h1, h2, h3, .pixel, nav { font-family: VT323, monospace; font-weight: normal; font-variant-ligatures: none; }
+  h1 { font-size: 56px; line-height: 1; margin: 0 0 8px; }
+  h2 { font-size: 34px; margin: 40px 0 0; }
+  h3 { font-size: 30px; line-height: 1; margin: 8px 0 0; }
+  p { margin: 0 0 10px; max-width: 72ch; }
+  code, a { color: #ffe14a; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 24px; }
+  img { image-rendering: pixelated; display: block; }
+  .dim { color: #aaa; }
+  .set { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+  .pet { border: 3px solid var(--rank); padding: 10px; text-align: center; }
+  .pet.placeholder { border-style: dashed; }
+  .pet p { margin: 4px 0 0; font-size: 15px; line-height: 1.3; }
+  .pet .pixel { font-size: 20px; line-height: 1.1; }
+  .big { width: 144px; height: 144px; margin: 0 auto; position: relative; }
+  .big img { width: 144px; height: 144px; position: absolute; }
+  .big img + img, .pet:hover .big img { opacity: 0; }
+  .pet:hover .big img + img { opacity: 1; }
+  /* The cave is drawn at 2x, and tower rooms at 4x. */
+  .walks { display: flex; justify-content: center; align-items: end; gap: 18px; height: 64px; background: #3a3450; margin-top: 8px; }
+  .walk { --size: 32px; width: var(--size); height: var(--size); background: 0 0 / calc(var(--size) * 2) var(--size); image-rendering: pixelated; animation: walk .4s steps(2) infinite; }
+  .walk.large { --size: 64px; }
+  .walk.left { transform: scaleX(-1); }
+  @keyframes walk { to { background-position-x: calc(var(--size) * -2); } }
+</style>
+</head>
+<body>
+<h1>EVERY PET</h1>
+<p>A test page: the game doesn't link to it. Point at a pet to make it happy. A dashed border means it is still a placeholder. How to add or draw one is in <code>pets/README.md</code>.</p>
+<nav></nav>
+<main></main>
+
+<script type="module">
+  import { loadCatalog } from './src/game.js';
+  import { $, escapeHtml } from './src/ui/dom.js';
+
+  // pets.html?set=g3 shows only that set.
+  const catalog = await loadCatalog(), only = new URLSearchParams(location.search).get('set');
+  const chip = ({ name, colors }) => `<span style="color:${colors[0]}">${escapeHtml(name)}</span>`;
+  const picture = (pet, name) => `assets/pets/${pet.id}/${name}.png`;
+  const walk = (pet, cls) => `<div class="walk ${cls}" style="background-image:url(${picture(pet, 'walk')})"></div>`;
+  const card = (pet) => `<div class="pet ${pet.placeholder ? 'placeholder' : ''}" style="--rank:${pet.rank.color}">
+      <div class="big"><img alt="" src="${picture(pet, 'idle')}"><img alt="" src="${picture(pet, 'happy')}"></div>
+      <div class="walks">${walk(pet, 'left')}${walk(pet, '')}${walk(pet, 'large')}</div>
+      <h3>${escapeHtml(pet.name)}</h3>
+      <div class="pixel" style="color:${pet.rank.color}">${escapeHtml(pet.rank.name)}</div>
+      <div class="pixel">${pet.types.map(chip).join(' + ')}</div>
+      <p>${escapeHtml(pet.about)}</p><p class="dim">${pet.id}${pet.moves ? `, moves: ${pet.moves}` : ''}</p></div>`;
+  $('nav').innerHTML = [['', 'ALL'], ...catalog.sets.map(({ id }) => [`?set=${id}`, id])].map(([href, label]) => `<a href="pets.html${href}">${label}</a>`).join('');
+  $('main').innerHTML = catalog.sets.filter((s) => !only || s.id === only)
+    .map((s) => `<h2>${s.id}  <span class="dim">${s.pets.filter((p) => !p.placeholder).length} of ${s.pets.length} drawn</span></h2><div class="set">${s.pets.map(card).join('')}</div>`).join('');
+</script>
+</body>
+</html>

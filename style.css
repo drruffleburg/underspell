@@ -63,17 +63,19 @@ button { background: #000; cursor: pointer; }
 #screen .sub { position: absolute; top: 172px; width: 100%; color: var(--dim); }
 #screen .menu { position: absolute; bottom: 34px; width: 100%; display: flex; justify-content: center; gap: 32px; }
 #screen .menu.tall { flex-direction: column; align-items: center; gap: 6px; bottom: 60px; font-size: 36px; }
+#screen h1 ~ .menu.tall { bottom: 20px; gap: 0; }
 .menu button { position: relative; border: 0; padding: 4px 30px; outline: none; background: none; }
 .menu button::before { content: '♥'; position: absolute; left: 6px; color: transparent; }
 .menu button:focus { color: var(--yellow); }
 .menu button:focus::before { color: var(--red); }
 
 .results h2 { margin: 30px 0 0; font-size: 60px; font-weight: normal; letter-spacing: 2px; }
-.results .stars { font-size: 62px; line-height: 58px; color: var(--yellow); letter-spacing: 10px; }
-.results .stars span { color: #3a3a44; }
+.results .stars { font-size: 62px; line-height: 58px; letter-spacing: 10px; }
 .results p { margin: 8px 48px; line-height: 28px; }
 .results .practice { margin-top: 16px; color: var(--green); font-size: 32px; line-height: 32px; }
 .dim { color: var(--dim); }
+.stars { color: var(--yellow); }
+.stars span { color: #3a3a44; } /* the ones not won */
 
 .scores { padding: 24px 40px; }
 .scores h2 { margin: 0 0 10px; font-size: 48px; font-weight: normal; }
@@ -82,9 +84,9 @@ button { background: #000; cursor: pointer; }
 .scores th { position: sticky; top: 0; background: #000; color: var(--dim); font-weight: normal; }
 .scores td, .scores th { padding: 5px 8px 5px 0; vertical-align: top; text-align: left; }
 .scores td:not(:last-child), .scores th { white-space: nowrap; }
-.scores .stars { color: var(--yellow); }
 
-#mute { position: absolute; right: 12px; top: 10px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
+#mute, #music { position: absolute; right: 12px; top: 10px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
+#music { top: 30px; }
 .fly { position: absolute; font-size: 48px; color: var(--yellow); pointer-events: none; text-shadow: 2px 2px 0 #000; }
 
 /* Floor lesson card, shown at the start of a tower battle (reuses the #miss box) */
@@ -94,7 +96,6 @@ button { background: #000; cursor: pointer; }
 /* Mastery towers */
 .towers h2, .tower h2 { margin: 26px 0 4px; font-size: 52px; font-weight: normal; }
 .towers p { margin: 6px 40px; line-height: 28px; }
-.towers .more { margin-top: 24px; font-size: 22px; }
 .tower { position: absolute; inset: 0; text-align: left; padding: 0 32px; }
 .tower h2 { margin-top: 14px; font-size: 44px; }
 .tower > .dim { margin: 0; font-size: 22px; }
@@ -102,8 +103,7 @@ button { background: #000; cursor: pointer; }
 .floors button { display: flex; align-items: baseline; gap: 10px; flex: none; border: 0; padding: 3px 8px; text-align: left; font-size: 24px; outline: none; }
 .floors button .num { width: 28px; text-align: right; color: var(--dim); }
 .floors button .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.floors button .stars { color: var(--yellow); font-size: 20px; letter-spacing: 1px; }
-.floors button .stars span { color: #3a3a44; }
+.floors button .stars { font-size: 20px; letter-spacing: 1px; }
 .floors button:focus { background: #222232; color: var(--yellow); }
 .floors button:disabled { color: #4a4a58; cursor: default; }
 .floor-info { position: absolute; left: 396px; top: 92px; width: 220px; height: 318px; text-align: center; }
@@ -114,7 +114,7 @@ button { background: #000; cursor: pointer; }
 .floor-info .boss { font-size: 26px; }
 .floor-info .skill { color: var(--yellow); font-size: 22px; }
 .floor-info .tip { color: var(--dim); font-size: 19px; line-height: 20px; }
-.tower .menu { position: absolute; bottom: 14px; left: 0; width: 100%; display: flex; justify-content: center; }
+.tower .menu { left: 0; }
 .results .unlocked { color: var(--green); font-size: 30px; }
 
 /* Weekly words: a grid of weeks */
@@ -125,13 +125,11 @@ button { background: #000; cursor: pointer; }
 .week-grid button { display: flex; flex-direction: column; align-items: center; border: 3px solid #3a3a44; padding: 1px 0 2px; outline: none; background: none; line-height: 1; }
 .week-grid .label { font-size: 14px; color: var(--dim); }
 .week-grid .num { font-size: 32px; }
-.week-grid .stars { height: 16px; font-size: 16px; color: var(--yellow); letter-spacing: 1px; }
-.week-grid .stars span { color: #3a3a44; }
+.week-grid .stars { height: 16px; font-size: 16px; letter-spacing: 1px; }
 .week-grid .now { border-color: var(--yellow); }
-.week-grid .now .stars { color: var(--yellow); }
 .week-grid button:focus { background: #222232; color: var(--yellow); border-color: #fff; }
 .week-info { position: absolute; bottom: 52px; width: 100%; margin: 0; font-size: 22px; color: var(--yellow); }
-#screen .weeks .menu { position: absolute; bottom: 8px; left: 0; width: 100%; display: flex; justify-content: center; }
+#screen .weeks .menu { bottom: 8px; }
 
 /* Typing battles: the line to type and the hint keyboard take the dialogue's place */
 #battle.typing #dialogue { top: 250px; height: 70px; padding: 6px 16px; }
@@ -142,7 +140,6 @@ button { background: #000; cursor: pointer; }
 #type-text .ok { color: #fff; }
 #type-text .slip { color: var(--red); }
 #type-text .at { color: var(--yellow); box-shadow: inset 0 -3px 0 var(--yellow); }
-#type-text .at.space { box-shadow: inset 0 -3px 0 var(--yellow); }
 #type-text .at.bad { color: #000; background: var(--red); box-shadow: none; }
 #typeline.shake { animation: shake .2s steps(4); }
 #type-note { position: absolute; right: 8px; bottom: 1px; font-size: 18px; color: var(--dim); }
@@ -170,11 +167,8 @@ button { background: #000; cursor: pointer; }
 #type-text .enter { font-size: .7em; margin: 0 .4em 0 .15em; }
 #finger { position: absolute; right: 0; bottom: 0; width: 150px; text-align: right; color: var(--yellow); font-size: 22px; }
 
-#music { position: absolute; right: 12px; top: 30px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
-#hud .typing-stat { color: var(--dim); font-size: 22px; }
 
 /* Results of a typing battle */
-.results .typing-line { color: #fff; }
 .results .best { display: inline-block; margin-top: 4px; padding: 0 10px; color: #000; background: var(--yellow); }
 /* The missed-line box stacks its rows, so a long line or slip list pushes the hint down instead of under it */
 #miss.typing-miss { top: 206px; height: 208px; padding: 10px 20px; display: flex; flex-direction: column; }
@@ -225,7 +219,6 @@ button { background: #000; cursor: pointer; }
 #miss.math-miss .hint { position: static; margin-top: 4px; }
 .results .quick { color: var(--yellow); }
 .tower .due { color: var(--yellow); }
-.tower .menu { gap: 18px; }
 .tower .menu button { font-size: 24px; padding: 4px 22px; }
 
 /* The fact chart */
@@ -253,8 +246,7 @@ button { background: #000; cursor: pointer; }
 .world .prompt p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .world .prompt b { font-weight: normal; color: var(--yellow); }
 .world .prompt .key { position: absolute; right: 12px; color: var(--yellow); background: #000; padding-left: 10px; }
-.world .gold, .world .st { color: var(--yellow); }
-.world .st.off { color: #3a3a44; }
+.world .gold { color: var(--yellow); }
 .world .place { position: absolute; left: 0; right: 0; top: 16px; text-align: center; opacity: 0; pointer-events: none; text-shadow: 3px 3px 0 #000; }
 .world .place b { display: block; font-weight: normal; font-size: 40px; color: var(--yellow); letter-spacing: 2px; }
 .world .place span { font-size: 22px; color: #fff; }
@@ -282,3 +274,90 @@ button { background: #000; cursor: pointer; }
 .panel-menu button:focus { color: var(--yellow); }
 .panel-menu button:focus::before { color: var(--red); }
 .world .panel .lift-title { font-size: 30px; margin-bottom: 2px; }
+
+/* Undermon: the incubators, the collections, one pet's page and hatching (src/screens/pets.js and pet-page.js) */
+.pets { position: absolute; inset: 0; }
+.pets h2 { margin: 12px 0 0; font-size: 44px; font-weight: normal; }
+.pets p { margin: 0; font-size: 24px; line-height: 26px; }
+.pets > .dim { font-size: 22px; line-height: 24px; }
+.pets img { display: block; image-rendering: pixelated; }
+.gold { color: var(--yellow); }
+.pets .cards { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.pets .card { position: relative; border: 3px solid #3a3a44; padding: 0; outline: none; background: none; font-size: 20px; line-height: 20px; }
+.pets .card.ready { border-color: var(--green); color: var(--green); }
+.pets .card.warm { border-color: #ff9a3c; }
+.pets .card:focus { background: #222232; border-color: #fff; }
+.pets .card.nudge { animation: shake .25s steps(4); }
+.pets .about { position: absolute; left: 24px; right: 24px; }
+#screen .pets .menu, #screen .hatching ~ .menu, #screen .pet-page ~ .menu { bottom: 10px; left: 0; }
+
+/* An incubator is drawn 64 wide, times --px. Its egg is behind the glass, and its gauge fills the dark slot. */
+.incubator { position: relative; display: block; flex: none; width: calc(64 * var(--px)); height: calc(64 * var(--px)); }
+.incubator img { position: absolute; left: 0; top: 0; width: 100%; }
+.incubator img:first-child:not(:last-of-type) { left: calc(8 * var(--px)); top: calc(4 * var(--px)); width: calc(48 * var(--px)); }
+.incubator i { position: absolute; left: calc(12 * var(--px)); top: calc(53 * var(--px)); width: calc(40 * var(--px) * var(--fill)); height: calc(5 * var(--px)); background: var(--yellow); }
+.ready .incubator i { background: var(--green); }
+.ready .incubator img:first-child:not(:last-of-type), .grid .ready img, .hatching .shaking { animation: egg-shake .5s steps(4) infinite; }
+
+.incubators .card { display: flex; align-items: center; gap: 5px; width: 150px; height: 97px; padding-left: 3px; text-align: left; }
+.incubators .cards { gap: 6px; margin-top: 6px; }
+.incubators .what { display: flex; flex-direction: column; gap: 2px; min-width: 0; color: var(--dim); }
+.incubators .what b { font-weight: normal; color: #fff; font-size: 17px; line-height: 17px; }
+.incubators .card:focus b { color: var(--yellow); }
+.incubators .ready .what { color: var(--green); }
+.incubators .follow > img { width: 64px; height: 64px; flex: none; }
+.incubators .about { top: 402px; }
+
+.tower-pets .machine { position: absolute; left: 14px; top: 94px; margin: 0; }
+.tower-pets .machine .card { width: 134px; height: 194px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 24px; }
+.tower-pets .grid { position: absolute; left: 156px; top: 94px; width: 472px; margin: 0; display: grid; grid-template-columns: repeat(5, 90px); gap: 6px; max-height: 194px; overflow-y: auto; scrollbar-width: none; }
+.tower-pets .grid .card { height: 94px; }
+.tower-pets .grid img { width: 80px; height: 80px; margin: 0 auto; }
+.tower-pets .about { top: 318px; }
+.card .rank { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+.card.unmet img { filter: brightness(0) invert(.22); }
+.card.unmet .rank { opacity: .45; }
+
+.pick-egg .card { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 188px; padding: 8px 0; }
+.pick-egg .cards { margin-top: 16px; }
+.pick-egg .card img { width: 96px; height: 96px; }
+.pick-egg .card.no img { opacity: .4; }
+.pick-egg .card:focus span:not(.dim) { color: var(--yellow); }
+.pick-egg .about { top: 276px; }
+.pets .odds { display: grid; grid-template-columns: auto 170px 44px auto; justify-content: center; align-items: center; gap: 4px 12px; margin-top: 10px; font-size: 22px; line-height: 22px; text-align: left; }
+.pets .odds i { height: 10px; background: #222232; }
+.pets .odds b { display: block; height: 100%; }
+
+.week-pets .grid { display: grid; grid-template-columns: repeat(9, 62px); gap: 6px; }
+.week-pets .card { height: 66px; }
+.week-pets .card img { width: 48px; height: 48px; margin: 0 auto; }
+.week-pets .card.now { border-color: var(--yellow); }
+.week-pets .card.now:focus { border-color: #fff; }
+.week-pets .gauge { position: absolute; left: 4px; right: 4px; bottom: 5px; height: 5px; background: #222232; }
+.week-pets .gauge b { display: block; height: 100%; background: var(--yellow); }
+.week-pets .about { top: 384px; }
+
+.pet-page .big { position: absolute; left: 36px; top: 96px; width: 240px; height: 240px; cursor: pointer; }
+.pet-page .big img { width: 240px; height: 240px; animation: pet-bob 1.6s steps(2) infinite; }
+.pet-page .facts { position: absolute; left: 306px; top: 112px; width: 310px; text-align: left; }
+.pet-page .facts p { margin-bottom: 8px; font-size: 26px; }
+.pet-page .facts .line { margin: 16px 0; }
+.pet-page .name-it { position: absolute; left: 0; right: 0; bottom: 14px; }
+.pet-page .name-it label { font-size: 30px; }
+.pet-page .name-it input { position: static; width: 250px; height: 46px; padding: 0 12px; font-size: 32px; outline: none; user-select: text; }
+.pet-page .name-it input:focus { border-color: var(--yellow); }
+
+.hatching .big { height: 240px; margin-top: 12px; }
+.hatching .big img { width: 240px; height: 240px; margin: 0 auto; }
+.hatching h2 { margin: 0; font-size: 52px; line-height: 46px; }
+.hatching .rarity { font-size: 28px; line-height: 32px; }
+.hatching .pop img { animation: pet-pop .4s steps(6); }
+
+.floor-info .pay { margin-top: 4px; color: var(--green); font-size: 20px; }
+.results .egg-line { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px 20px 0; font-size: 26px; }
+.results .egg-line > img { width: 48px; height: 48px; margin: -10px 0; image-rendering: pixelated; }
+.results .egg-parts { margin: 0 20px 10px; font-size: 20px; line-height: 22px; }
+@keyframes egg-shake { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes pet-bob { 50% { transform: translateY(-6px); } }
+@keyframes pet-pop { 0% { transform: scale(.2); } 70% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .pets img, .pets .shaking { animation: none !important; } }

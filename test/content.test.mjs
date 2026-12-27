@@ -1,36 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { bosses, names, read, readAll, root } from './files.mjs';
+import { TOWER_FILES } from '../src/game.js';
+import { ATTACKS } from '../src/ui/attacks.js';
+import { FACES, MOTIONS } from '../src/ui/boss-art.js';
 
 // The dialogue box holds two lines of about 47 characters.
 const FITS = 92;
-const bosses = readdirSync(new URL('../bosses/', import.meta.url)).filter((f) => f.endsWith('.json'));
 
 test('every boss line fits in the dialogue box', () => {
   const tooLong = [];
-  for (const file of bosses) {
-    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
-    for (const line of Object.values(boss.lines).flat()) if (line.length > FITS) tooLong.push(`${file}: (${line.length}) ${line}`);
+  for (const id of bosses) {
+    const boss = read(`bosses/${id}.json`);
+    for (const line of Object.values(boss.lines).flat()) if (line.length > FITS) tooLong.push(`${id}: (${line.length}) ${line}`);
   }
   assert.deepEqual(tooLong, []);
 });
 
 test('every boss has the lines and art the game uses', () => {
-  for (const file of bosses) {
-    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
-    for (const kind of ['intro', 'again', 'hit', 'comeback', 'miss', 'half', 'last', 'win', 'rest', 'flee']) assert.ok(boss.lines[kind], `${file} needs "${kind}" lines`);
-    const id = file.replace('.json', '');
-    for (const image of [...boss.layers.map((l) => l.image).filter((n) => n !== 'face'), 'idle', 'smug', 'hurt', 'beaten']) {
-      assert.ok(readdirSync(new URL(`../assets/bosses/${id}/`, import.meta.url)).includes(`${image}.png`), `${id}/${image}.png`);
+  for (const id of bosses) {
+    const boss = read(`bosses/${id}.json`);
+    for (const kind of ['intro', 'again', 'hit', 'comeback', 'miss', 'half', 'last', 'win', 'rest', 'flee']) assert.ok(boss.lines[kind], `${id} needs "${kind}" lines`);
+    for (const image of [...boss.layers.map((l) => l.image).filter((n) => n !== 'face'), ...FACES]) {
+      assert.ok(existsSync(new URL(`assets/bosses/${id}/${image}.png`, root)), `${id}/${image}.png`);
     }
   }
 });
 
 test('every tower floor has a boss that exists, and sentences fit on screen', () => {
-  for (const file of readdirSync(new URL('../towers/', import.meta.url))) {
-    const tower = JSON.parse(readFileSync(new URL(`../towers/${file}`, import.meta.url)));
+  for (const tower of readAll('towers')) {
     for (const floor of tower.floors) {
-      assert.ok(bosses.includes(`${floor.boss}.json`), `${floor.id}: no boss called ${floor.boss}`);
+      assert.ok(bosses.includes(floor.boss), `${floor.id}: no boss called ${floor.boss}`);
       for (const line of floor.intro ?? []) assert.ok(line.length <= FITS, `${floor.id} intro too long: ${line}`);
       for (const w of floor.words ?? []) assert.ok(w.length < FITS, `${floor.id}: sentence too long: ${w}`);
     }
@@ -39,11 +40,10 @@ test('every tower floor has a boss that exists, and sentences fit on screen', ()
 
 test('there are enough bosses for a 30-floor tower, each using an attack and motions the game knows', () => {
   assert.ok(bosses.length >= 30, `only ${bosses.length} bosses`);
-  const scene = readFileSync(new URL('../src/ui/scene.js', import.meta.url), 'utf8');
-  for (const file of bosses) {
-    const boss = JSON.parse(readFileSync(new URL(`../bosses/${file}`, import.meta.url)));
-    assert.ok(['dust', 'ink', 'pen'].includes(boss.attack) || scene.includes(`boss.attack === '${boss.attack}'`), `${file}: unknown attack ${boss.attack}`);
-    for (const { motion } of boss.layers) assert.ok(motion === 'still' || scene.includes(`layer.motion === '${motion}'`), `${file}: unknown motion ${motion}`);
+  for (const id of bosses) {
+    const boss = read(`bosses/${id}.json`);
+    assert.ok(ATTACKS[boss.attack], `${id}: unknown attack ${boss.attack}`);
+    for (const { motion } of boss.layers) assert.ok(MOTIONS[motion], `${id}: unknown motion ${motion}`);
   }
 });
 
@@ -54,9 +54,13 @@ test('every weekly list has words, a boss that exists, and sentences that fit on
   for (const id of ids) {
     const { week, boss, words } = readList(id); // also checks no sentence gives away another word
     assert.ok(Number.isInteger(week), id);
-    assert.ok(bosses.includes(`${boss}.json`), `${id}: no boss called ${boss}`);
+    assert.ok(bosses.includes(boss), `${id}: no boss called ${boss}`);
     for (const w of words) assert.ok(`* "${w.sentence}"`.length < FITS, `${id}: sentence too long: ${w.sentence}`);
   }
-  const config = JSON.parse(readFileSync(new URL('../config.json', import.meta.url)));
+  const config = read('config.json');
   assert.ok(ids.includes(`week-${config.currentWeek}`), `config.json currentWeek ${config.currentWeek} has no list`);
+});
+
+test('every typing and math tower file is listed in the game', () => {
+  for (const [dir, listed] of Object.entries(TOWER_FILES)) assert.deepEqual(names(dir).sort(), [...listed].sort(), `${dir}/ and TOWER_FILES in src/game.js`);
 });

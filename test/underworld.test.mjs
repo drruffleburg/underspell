@@ -1,16 +1,25 @@
-// The Underworld gives every tower its own spot in the cave (src/ui/underworld.js SPOTS).
-import { test } from 'node:test';
+// The Underworld's cave: src/world/map.js.
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readAll } from './files.mjs';
+import { buildMap, ENTRANCE, SPOTS, tileKey, tileOf, walkFrom } from '../src/world/map.js';
 
-const source = readFileSync(new URL('../src/ui/underworld.js', import.meta.url), 'utf8');
-const spots = source.slice(source.indexOf('const SPOTS = {'), source.indexOf('};', source.indexOf('const SPOTS = {')));
+const towers = [...readAll('towers').map((t) => ({ ...t, kind: 'spelling' })), ...readAll('typing'), ...readAll('math')];
 
 test('every tower has a spot in the Underworld', () => {
-  for (const dir of ['towers', 'typing', 'math']) {
-    for (const file of readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json'))) {
-      const { id } = JSON.parse(readFileSync(new URL(`../${dir}/${file}`, import.meta.url), 'utf8'));
-      assert.ok(spots.includes(`${id}:`) || spots.includes(`'${id}':`), `${dir}/${file}: tower ${id} has no spot in SPOTS (it would take a spare spot)`);
-    }
+  for (const { id } of towers) assert.ok(SPOTS[id], `tower ${id} has no spot in SPOTS (it would take a spare spot)`);
+});
+
+test('every door can be walked to, with today\'s towers and with new ones in the spare spots', () => {
+  const more = ['spelling', 'typing', 'math'].map((kind) => ({ id: `new-${kind}`, kind }));
+  for (const list of [towers, [...towers, ...more]]) {
+    const map = buildMap(list);
+    assert.equal(map.objects.filter((o) => o.kind === 'tower').length, list.length);
+    const walked = walkFrom(tileOf(ENTRANCE), map.solid);
+    for (const { door, tower } of map.objects.filter((o) => o.door)) assert.ok(walked.has(tileKey(tileOf(door))), `${tower?.id ?? 'the weekly board'} is cut off`);
   }
+});
+
+test('the cave is laid out the same way every time', () => {
+  assert.deepEqual(buildMap(towers).objects, buildMap(towers).objects);
 });

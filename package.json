@@ -9,6 +9,7 @@
     "audio": "node scripts/make-audio.mjs",
     "voices": "node scripts/make-voice-samples.mjs",
     "sprites": "node scripts/make-sprites.mjs",
+    "pets": "node scripts/make-pets.mjs",
     "simulate": "node scripts/simulate.mjs",
     "test": "node --test test/*.test.mjs"
   }

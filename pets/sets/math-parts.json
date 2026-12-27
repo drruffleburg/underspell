@@ -1,0 +1,15 @@
+{
+  "theme": "They come apart and go back together, and the shares in their lines are true",
+  "pets": [
+    { "id": "math-parts-01", "name": "PIZZARD", "level": 1, "types": ["fire"], "about": "One eighth lizard. Seven eighths pizza." },
+    { "id": "math-parts-02", "name": "JIGGLESAW", "level": 1, "types": ["storm"], "moves": "hop", "about": "Always the last piece. Check under the couch." },
+    { "id": "math-parts-03", "name": "HALF MOON", "level": 1, "types": ["shadow"], "moves": "float", "about": "Half here. The other half is asleep." },
+    { "id": "math-parts-04", "name": "FROGMENT", "level": 2, "types": ["water"], "moves": "hop", "about": "Falls apart laughing. Every time." },
+    { "id": "math-parts-05", "name": "TIPPYBERG", "level": 2, "types": ["ice", "water"], "about": "One tenth on top. Nine tenths surprise." },
+    { "id": "math-parts-06", "name": "MAGPIE", "level": 2, "types": ["light"], "about": "Ate one sixth of her own house." },
+    { "id": "math-parts-07", "name": "REMAINDEER", "level": 3, "types": ["ice", "leaf"], "about": "25 shared by 8 sleds. He was the one left over." },
+    { "id": "math-parts-08", "name": "BABUSHKAT", "level": 3, "types": ["stone", "fire"], "moves": "hop", "about": "Open her up. There is always a smaller cat." },
+    { "id": "math-parts-09", "name": "GLASSOWARY", "level": 3, "types": ["light", "fire"], "about": "Broke once. Came back together prettier." },
+    { "id": "math-parts-10", "name": "WHOLEPHANT", "level": "tower", "types": ["stone", "storm"], "about": "All the parts, put together." }
+  ]
+}

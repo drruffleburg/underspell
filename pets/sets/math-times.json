@@ -1,0 +1,15 @@
+{
+  "theme": "They come in rows and groups, and the sums in their lines are true",
+  "pets": [
+    { "id": "math-times-01", "name": "CRISSCROSS", "level": 1, "types": ["light"], "about": "Tip him over and he's a plus." },
+    { "id": "math-times-02", "name": "PODNERS", "level": 1, "types": ["leaf"], "moves": "hop", "about": "Three peas. One pod. Zero elbow room." },
+    { "id": "math-times-03", "name": "SQUARECROW", "level": 1, "types": ["stone"], "moves": "hop", "about": "As wide as he is tall." },
+    { "id": "math-times-04", "name": "CANDELZEBRA", "level": 2, "types": ["fire"], "about": "Three candles, twice. Six, if nobody sneezes." },
+    { "id": "math-times-05", "name": "CERBERUFF", "level": 2, "types": ["shadow", "storm"], "about": "Three heads, two ears each. Six ear scratches, please." },
+    { "id": "math-times-06", "name": "MOOTIPLY", "level": 2, "types": ["shadow", "light"], "about": "Jumped over the moon. Six times." },
+    { "id": "math-times-07", "name": "SCHOOLFISH", "level": 3, "types": ["water", "storm"], "moves": "float", "about": "Three rows of four. One very big idea." },
+    { "id": "math-times-08", "name": "MULTIMAMMOTH", "level": 3, "types": ["ice", "light"], "about": "There is a smaller one on his back. And on hers." },
+    { "id": "math-times-09", "name": "FRACTALON", "level": 3, "types": ["light", "storm"], "about": "Every feather is made of smaller feathers." },
+    { "id": "math-times-10", "name": "HUNDRAGON", "level": "tower", "types": ["leaf", "ice"], "about": "One hundred scales. Ten rows of ten. Go on, count." }
+  ]
+}

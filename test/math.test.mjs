@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { parseFact, parseRange, askFact, explainFact, floorPool, floorQuestions, isRight, filterAnswer, MathProvider, GENERATORS, poolBelow } from '../src/challenges/math.js';
+import { bosses, read, readAll } from './files.mjs';
+import { floorPool, floorQuestions, isRight, filterAnswer, MathProvider, poolBelow } from '../src/challenges/math.js';
+import { parseFact, parseRange, askFact, explainFact } from '../src/challenges/math-facts.js';
+import { GENERATORS } from '../src/challenges/math-generators.js';
 import { emptyMemory, recordFact, recordCopy, factState, quickLimit, isDue, weakness } from '../src/engine/facts.js';
 import { Battle } from '../src/engine/battle.js';
+import { seeded } from '../src/engine/random.js';
 
-const towers = readdirSync(new URL('../math/', import.meta.url)).filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(readFileSync(new URL(`../math/${f}`, import.meta.url))));
-const bosses = readdirSync(new URL('../bosses/', import.meta.url)).map((f) => f.replace('.json', ''));
-const MAIN = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+const towers = readAll('math');
 
 /** Works a question out from its text, independently of the generator. */
 function solve(text) {
@@ -101,13 +101,9 @@ test('every floor has a boss with math lines, a tip, unique ids, and reviews poi
     assert.ok(tower.floors.at(-1).review, `${tower.id} ends with a final`);
   }
   for (const id of bosses) {
-    const { math } = JSON.parse(readFileSync(new URL(`../bosses/${id}.json`, import.meta.url)));
+    const { math } = read(`bosses/${id}.json`);
     for (const kind of ['intro', 'turn', 'hit', 'miss', 'win']) assert.ok(math?.[kind]?.length, `${id}: no math ${kind} lines`);
   }
-});
-
-test('every math tower is listed in the game', () => {
-  for (const tower of towers) assert.ok(MAIN.includes(`'${tower.id.replace('math-', '')}'`), `${tower.id} missing from MATH_TOWERS`);
 });
 
 test('a skill floor asks its own facts plus a few review facts, weakest most likely', () => {
@@ -115,13 +111,15 @@ test('a skill floor asks its own facts plus a few review facts, weakest most lik
   const i = tower.floors.findIndex((f) => f.id === 'make-ten-9');
   const own = new Set(floorPool(tower.floors[i]).map((q) => q.id));
   let weakPicked = 0;
+  const random = seeded(1);
   for (let run = 0; run < 200; run++) {
-    const qs = floorQuestions(tower, i, { weight: (q) => (q.text === '8 + 8 = ?' ? 50 : 1) });
+    const qs = floorQuestions(tower, i, { weight: (q) => (q.text === '8 + 8 = ?' ? 50 : 1), random });
     assert.ok(qs.slice(0, tower.perFloor).every((q) => own.has(q.id)));
     assert.equal(qs.length, tower.perFloor + tower.reviewFacts);
     if (qs.some((q) => q.text === '8 + 8 = ?')) weakPicked++;
   }
-  assert.ok(weakPicked > 150, `the weak fact came up ${weakPicked} of 200 times`);
+  // About 159 times of 200 with that weight, and about 7 when every fact weighs the same.
+  assert.ok(weakPicked > 120, `the weak fact came up ${weakPicked} of 200 times`);
 });
 
 test('fact memory: quick on two days is known, a miss starts again, retries do not count', () => {

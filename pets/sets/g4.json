@@ -1,0 +1,15 @@
+{
+  "theme": "Creatures named with real Greek and Latin roots",
+  "pets": [
+    { "id": "g4-01", "name": "RADIX", "level": 1, "types": ["leaf"], "about": "His name means root. He had no say in it." },
+    { "id": "g4-02", "name": "TERRAPUP", "level": 1, "types": ["stone"], "about": "Terra means earth. Pup means pup." },
+    { "id": "g4-03", "name": "PYROOSTER", "level": 1, "types": ["fire"], "about": "Pyro means fire. He also does toast." },
+    { "id": "g4-04", "name": "AEROWEENIE", "level": 2, "types": ["storm"], "moves": "float", "about": "Aero means air. He means well." },
+    { "id": "g4-05", "name": "SUBMARLIN", "level": 2, "types": ["shadow", "water"], "moves": "float", "about": "Sub means under. He never comes up." },
+    { "id": "g4-06", "name": "HYDROPOTAMUS", "level": 2, "types": ["water"], "about": "Hydro is water. Potamus is river. Bring a towel." },
+    { "id": "g4-07", "name": "CRYOPTERYX", "level": 3, "types": ["ice", "shadow"], "moves": "hop", "about": "Cryo is ice. Pteryx is wing. Brr is brr." },
+    { "id": "g4-08", "name": "PHOTOSPHINX", "level": 3, "types": ["light", "leaf"], "about": "Photo means light. She has it for lunch." },
+    { "id": "g4-09", "name": "ARBOROS", "level": 3, "types": ["leaf", "shadow"], "about": "Arbor is tree. His tail tastes like one." },
+    { "id": "g4-10", "name": "OMNIGRYPH", "level": "tower", "types": ["stone", "light"], "moves": "float", "about": "Omni means all. He is a bit of everything." }
+  ]
+}

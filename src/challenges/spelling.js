@@ -1,11 +1,9 @@
-// A "challenge provider": the battle engine asks it for questions and hands
-// back answers. Math and typing can be added later as siblings of this file
-// with the same five methods, without touching the battle engine.
+// Spelling: supplies the words for a battle and checks how they were spelled.
+import { QuestionQueue } from './queue.js';
+import { shuffle } from '../engine/random.js';
+import { reviewedFloors } from '../engine/towers.js';
 
-/**
- * @typedef {{ id: string, prompt: { audio?: string, sentenceAudio?: string, text?: string }, expected: string }} Challenge
- * @typedef {{ correct: boolean, expected: string, given: string }} Result
- */
+/** @typedef {{ word: string, sentence?: string, audio?: string, sentenceAudio?: string }} Word */
 
 export function normalize(text) {
   return text.normalize('NFC').replace(/[‘’]/g, "'").trim().toLowerCase();
@@ -31,57 +29,46 @@ export function blankOut(sentence, word) {
   return sentence.replace(new RegExp(`(?<![\\w'])${escapeRegExp(word)}(?![\\w'])`, 'gi'), BLANK);
 }
 
-export function shuffle(items, random = Math.random) {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+// ------------------------------------------------------------- floors
+/** Two words clash if either one's sentence would show the other on screen. */
+const clash = (a, b) => a.word === b.word || (a.sentence && mentions(a.sentence, b.word)) || (b.sentence && mentions(b.sentence, a.word));
+
+/** Adds up to n words from the pool to `chosen`, skipping any that clash with what's there. */
+export function pickWords(pool, n, chosen = [], random = Math.random) {
+  const out = [...chosen];
+  for (const candidate of shuffle(pool, random)) {
+    if (out.length - chosen.length >= n) break;
+    if (!out.some((w) => clash(w, candidate))) out.push(candidate);
   }
-  return a;
+  return out;
 }
 
-export class SpellingProvider {
-  /**
-   * @param {{ word: string, sentence?: string, audio?: string, sentenceAudio?: string }[]} words
-   * @param {{ requeueAfter?: [number, number], random?: () => number }} [options]
-   */
-  constructor(words, { requeueAfter = [2, 3], random = Math.random } = {}) {
-    this.random = random;
-    this.requeueAfter = requeueAfter;
-    this.total = words.length;
-    this.mastered = new Set();
-    /** @type {Challenge[]} */
-    this.queue = shuffle(words, random).map((w) => ({
+/**
+ * The words for one battle on a floor.
+ * A skill floor: its own words, plus a few review words from earlier floors, so
+ * old patterns keep coming back. A review floor: a fresh mix from the floors it names.
+ */
+export function floorWords(tower, index, random = Math.random) {
+  const floor = tower.floors[index];
+  const wordsOf = (floors) => floors.flatMap((f) => f.words ?? []);
+  if (floor.words) return pickWords(wordsOf(tower.floors.slice(0, index)), tower.reviewWords ?? 0, floor.words, random);
+  return pickWords(wordsOf(reviewedFloors(tower, index)), floor.count, [], random);
+}
+
+// ------------------------------------------------------------- questions
+export class SpellingProvider extends QuestionQueue {
+  /** @param {Word[]} words */
+  constructor(words, options = {}) {
+    super(shuffle(words, options.random).map((w) => ({
       id: w.word,
       prompt: { audio: w.audio, sentenceAudio: w.sentenceAudio, text: w.sentence },
       expected: w.word,
-    }));
+    })), options);
   }
 
-  /** The next question, or null when every word is mastered. */
-  next() {
-    return this.queue.shift() ?? null;
-  }
-
-  /** @returns {Result} */
-  check(challenge, answer) {
-    const correct = normalize(answer) === normalize(challenge.expected);
-    return { correct, expected: challenge.expected, given: answer.trim() };
-  }
-
-  /** Counts towards defeating the boss. */
-  master(challenge) {
-    this.mastered.add(challenge.id);
-  }
-
-  /** Puts a missed word back a few words later (or last, if few remain). */
-  requeue(challenge) {
-    const [min, max] = this.requeueAfter;
-    const gap = min + Math.floor(this.random() * (max - min + 1));
-    this.queue.splice(Math.min(gap, this.queue.length), 0, challenge);
-  }
-
-  progress() {
-    return { mastered: this.mastered.size, total: this.total };
+  /** @returns {import('./queue.js').Result} */
+  check(question, answer) {
+    const correct = normalize(answer) === normalize(question.expected);
+    return { correct, expected: question.expected, given: answer.trim() };
   }
 }
