@@ -1,6 +1,6 @@
 # Adding and drawing pets
 
-There are 136 pets: 10 for each of the 10 towers, and one for each of the 36 weekly lists. Only the Tower of Beginnings (`k1`) is drawn so far. The rest are placeholders that already work in the game, so pets can be finished in any order, one at a time.
+There are 136 pets: 10 for each of the 10 towers, and one for each of the 36 weekly lists. All of them are drawn. A new one can start as a placeholder (`"placeholder": true`): it gets a stand-in picture and works in the game until it is drawn. Players know them as Undermon, for one or many, so write that wherever they can read it.
 
 To see them all, run `npm start` and open http://localhost:5173/pets.html (`pets.html?set=g3` for one set).
 
@@ -86,3 +86,14 @@ export default {
 ```
 
 `frames` can also be two whole pictures, for a pet that flaps or swims (see NIMBAT). The shapes `p` knows (`ellipse`, `poly`, `line`, `path`, `rect`, `ring`, `shade`, `mirror`, `rows`...) are in `scripts/png.mjs`.
+
+`scripts/pets/draw.mjs` has the parts many pets share, each with a comment on how to use it:
+
+| Helper | What it draws |
+| --- | --- |
+| `ball`, `tube` | A round part with its own light and shadow, and a tail or neck that follows a curve |
+| `over` | A part with a line around it, so a head or an arm stands out from the body |
+| `pair`, `flip` | The same thing on both sides |
+| `flame`, `leaf`, `bolt`, `spark`, `heart`, `star` | Small details |
+| `little` | A walk written without its black line, which it adds |
+| `blank` | An empty picture to draw on first, for a pet that is then cut up or moved |

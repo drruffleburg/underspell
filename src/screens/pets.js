@@ -199,7 +199,7 @@ export function weekPets(leave, focus = thisWeek()) {
       ...shared,
       cls: `${card.cls} ${shared.now}`,
       html: `${petArt(pet)}${state.pets[pet.id] ? '' : `<i class="gauge"><b style="width:${(100 * points) / cost}%"></b></i>`}`,
-      about: state.pets[pet.id] ? card.about.replace('<p>', `<p>${week}  ·  `) : card.about.replace(/<p>.*?<\/p>/, `<p>${week}  ·  ${game.pets.weekEgg.name} ${points} of ${cost} hatch points</p>`),
+      about: state.pets[pet.id] ? `<p>${week}  ·  ${escapeHtml(nameOf(pet, state))}  ·  ${typesHtml(pet)}</p><p class="dim">${escapeHtml(pet.about)}</p>` : card.about.replace(/<p>.*?<\/p>/, `<p>${week}  ·  ${game.pets.weekEgg.name} ${points} of ${cost} hatch points</p>`),
     };
   });
   cardScreen({
