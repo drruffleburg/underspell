@@ -98,38 +98,51 @@ On a math tower's screen:
 
 Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors loop *Number Garden*.
 
-## Pets and eggs
+## Undermon: pets and eggs
 
-PETS on the title screen opens the nest. He takes an egg, bosses that count warm it, and after enough of them it hatches into a pet by chance. Better eggs take more bosses and have better odds.
+Undermon is the name for the pets, for one or many. The code and files just say `pets`. UNDERMON on the title screen shows every tower's incubator and how much of each collection he has found. The same incubator stands in the tower's lobby in the Underworld.
 
-- **The nest** holds his eggs. The one in the nest (orange) gets warmer; Enter on another swaps it in, and neither loses its wins. A ready egg shakes, and Enter hatches it.
-- **PICK AN EGG** shows the exact odds of every egg before he takes one. The basic egg is free, and the others cost coins.
-- **MY PETS** shows every pet there is, with the ones not found yet as shadows.
-- A small egg marks each week and floor whose boss would warm an egg. The results screen says what a win earned, and offers HATCH when an egg is ready.
-- His first win that counts finds him his first egg.
+**In a tower**
 
-Pets are saved per browser. `http://localhost:5173/pets.html` is a test page for trying out odds and rules without fighting real bosses. Nothing there is saved, and the game doesn't link to it.
+- Every tower has its own ten Undermon, its own incubator and its own egg, so spelling, typing and math each move along separately. Nothing earned in one tower helps another.
+- Winning on a floor earns **hatch points** for that tower's egg. With enough points the egg shakes, and he hatches it when he likes.
+- An egg **always hatches one he doesn't have yet**, so luck only decides which. PICK AN EGG shows the chance of each rarity before he takes one.
+- Eggs are free, and come in three levels. The incubator holds level 1 at first, level 2 a third of the way up the tower, and level 3 two thirds of the way up. He can change the egg at any time, but the points in the old one are lost.
+- Finishing the tower gives him a GOLDEN EGG with the tower's champion inside. It is ready at once.
 
-**Everything in `pets/pets.json` is a placeholder**, and changing it needs no code. `npm test` checks that the file still adds up.
+**In the weekly words**, each week has one of its own. A win counts every word he spelled right first try, and the egg is ready once each word has counted 3 times. Any week can be earned at any time.
+
+**A hatched Undermon** can be given a name, and he can pick one to follow him around the Underworld. They don't do anything in battles.
+
+### What a win is worth
+
+| Part | Points |
+| --- | --- |
+| The floor | 10, 15 or 20: the bottom, middle and top third of the tower. A win on the same floor within 3 days halves it each time, so there is little to gain from repeating an easy one. A math REFRESH counts as 10 |
+| New stars | 5 for each star he didn't have on that floor |
+| Old misses fixed | 3 for each word, fact or key he missed before and now got right first try, up to 5 of them |
+| Best speed | 5, in the typing towers |
+
+An egg costs more in a taller tower. The numbers are set so that he has most of a tower's collection by the time he reaches the top, and the rest after going back for stars. A lost battle earns nothing, and neither do TEST OUT and previews. Floors he beat before there were Undermon count towards his first eggs.
+
+### Changing them
+
+Undermon are saved per browser. **Adding or drawing one: see [pets/README.md](pets/README.md).** `http://localhost:5173/pets.html` shows them all; the game doesn't link to it.
+
+The rest is in `pets/catalog.json`, and changing it needs no code:
 
 | Part | Meaning |
 | --- | --- |
-| `rarities` | Lowest to highest, with a `name` and `color`. Eggs and pets use the `id` (`r1`, `r2`...), so a rarity can be renamed in one place |
-| `eggs` | Worst to best. `bosses`: how many to beat. `odds`: the percent chance of each rarity, adding up to 100. `price`: in coins, 0 is free, and leaving it out means the egg can only be given as a prize |
-| `pets` | `rarity` and an `about` line. Pets of the same rarity are equally likely |
-| `coins` | What the money is called, and how much a boss that counts earns: `win`, plus `star` for each star |
-| `rules` | `startAt`: the towers where his level starts. `nearFloors`: how far below his level still counts. `nests`: eggs that warm at once. `maxEggs`: eggs he can hold |
+| `sets` | Each tower's three rarities, for its level 1, 2 and 3 |
+| `rarities`, `types`, `titles` | Their names and colors. `types` also have the trail one leaves when it follows him |
+| `eggs` | The three levels. `perFloor`: the hatch points one needs, for each floor of the tower |
+| `ownLevel` | The percent chance that a level 2 or 3 egg hatches one of its own level, and not a lower one he missed |
+| `towerEgg`, `weekEgg`, `incubators` | Names. `times`: how often each weekly word must count |
+| `points` | The table above |
 
-**Which bosses count** (`bossCredit` in `src/engine/pets.js`), for both eggs and coins:
+Once players have saved Undermon, keep the ids the same. Anything else about them can change.
 
-- This week's words always count, however often he plays them. Any other week counts the first time he beats it.
-- His level in a subject is the first floor he hasn't beaten, starting from the tower in `startAt`. That floor counts, anything harder counts, and so do the `nearFloors` (5) floors just below it, for practice. Easier floors never count, so the K/1st tower is no use for farming.
-- Trying a harder tower early doesn't change what counts in the tower he's climbing. Each typing tower is a climb of its own.
-- A math REFRESH counts like the highest floor beaten in its tower. Losses, TEST OUT and previews never count.
-
-**Art:** `assets/pets/<id>/` has `idle.png` and `happy.png`, `assets/eggs/<id>/` has `whole.png`, `cracked.png` and `hatching.png`, all 48x48. `npm run pets` draws them and **overwrites** any hand edits. `npm run pets -- pip starry` redraws only those.
-
-**Before changing it later:** once players have saved pets, keep the ids in `pets.json` the same (names can still change). `startAt` is one setting for everyone who plays the site, so players of other grades would need a way to pick their own before this goes live.
+**Art:** `assets/eggs/` (48x48) and `assets/incubators/` (64x64) are drawn by `npm run pets -- eggs`, which **overwrites** any hand edits.
 
 ## Settings: `config.json`
 
@@ -154,10 +167,10 @@ Pets are saved per browser. `http://localhost:5173/pets.html` is a test page for
 | `src/battle/` | A battle on screen. `fight.js` is the flow, and `spelling.js`, `typing.js` and `math.js` are what differs |
 | `src/challenges/` | The questions and what counts as right, one file per kind of battle. No graphics, unit tested |
 | `src/engine/` | The rules: hearts and stars (`battle.js`), open floors (`towers.js`), fact memory (`facts.js`), pets and eggs (`pets.js`), what is saved (`storage.js`). No graphics, unit tested |
-| `src/world/` | The Underworld. `cave.js` is walking about outside, `room.js` is inside a tower, `map.js` is the layout, and the rest draw things |
+| `src/world/` | The Underworld. `cave.js` is walking about outside, `room.js` is inside a tower, `map.js` is the layout, `follower.js` is the pet that follows him, and the rest draw things |
 | `src/ui/` | The battle's drawing, sound and small page helpers. A boss file's `motion` and `attack` names are in `boss-art.js` and `attacks.js` |
 | `towers/`, `typing/`, `math/` | Tower floors, with their words, lines or facts |
-| `pets/pets.json`, `pets.html` | Pets and eggs: placeholder data and a test page. The screens are in `src/screens/pets.js` |
+| `pets/`, `pets.html` | Undermon: `catalog.json` has the settings, `sets/` the pets of each tower, and the page shows them all. The screens are `src/screens/pets.js`, `pet-page.js` and `hatch-points.js` |
 | `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor |
 | `scripts/` | Local server, audio, art generator, balance simulator |
 

@@ -1,7 +1,6 @@
 // Everything saved in this browser's local storage. Each key holds a version
 // number, so later versions of the game can upgrade old saves.
 import { emptyMemory } from './facts.js';
-import { emptyPets } from './pets.js';
 
 /** Null when the browser blocks storage: then nothing is saved, and the game still plays. */
 function store() {
@@ -44,9 +43,11 @@ export const saveMet = (met, to) => save('underspell.met', 1, met, to);
 export const loadFacts = (from) => load('underspell.facts', 1, emptyMemory(), from);
 export const saveFacts = (memory, to) => save('underspell.facts', 1, memory, to);
 
-/** Pets, eggs and coins: see src/engine/pets.js. */
-export const loadPets = (from) => load('underspell.pets', 1, emptyPets(), from);
-export const savePets = (pets, to) => save('underspell.pets', 1, pets, to);
+/** Pets, eggs and incubators: see src/engine/pets.js. Null when none were saved yet. */
+export const loadPets = (from) => load('underspell.pets', 2, null, from);
+export const savePets = (pets, to) => save('underspell.pets', 2, pets, to);
+/** The first version's pets and eggs (a few days in December 2026). */
+export const loadOldPets = (from) => load('underspell.pets', 1, null, from);
 
 /** On/off switches ("underspell.muted", "underspell.music") are a bare 1 or 0. */
 export const loadSwitch = (key, fallback, from = store()) => ({ 1: true, 0: false }[read(key, from)] ?? fallback);

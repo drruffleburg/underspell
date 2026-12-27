@@ -2,6 +2,7 @@
 // It is a menu you can walk through. Spelling towers stand in the Whispering
 // Stacks (west), typing towers in the Clackety Caverns (north-east) and math
 // towers in the Counting Garden (south-east). Their insides are in room.js.
+import { newFollower } from './follower.js';
 import { drawShimmer, paintGround } from './ground.js';
 import { areaAt, buildMap, ENTRANCE, MH, MW, TILE, tileKey, tileOf, walkFrom } from './map.js';
 import { drawKid, H, W } from './pixels.js';
@@ -37,9 +38,10 @@ let map = null, ground = null; // made on the first visit, and the same every ti
 
 /**
  * towers: [{ tower, cleared, total }]. at: a tower's id or 'board' to stand
- * outside it, or nothing for the stairs from the surface.
+ * outside it, or nothing for the stairs from the surface. pet: the one that
+ * follows him, or nothing.
  */
-export function openWorld(screen, { towers, at, onTower, onBoard, onLeave }) {
+export function openWorld(screen, { towers, at, pet, onTower, onBoard, onLeave }) {
   map ??= buildMap(towers.map((t) => t.tower));
   ground ??= paintGround(map);
   const objects = map.objects.map((o) => ({ ...o, info: towers.find((t) => t.tower === o.tower) }));
@@ -47,6 +49,7 @@ export function openWorld(screen, { towers, at, onTower, onBoard, onLeave }) {
 
   const from = places.find((o) => (o.kind === 'tower' ? o.tower.id : o.kind) === at);
   const me = { ...newWalker(ENTRANCE.x, 'down'), y: ENTRANCE.y + TILE, ...(from && { x: from.door.x, y: from.door.y + 6 }) };
+  const follower = pet && newFollower(pet, me);
   let route = [], routeEnd = null; // the steps left after a tap, and the place to go into at the end
   let near = null; // the place he stands at
   let entered = false; // he went into one: another screen is on its way
@@ -141,8 +144,10 @@ export function openWorld(screen, { towers, at, onTower, onBoard, onLeave }) {
     const showing = objects.filter((o) => o.x > cam.x - 60 && o.x < cam.x + W + 60 && o.base > cam.y - 10 && o.base < cam.y + H + TALLEST);
     ctx.save();
     ctx.translate(-cam.x, -cam.y);
-    for (const o of [...showing, { kind: 'me', base: me.y }].sort((a, b) => a.base - b.base)) {
+    const walkers = [{ kind: 'me', base: me.y }, ...(follower ? [{ kind: 'pet', base: follower.y }] : [])];
+    for (const o of [...showing, ...walkers].sort((a, b) => a.base - b.base)) {
       if (o.kind === 'me') drawKid(ctx, me.x, me.y, me.dir, me.step);
+      else if (o.kind === 'pet') follower.draw(ctx, t);
       else if (o.kind === 'tower') {
         o.top = drawTower(ctx, o, o.info, t, lights);
         lights.push([o.door.x, o.door.y - 8, o.near ? 26 : 16, '#ffcf6b']);
@@ -172,6 +177,7 @@ export function openWorld(screen, { towers, at, onTower, onBoard, onLeave }) {
 
   function onFrame(ctx, dt, t, held) {
     walk(dt, held);
+    follower?.update(dt);
     near = places.find((o) => Math.hypot(o.door.x - me.x, o.door.y - me.y) < 13) ?? null;
     for (const o of places) o.near = o === near;
     const cam = camera();

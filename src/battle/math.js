@@ -113,6 +113,11 @@ export const math = {
 
   hit: (result) => throwLetters(result.given),
   missed: ({ questions }, summary) => summary.missedWords.map((id) => factLabel(questions, id)),
+  /** By fact, so 9 + 6 missed and 6 + 9 right later is the same fact put right. */
+  tried(battle, { questions }) {
+    const facts = (ids) => questions.filter((q) => ids.has(q.id) && !q.copy).map((q) => q.fact ?? q.id);
+    return { right: facts(battle.firstTry), wrong: facts(battle.missed) };
+  },
 
   miss: (battle, result) => missThenRepair(battle, result, {
     show: (shown, hint) => showSolution(battle.current, shown, hint),

@@ -2,7 +2,7 @@
 // then the elevator, the boss (or the lobby's board), and the way up.
 //
 // `room` is what stays the same while he is in it: { tower, index, floors,
-// floor, boss, lobby, top, open, hasTools }, made in room.js. `now` is this
+// floor, boss, incubator, lobby, top, open, hasTools }, made in room.js. `now` is this
 // moment: { t, near, doors, lights }: what he stands at, how far the elevator
 // is shut (1 to 0), and the lights to add to.
 import { BOOKS, drawHouse, drawNumber, H, rect, W } from './pixels.js';
@@ -12,7 +12,9 @@ import { calm } from '../ui/dom.js';
 
 /** The top of the floor, and where things stand along it. */
 export const FLOOR_Y = 172;
-export const DOWN_X = 30, LIFT_X = 84, BOSS_X = 186, BOARD_X = 186, UP_X = 280;
+export const DOWN_X = 30, LIFT_X = 84, BOSS_X = 186, UP_X = 280;
+/** In the lobby only. */
+export const EGGS_X = 147, BOARD_X = 208;
 
 const LOOKS = {
   spelling: { wall: '#2b2140', brick: '#362a50', trim: '#4a3a6a', floor: ['#5a3c26', '#3f2919'] },
@@ -32,8 +34,10 @@ export function drawRoom(ctx, room, now) {
   if (room.top) drawTheTop(ctx, room, now);
   else drawStairsUp(ctx);
   if (!room.top && !room.open) drawGate(ctx);
-  if (room.lobby) drawBoard(ctx, room, now);
-  else drawBoss(ctx, room, now);
+  if (room.lobby) {
+    drawBoard(ctx, room, now);
+    drawIncubator(ctx, room, now);
+  } else drawBoss(ctx, room, now);
 }
 
 function drawWalls(ctx, look) {
@@ -190,6 +194,18 @@ function drawBoard(ctx, { floors, hasTools }, { t, near }) {
   floors.forEach((f, i) => rect(ctx, f.cleared ? '#ffd84a' : f.open ? '#f2ead8' : '#5a3c22', BOARD_X - 22 + (i % per) * Math.floor(44 / per), 98 + Math.floor(i / per) * 8, Math.max(2, Math.floor(44 / per) - 2), 5));
   rect(ctx, '#4a2c18', BOARD_X - 20, 134, 3, FLOOR_Y - 134); rect(ctx, '#4a2c18', BOARD_X + 17, 134, 3, FLOOR_Y - 134);
   if (near === 'board' && hasTools) rect(ctx, `rgba(255,225,74,${0.25 + 0.2 * Math.sin(t * 6)})`, BOARD_X - 26, 92, 52, 42);
+}
+
+/** The tower's incubator, with its egg behind the glass. It glows brighter as the egg gets warmer. */
+function drawIncubator(ctx, { incubator: { images, fill, ready } }, { t, near, lights }) {
+  const x = EGGS_X - 32, y = FLOOR_Y - 62;
+  rect(ctx, 'rgba(0,0,0,.35)', x + 2, FLOOR_Y - 1, 60, 4);
+  const shake = ready && !calm ? Math.round(Math.sin(t * 14)) : 0;
+  if (images.egg?.complete) ctx.drawImage(images.egg, x + 8 + shake, y + 4);
+  if (images.machine.complete) ctx.drawImage(images.machine, x, y);
+  rect(ctx, ready ? '#7dff8a' : '#ffe14a', x + 12, y + 53, Math.round(40 * fill), 5);
+  if (near === 'eggs') rect(ctx, `rgba(255,225,74,${0.18 + 0.12 * Math.sin(t * 6)})`, x + 4, y + 48, 56, 13);
+  lights.push([EGGS_X, y + 30, 30 + 26 * fill, ready ? '#a0ffb0' : '#ffcf6b']);
 }
 
 /** The floor's boss. It looks smug when he walks up to it, until it is beaten. */

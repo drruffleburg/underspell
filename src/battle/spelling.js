@@ -39,6 +39,7 @@ export const spelling = {
 
   hit: (result) => throwLetters(result.given),
   missed: (setup, summary) => summary.missedWords,
+  tried: (battle) => ({ right: [...battle.firstTry], wrong: [...battle.missed.keys()] }),
 
   /** Shows both spellings and says the word again, linking the sound to the letters. */
   miss: (battle, result) => missThenRepair(battle, result, {

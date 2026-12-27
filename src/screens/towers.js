@@ -1,7 +1,7 @@
 // Mastery towers: picking a kind, a tower, then a floor.
+import { floorPay } from './hatch-points.js';
 import { moveAlong, openScreen, show } from './menu.js';
 import { factsDue, mathButtons } from './math-tools.js';
-import { eggMark } from './pets.js';
 import { play } from './results.js';
 import { title } from './title.js';
 import { isExploring, towerRoom } from './underworld.js';
@@ -70,13 +70,14 @@ export function towerScreen(tower, focus = null) {
     </div>`, leave);
   const floors = screen.querySelector('.floors'), info = screen.querySelector('.floor-info'), menu = screen.querySelector('.menu');
 
+  const pay = floorPay(tower);
   tower.floors.forEach((floor, i) => {
     const open = isUnlocked(tower, progress, i), done = progress[floor.id];
     const b = button('', () => startFloor(tower, i), { disabled: !open });
     b.innerHTML = `<span class="num">${i + 1}</span>${open
-      ? `<span class="name">${escapeHtml(floor.name)}</span>${eggMark({ tower, index: i })}<span class="stars">${done ? starText(done.stars) : 'NEW'}</span>`
+      ? `<span class="name">${escapeHtml(floor.name)}</span><span class="stars">${done ? starText(done.stars) : 'NEW'}</span>`
       : '<span class="name">· · · locked · · ·</span>'}`;
-    b.onfocus = () => showFloorInfo(info, floor, i, done);
+    b.onfocus = () => showFloorInfo(info, floor, i, done, pay(i));
     if (i === selected) b.dataset.default = '';
     floors.prepend(b); // floor 1 at the bottom
   });
@@ -102,7 +103,7 @@ export function towerScreen(tower, focus = null) {
 
 let infoFor = null; // the floor being shown, so a slow boss file can't replace a later one
 /** The panel beside the floors: who guards this one, and what it teaches. */
-async function showFloorInfo(info, floor, index, done) {
+async function showFloorInfo(info, floor, index, done, pay) {
   infoFor = floor;
   const boss = await loadBoss(floor.boss);
   if (infoFor !== floor) return;
@@ -111,5 +112,5 @@ async function showFloorInfo(info, floor, index, done) {
   info.innerHTML = `<div class="art">${bossPicture(floor.boss, boss)}</div>
     <p class="boss">${escapeHtml(boss.name)}</p>
     <p class="skill">Floor ${index + 1}: ${escapeHtml(floor.name)}</p>
-    <p class="tip">${escapeHtml(floor.tip)}</p>${best}`;
+    <p class="tip">${escapeHtml(floor.tip)}</p>${best}${pay}`;
 }

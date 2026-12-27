@@ -1,4 +1,14 @@
 {
+  "eggs": [
+    { "name": "SPECKLED EGG", "art": "speckled", "perFloor": 2.5 },
+    { "name": "CRYSTAL EGG", "art": "crystal", "perFloor": 4 },
+    { "name": "STARRY EGG", "art": "starry", "perFloor": 6.5 }
+  ],
+  "ownLevel": 80,
+  "towerEgg": { "name": "GOLDEN EGG", "art": "golden" },
+  "weekEgg": { "name": "WORD EGG", "art": "word", "times": 3 },
+  "incubators": ["BASIC INCUBATOR", "CRYSTAL INCUBATOR", "STAR INCUBATOR"],
+  "points": { "floor": [10, 15, 20], "refresh": 10, "again": 0.5, "restDays": 3, "star": 5, "fixed": 3, "mostFixed": 5, "best": 5 },
   "types": [
     { "id": "fire", "name": "FIRE", "colors": ["#ff8a3c", "#b83a1c", "#ffd84a"], "trail": "rise" },
     { "id": "water", "name": "WATER", "colors": ["#4f9dff", "#2456b4", "#cfe8ff"], "trail": "rise" },
@@ -25,7 +35,7 @@
   ],
   "titles": {
     "tower": { "name": "TOWER CHAMPION", "color": "#ffe14a" },
-    "week": { "name": "PET OF THE WEEK", "color": "#ffb45f" }
+    "week": { "name": "UNDERMON OF THE WEEK", "color": "#ffb45f" }
   },
   "sets": [
     { "id": "k1", "rarities": ["common", "uncommon", "rare"] },

@@ -51,3 +51,24 @@ egg('starry', '#2b2f86', '#171a52', '#8f9aff', (p) => {
   star(30, 35, '#ffd84a', 3);
   for (const [x, y] of [[22, 9], [24, 25], [36, 26], [20, 38], [11, 21], [18, 18], [26, 42], [35, 31]]) onEgg(p, x, y, '#ffffff');
 });
+egg('golden', '#ffd84a', '#d8941c', '#fffbe0', (p) => { // for finishing a tower: a crown runs around it
+  const bandTop = 24, gem = (x, y, c) => { for (const [dx, dy] of [[0, -2], [-1, -1], [0, -1], [1, -1], [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]]) onEgg(p, x + dx, y + dy, c); };
+  p.each((x, y) => {
+    const point = Math.abs(((x + 0.5) % 9) - 4.5); // the tips of the crown
+    if (y >= bandTop - 6 + point * 1.6 && y <= bandTop + 6) onEgg(p, x, y, '#b86a1a');
+    if (y >= bandTop - 4 + point * 1.6 && y <= bandTop + 5) onEgg(p, x, y, '#fff1a0');
+  });
+  for (const [x, c] of [[14, '#ff5a72'], [23, '#5fb4ff'], [32, '#6fdc7a']]) gem(x, bandTop + 2, c);
+  for (const [x, y] of [[20, 11], [29, 14], [17, 37], [30, 36], [24, 40]]) onEgg(p, x, y, '#ffffff');
+});
+egg('word', '#f6f1e2', '#c9c0a4', '#ffffff', (p) => { // the pet of the week: writing paper, with a pencil stripe
+  for (let y = 9; y < 46; y += 5) for (let x = 0; x < S; x++) onEgg(p, x, y, '#9cc4e8');
+  for (let y = 0; y < S; y++) onEgg(p, 14, y, '#f08a9a');
+  // A pencil line looping across, like writing but not any letters.
+  let last = null;
+  for (let x = 17; x <= 38; x++) {
+    const at = [x, 26 + Math.round(Math.sin(x * 0.9) * 3)];
+    if (last) { const m = new Pix(S, S).line(...last, ...at, '#4a4a5a'); m.each((mx, my, c) => { if (c) onEgg(p, mx, my, c); }); }
+    last = at;
+  }
+});

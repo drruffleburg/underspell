@@ -23,18 +23,18 @@ Each has a default in place, so nothing is blocked. Compare options in `review.h
 | 12 | Same hearts in towers as in weekly words? | Yes, 5 | Fine to start; watch whether early floors feel too easy |
 | 13 | Start the tower with single letter sounds? | No, it starts at short-vowel words | The Mac voice can't reliably say a lone sound like the a in apple. Recorded human audio would make that possible. |
 
-## Pets and eggs (added Dec 27, 2026)
+## Undermon: pets and eggs (added Dec 27, 2026)
 
-All of these are settings in `pets/pets.json`, except where noted.
+These are settings in `pets/catalog.json`, except where noted.
 
 | # | Question | Default for now | Suggestion |
 | --- | --- | --- | --- |
-| 14 | What are Barrett's official rarities? | Common, Uncommon, Rare, Epic, Legendary | Send names in order, and the odds for each egg if he has them |
-| 15 | Which towers does his level start at? | Tower of Syllables (3rd) and Tower of Twenty (2nd) | Set these before it goes live: nothing more than 5 floors below them counts |
-| 16 | Are eggs free, or bought? | Both: the plain egg is free, better ones cost coins | Keep both, so he always has something to hatch |
-| 17 | How many eggs hatch at once? | One, and the rest wait | Start with one; a second nest could be a prize |
-| 18 | What happens when he gets the same pet twice? | It counts up (PIP x2) and nothing else. Anything more needs code | Trade extras for coins |
-| 19 | What do pets do once hatched? | Nothing yet. Needs code | Have one follow him around the Underworld |
+| 14 | Is "etherial" spelled that way on purpose? | No: the game says ETHEREAL, the dictionary spelling | Keep it, since this is a spelling game |
+| 15 | What are the rarities of an area's fourth tower? | LEGEND, SUPER LEGEND, UBER LEGEND | Let Barrett name the last two |
+| 16 | Are the types right? | Fire, Water, Leaf, Storm, Ice, Stone, Shadow, Light | Let Barrett change the names before many pets are drawn |
+| 17 | What are the eggs and incubators called? | SPECKLED, CRYSTAL and STARRY EGG; BASIC, CRYSTAL and STAR INCUBATOR | Names only, so they can change at any time |
+| 18 | Do eggs hatch at the right pace? | About one egg every 3 to 6 wins | Watch him play a tower, then change `perFloor` |
+| 19 | Do floors beaten before today count? | Yes, towards his first eggs. Needs code to change | Keep it, so his old wins aren't wasted |
 
 ## Why I suggest word repair
 

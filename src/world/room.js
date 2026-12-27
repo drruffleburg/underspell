@@ -1,8 +1,9 @@
 // Inside a tower: every floor is a room. Its boss guards the stairs up, the
 // stairs down lead back, and an elevator rides to any floor already open.
+import { newFollower } from './follower.js';
 import { openElevator, openTools, panelKey } from './panels.js';
 import { drawKid, H, rect, W } from './pixels.js';
-import { BOARD_X, BOSS_X, DOWN_X, drawRoom, FLOOR_Y, LIFT_X, UP_X } from './room-art.js';
+import { BOARD_X, BOSS_X, DOWN_X, drawRoom, EGGS_X, FLOOR_Y, LIFT_X, UP_X } from './room-art.js';
 import { DIRECTIONS, drawDarkness, htmlSetter, moveLegs, newWalker, openView, promptHtml, pull, starsHtml } from './view.js';
 import { escapeHtml } from '../ui/dom.js';
 import { sfx } from '../ui/sound.js';
@@ -11,7 +12,7 @@ const SPEED = 96; // pixels a second
 const LEFT_WALL = 14, RIGHT_WALL = 304;
 
 /** Where he comes in. */
-const ARRIVE_X = { door: 40, below: 40, above: 262, lift: LIFT_X, boss: BOSS_X - 62, board: BOARD_X - 30 };
+const ARRIVE_X = { door: 40, below: 40, above: 262, lift: LIFT_X, boss: BOSS_X - 62, board: BOARD_X - 30, eggs: EGGS_X - 8 };
 
 /** What the box at the bottom says at each spot. */
 const PROMPTS = {
@@ -34,6 +35,7 @@ const PROMPTS = {
     dim: false,
     key: hasTools ? 'Enter: tower tools' : '',
   }),
+  eggs: ({ incubator }) => ({ name: incubator.name, note: incubator.found, text: incubator.text, dim: !incubator.ready, key: 'Enter: look inside' }),
   up: ({ index, floors }) => ({ name: 'STAIRS UP', note: `to floor ${index + 2}`, text: escapeHtml(floors[index + 1].name), key: '↑ or Enter' }),
   top: ({ floor }) => (floor.cleared ? { name: '<span class="gold">TOWER CLEARED!</span>', text: 'The very top. The whole Underworld is down there.' }
     : { name: 'THE TOP', text: 'One last boss, and this trophy shines.' }),
@@ -45,27 +47,30 @@ const NOTHING_NEAR = '<p class="dim">Walk with ← and →, or tap where to go.<
  *   tower, index     index -1 is the lobby
  *   floors           [{ name, bossName, open, cleared, stars }]
  *   boss             { data, images }, or null in the lobby
+ *   incubator        lobby: { name, found, text, ready, fill, images: { machine, egg } }
+ *   pet              the one that follows him, or nothing
  *   arrive           where he comes in: a key of ARRIVE_X
  *   tools, note      [label, action] for the lobby's board, and a line shown over them
- *   onFight(), goFloor(index, arrive), onExit()
+ *   onFight(), onEggs(), goFloor(index, arrive), onExit()
  */
-export function openRoom(screen, { tower, index, floors, boss, arrive, tools, note, onFight, goFloor, onExit }) {
+export function openRoom(screen, { tower, index, floors, boss, incubator, pet, arrive, tools, note, onFight, onEggs, goFloor, onExit }) {
   const lobby = index < 0, floor = floors[index], top = index === floors.length - 1;
   const open = lobby || floor.cleared; // the way up is open
-  const room = { tower, index, floors, floor, boss, lobby, top, open, hasTools: tools.length > 0 };
+  const room = { tower, index, floors, floor, boss, incubator, lobby, top, open, hasTools: tools.length > 0 };
 
   // What he can use, by where he stands, and where a tap on it lands.
   const spots = [
     { id: 'down', x: DOWN_X, reach: 24, tap: [0, 58] },
     { id: 'lift', x: LIFT_X, reach: 18, tap: [62, 106] },
-    lobby ? { id: 'board', x: BOARD_X - 10, reach: 36, tap: [BOARD_X - 30, BOARD_X + 30] }
-      : { id: 'boss', x: BOSS_X - 56, reach: 26, tap: [BOSS_X - 60, BOSS_X + 60] },
+    ...(lobby ? [{ id: 'eggs', x: EGGS_X, reach: 24, tap: [EGGS_X - 32, EGGS_X + 32] }, { id: 'board', x: BOARD_X - 6, reach: 30, tap: [BOARD_X - 28, BOARD_X + 28] }]
+      : [{ id: 'boss', x: BOSS_X - 56, reach: 26, tap: [BOSS_X - 60, BOSS_X + 60] }]),
     // A boss still to beat blocks the way.
     ...(open ? [{ id: top ? 'top' : 'up', x: UP_X, reach: top ? 30 : 26, tap: [236, W] }] : []),
   ];
   const farthest = open ? RIGHT_WALL : BOSS_X - 40;
 
-  const me = newWalker(ARRIVE_X[arrive], arrive === 'above' ? 'left' : 'right');
+  const me = { ...newWalker(ARRIVE_X[arrive], arrive === 'above' ? 'left' : 'right'), y: FLOOR_Y + 2 };
+  const follower = pet && newFollower(pet, me, { behind: 34, scale: 2 });
   let goal = null, useAtGoal = null; // after a tap: where he walks to, and the spot to use there
   let near = null; // the spot he stands at
   let panel = null; // the elevator's buttons or the lobby's tools, while open
@@ -93,6 +98,11 @@ export function openRoom(screen, { tower, index, floors, boss, arrive, tools, no
       busy = true;
       sfx.select();
       onFight();
+    },
+    eggs() {
+      busy = true;
+      sfx.select();
+      onEggs();
     },
   };
   function use(spot) {
@@ -174,6 +184,9 @@ export function openRoom(screen, { tower, index, floors, boss, arrive, tools, no
     let feet = FLOOR_Y + 2;
     if (leaving && near?.id === 'up') feet -= (1 - fade) * 30; // he climbs, or sinks, with the stairs
     if (leaving && near?.id === 'down' && !lobby) feet += (1 - fade) * 16;
+    me.y = feet;
+    follower?.update(dt);
+    follower?.draw(ctx, t);
     drawKid(ctx, me.x, feet, near?.id === 'lift' && !way ? 'up' : me.dir, me.step, 2);
     lights.push([me.x + 8, feet - 14, 64, '#ffe9a0']); // his lantern
     drawDarkness(ctx, lights, 'rgba(6,3,14,.42)');

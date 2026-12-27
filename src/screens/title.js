@@ -1,6 +1,6 @@
 // The title screen, and Past Scores.
 import { show } from './menu.js';
-import { nest } from './pets.js';
+import { petHome } from './pets.js';
 import { stopExploring, underworld } from './underworld.js';
 import { towers } from './towers.js';
 import { weekly } from './weekly.js';
@@ -16,7 +16,7 @@ export function title() {
     ['WANDER BELOW', () => underworld()],
     ['WEEKLY WORDS', () => weekly()],
     ['MASTERY TOWERS', () => towers()],
-    ['PETS', () => nest(title)],
+    ['UNDERMON', () => petHome(title)],
     ['PAST SCORES', scores],
   ], { tall: true });
 }
