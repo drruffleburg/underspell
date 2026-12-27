@@ -118,7 +118,8 @@ test('a skill floor asks its own facts plus a few review facts, weakest most lik
     assert.equal(qs.length, tower.perFloor + tower.reviewFacts);
     if (qs.some((q) => q.text === '8 + 8 = ?')) weakPicked++;
   }
-  assert.ok(weakPicked > 150, `the weak fact came up ${weakPicked} of 200 times`);
+  // About 159 times of 200 with that weight, and about 7 when every fact weighs the same.
+  assert.ok(weakPicked > 120, `the weak fact came up ${weakPicked} of 200 times`);
 });
 
 test('fact memory: quick on two days is known, a miss starts again, retries do not count', () => {
