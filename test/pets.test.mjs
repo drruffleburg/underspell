@@ -1,220 +1,257 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { read, readAll, root } from './files.mjs';
-import { emptyPets, floorsBelow, bossCredit, isReady, inNest, giveEgg, buyProblem, buyEgg, moveToNest, beatBoss, rollPet, hatchEgg } from '../src/engine/pets.js';
-import { loadPets, savePets } from '../src/engine/storage.js';
+import { names, read } from './files.mjs';
+import { afterBattle, afterWeek, countFound, eggChoices, eggCost, emptyPets, follow, hasGoldenEgg, hatchEgg, hatchGoldenEgg, hatchWeek, incubatorLevel, incubatorOf, isReady, isWeekReady, LONGEST_NAME, opensAt, placeEgg, pointsAhead, rename, startPets, towerPet, weekPet, weekWarmth } from '../src/engine/pets.js';
+import { buildCatalog } from '../src/engine/pet-catalog.js';
+import { seeded } from '../src/engine/random.js';
+import { loadOldPets, loadPets, savePets } from '../src/engine/storage.js';
 
-const catalog = read('pets/pets.json');
-const towers = ['towers', 'typing', 'math'].flatMap(readAll);
-const tower = (id) => towers.find((t) => t.id === id);
+// A small tower and catalog of their own, so changing the real ones can't break these.
+const tower = { id: 't', kind: 'spelling', floors: Array.from({ length: 12 }, (_, i) => ({ id: `f${i + 1}` })) };
+const pet = (n, level) => ({ id: `t-${n}`, name: `P${n}`, level, types: ['x'] });
+const catalog = buildCatalog({
+  eggs: [{ name: 'ONE', perFloor: 2.5 }, { name: 'TWO', perFloor: 5 }, { name: 'THREE', perFloor: 10 }],
+  ownLevel: 80,
+  weekEgg: { times: 3 },
+  points: { floor: [10, 15, 20], refresh: 10, again: 0.5, restDays: 3, star: 5, fixed: 3, mostFixed: 5, best: 5 },
+  types: [{ id: 'x' }],
+  rarities: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+  titles: { tower: { name: 'T' }, week: { name: 'W' } },
+  sets: [{ id: 't', rarities: ['a', 'b', 'c'] }, { id: 'weekly' }],
+}, { t: { pets: [pet(1, 1), pet(2, 1), pet(3, 2), pet(4, 2), pet(5, 3), pet(6, 'tower')] }, weekly: { pets: [{ id: 'week-01', name: 'W1', types: ['x'] }] } });
 
-/** Progress with the first n floors of each tower beaten: beaten({ g3: 4 }) */
-const beaten = (counts) => Object.fromEntries(Object.entries(counts).map(([id, n]) => [id, Object.fromEntries(tower(id).floors.slice(0, n).map((f) => [f.id, { stars: 2 }]))]));
-const all = (id) => tower(id).floors.length;
-const rules = { startAt: ['g3', 'math-times'], nearFloors: 5, nests: 1, maxEggs: 3 };
-const credit = (fight, progress = {}) => bossCredit(fight, { progress, towers, currentWeek: 12, rules });
-const floor = (id, number, progress) => credit({ tower: tower(id), index: number - 1 }, progress);
+const DAY = 24 * 60 * 60 * 1000, NOW = 100 * DAY;
+/** Progress with the first n floors beaten. */
+const beaten = (n, stars = 2) => ({ t: Object.fromEntries(tower.floors.slice(0, n).map((f) => [f.id, { stars }])) });
+const at = (progress = {}, time = NOW) => ({ progress, catalog, time });
+const nothing = { right: [], wrong: [] };
+const win = (state, index, { progress = {}, stars = 3, tried = nothing, time = NOW, ...summary } = {}) => afterBattle(state, { tower, index }, { won: true, summary: { stars, ...summary }, tried }, at(progress, time));
+/** A state whose incubator holds this egg, with these points. */
+const holding = (egg, points, pets = {}) => ({ ...emptyPets(), pets, sets: { t: { egg, points, spare: 0, wins: {}, slips: [] } } });
+const have = (...ids) => Object.fromEntries(ids.map((n) => [`t-${n}`, { first: 1 }]));
 
-// ------------------------------------------------------------- pets/pets.json, whatever is in it
-test('pets.json: ids are unique, and every egg and pet uses a rarity that exists', () => {
-  const rarities = catalog.rarities.map((r) => r.id);
-  for (const list of [catalog.rarities, catalog.eggs, catalog.pets]) assert.equal(new Set(list.map((x) => x.id)).size, list.length);
-  for (const p of catalog.pets) assert.ok(rarities.includes(p.rarity), `${p.id}: no rarity called ${p.rarity}`);
-  for (const e of catalog.eggs) {
-    assert.ok(Number.isInteger(e.bosses) && e.bosses > 0, `${e.id}: bosses`);
-    assert.equal(Object.values(e.odds).reduce((a, b) => a + b, 0), 100, `${e.id}: odds should add up to 100`);
-    for (const [id, chance] of Object.entries(e.odds)) {
-      assert.ok(rarities.includes(id), `${e.id}: no rarity called ${id}`);
-      if (chance > 0) assert.ok(catalog.pets.some((p) => p.rarity === id), `${e.id} can roll ${id}, but no pet has it`);
-    }
+// ------------------------------------------------------------- the incubator
+test('the incubator gets better a third and two thirds of the way up', () => {
+  assert.deepEqual([1, 2, 3].map((level) => opensAt(tower, level, catalog)), [0, 4, 8]);
+  assert.deepEqual([0, 3, 4, 7, 8, 12].map((n) => incubatorLevel(tower, beaten(n), catalog)), [1, 1, 2, 2, 3, 3]);
+});
+
+test('a new tower starts with a level 1 egg in it, and costs go by its height', () => {
+  assert.deepEqual(incubatorOf(emptyPets(), tower, {}, catalog), { egg: 1, points: 0, spare: 0, wins: {}, slips: [] });
+  assert.equal(eggCost(tower, 1, catalog), 30);
+  assert.equal(eggCost(tower, 3, catalog), 120);
+});
+
+test('floors beaten before there were pets count, but not ones skipped by a Test Out', () => {
+  const set = incubatorOf(emptyPets(), tower, beaten(2, 3), catalog);
+  assert.deepEqual([set.egg, set.points, set.spare], [1, 30, 20]); // 2 floors at 10, and 6 stars at 5
+  assert.equal(incubatorOf(emptyPets(), tower, beaten(2, 0), catalog).points, 0);
+});
+
+test('with a choice of eggs he picks; a locked or empty one can not be placed', () => {
+  const progress = beaten(5, 0);
+  assert.equal(incubatorOf(emptyPets(), tower, progress, catalog).egg, null);
+  const choices = eggChoices(emptyPets(), tower, progress, catalog);
+  assert.deepEqual(choices.map((e) => [e.open, e.left]), [[true, 2], [true, 4], [false, 5]]);
+  assert.equal(placeEgg(emptyPets(), tower, 2, progress, catalog).sets.t.egg, 2);
+  assert.deepEqual(placeEgg(emptyPets(), tower, 3, progress, catalog), emptyPets());
+  const noCommons = { ...emptyPets(), pets: have(1, 2) };
+  assert.equal(eggChoices(noCommons, tower, progress, catalog)[0].left, 0);
+  assert.equal(incubatorOf(noCommons, tower, progress, catalog).egg, 2, 'only one kind is left, so it goes in by itself');
+});
+
+test('an upgrade can be what lets the next egg in', () => {
+  const state = { ...holding(null, 0, have(1, 2)) };
+  state.sets.t.spare = 45;
+  assert.equal(incubatorOf(state, tower, beaten(3), catalog).egg, null, 'every level 1 pet is found');
+  const { egg, points } = incubatorOf(state, tower, beaten(4), catalog);
+  assert.deepEqual([egg, points], [2, 45]);
+});
+
+test('letting an egg go loses its points, but not the spare ones', () => {
+  const state = holding(1, 25);
+  state.sets.t.spare = 7;
+  assert.deepEqual([placeEgg(state, tower, 2, beaten(5), catalog).sets.t].map(({ egg, points, spare }) => [egg, points, spare]), [[2, 7, 0]]);
+});
+
+// ------------------------------------------------------------- hatch points
+test('harder floors pay more, and each new star pays once', () => {
+  assert.deepEqual(win(emptyPets(), 0).parts, { floor: 10, stars: 15 });
+  assert.deepEqual(win(emptyPets(), 4, { progress: beaten(4) }).parts, { floor: 15, stars: 15 });
+  assert.deepEqual(win(emptyPets(), 11, { progress: beaten(11) }).parts, { floor: 20, stars: 15 });
+  assert.deepEqual(win(emptyPets(), 0, { progress: beaten(1, 2) }).parts, { floor: 10, stars: 5 });
+  assert.deepEqual(win(emptyPets(), 0, { progress: beaten(1, 3) }).parts, { floor: 10 });
+});
+
+test('the same floor again pays half as much each time, and recovers in a few days', () => {
+  let state = emptyPets();
+  const progress = beaten(1, 3), pay = [];
+  for (const time of [NOW, NOW + 1, NOW + 2, NOW + 3, NOW + 4 * DAY]) {
+    const after = win(state, 0, { progress, time });
+    pay.push(after.points);
+    state = after.state;
   }
-  for (const r of catalog.rarities) assert.ok(catalog.eggs.some((e) => e.odds[r.id] > 0), `no egg can hatch ${r.name}`);
+  assert.deepEqual(pay, [10, 5, 3, 2, 10]);
+  assert.equal(win(state, 1, { progress, time: NOW + 4 * DAY + 1 }).parts.floor, 10, 'other floors are not tired');
+  assert.equal(pointsAhead(state, tower, 0, progress, catalog, NOW + 4 * DAY + 1), 5);
+  assert.equal(pointsAhead(state, tower, 1, progress, catalog, NOW), 25);
 });
 
-test('pets.json: eggs are listed worst to best', () => {
-  const rank = (e) => catalog.rarities.reduce((sum, r, i) => sum + i * (e.odds[r.id] ?? 0), 0);
-  for (let i = 1; i < catalog.eggs.length; i++) assert.ok(rank(catalog.eggs[i]) > rank(catalog.eggs[i - 1]), `${catalog.eggs[i].id} should be better than ${catalog.eggs[i - 1].id}`);
+test('a word missed before pays when he gets it right first try, even if the miss was in a lost battle', () => {
+  const lost = afterBattle(emptyPets(), { tower, index: 0 }, { won: false, summary: { stars: 0 }, tried: { right: ['cat'], wrong: ['dog', 'fish'] } }, at());
+  assert.equal(lost.points, 0);
+  assert.deepEqual(lost.state.sets.t.slips, ['dog', 'fish']);
+  const won = win(lost.state, 0, { tried: { right: ['dog', 'cat'], wrong: ['fish', 'bird'] } });
+  assert.equal(won.parts.fixed, 3);
+  assert.deepEqual(won.state.sets.t.slips, ['fish', 'bird']);
+  const many = { ...holding(1, 0) };
+  many.sets.t.slips = [...'abcdefgh'];
+  assert.equal(win(many, 0, { tried: { right: [...'abcdefgh'], wrong: [] } }).parts.fixed, 15, 'five at most');
 });
 
-test('pets.json: the starting towers exist, and every pet and egg has its pictures', () => {
-  for (const id of catalog.rules.startAt) assert.ok(tower(id), `startAt: no tower called ${id}`);
-  const art = (path) => assert.ok(existsSync(new URL(`assets/${path}.png`, root)), `missing assets/${path}.png`);
-  for (const p of catalog.pets) for (const name of ['idle', 'happy']) art(`pets/${p.id}/${name}`);
-  for (const e of catalog.eggs) for (const name of ['whole', 'cracked', 'hatching']) art(`eggs/${e.id}/${name}`);
+test('typing: a careful new best speed pays a little more', () => {
+  const progress = { t: { f1: { stars: 3, wpm: 12 } } };
+  assert.equal(win(emptyPets(), 0, { progress, wpm: 13, accuracy: 97 }).parts.best, 5);
+  assert.equal(win(emptyPets(), 0, { progress, wpm: 13, accuracy: 90 }).parts.best, undefined);
+  assert.equal(win(emptyPets(), 0, { progress, wpm: 11, accuracy: 99 }).parts.best, undefined);
+  assert.equal(win(emptyPets(), 0, { wpm: 11, accuracy: 99 }).parts.best, undefined, 'the first speed is not a record yet');
 });
 
-// ------------------------------------------------------------- which bosses count
-test('the 1st grade tower never counts, beaten or not', () => {
-  for (const progress of [{}, beaten({ k1: 10 }), beaten({ k1: all('k1') }), beaten({ k1: all('k1'), g3: 8 })]) {
-    tower('k1').floors.forEach((_, i) => assert.deepEqual(floor('k1', i + 1, progress), { counts: false, why: 'too-easy' }));
-  }
-  assert.equal(floor('math-ten', 1).counts, false);
+test('a Refresh pays too, and gets tired like a floor', () => {
+  const refresh = (state) => afterBattle(state, { tower, refresh: true }, { won: true, summary: { stars: 3 }, tried: nothing }, at(beaten(3)));
+  const first = refresh(emptyPets());
+  assert.deepEqual(first.parts, { floor: 10 });
+  assert.deepEqual([refresh(first.state).points, refresh(first.state).tired], [5, true]);
 });
 
-test('his next floor counts, and so does practice on the few just below it', () => {
-  const progress = beaten({ g3: 12 }); // floor 13 is next
-  assert.equal(floor('g3', 13, progress).counts, true);
-  assert.equal(floor('g3', 8, progress).counts, true);
-  assert.equal(floor('g3', 7, progress).counts, false);
-  assert.equal(floor('g3', 1, progress).counts, false);
-});
-
-test('starting out, the end of the tower just below his counts as near his level', () => {
-  assert.equal(floor('g2', all('g2')).counts, true);
-  assert.equal(floor('g2', all('g2') - 4).counts, true);
-  assert.equal(floor('g2', all('g2') - 5).counts, false);
-});
-
-test('finishing a tower moves his level up to the next one', () => {
-  const progress = beaten({ g3: all('g3'), g4: 3 });
-  assert.equal(floorsBelow(tower('g3'), all('g3') - 1, { progress, towers, rules }), 4);
-  assert.equal(floor('g3', all('g3'), progress).counts, true);
-  assert.equal(floor('g3', all('g3') - 2, progress).counts, false);
-  assert.equal(floor('g4', 1, progress).counts, true);
-});
-
-test('trying a harder tower counts, and never spoils the one he is climbing', () => {
-  const progress = beaten({ g3: 6, g4: 9 });
-  assert.equal(floor('g4', 10, progress).counts, true);
-  assert.equal(floor('g4', 1, progress).counts, false, 'g4 floor 1 is far below what he can do now');
-  assert.equal(floor('g3', 7, progress).counts, true);
-  assert.equal(floor('g3', 2, progress).counts, true);
-});
-
-test('with every tower finished, the top floors still count', () => {
-  const progress = beaten({ g3: all('g3'), g4: all('g4') });
-  assert.equal(floor('g4', all('g4'), progress).counts, true);
-  assert.equal(floor('g4', 1, progress).counts, false);
-  assert.equal(floor('g3', all('g3'), progress).counts, false);
-});
-
-test('subjects are separate, and each typing tower is a climb of its own', () => {
-  const progress = beaten({ g3: all('g3'), 'math-times': 2, keys: 20 });
-  assert.equal(floor('math-times', 1, progress).counts, true);
-  assert.equal(floor('tenkey', 1, progress).counts, true);
-  assert.equal(floor('keys', 21, progress).counts, true);
-  assert.equal(floor('keys', 1, progress).counts, false);
-});
-
-test("this week's words always count; another week counts once", () => {
-  const progress = { weekly: { 'week-12': { stars: 3 }, 'week-03': { stars: 1 } } };
-  const week = (n) => credit({ week: { id: `week-${String(n).padStart(2, '0')}`, week: n } }, progress);
-  assert.deepEqual(week(12), { counts: true, why: 'this-week' });
-  assert.deepEqual(week(4), { counts: true, why: 'new-week' });
-  assert.deepEqual(week(3), { counts: false, why: 'old-week' });
-});
-
-test('Refresh counts by its tower; previews and Test Out never count', () => {
-  const progress = beaten({ 'math-ten': all('math-ten'), 'math-times': 7 });
-  assert.equal(credit({ tower: tower('math-times'), refresh: true }, progress).counts, true);
-  assert.equal(credit({ tower: tower('math-ten'), refresh: true }, progress).counts, false);
-  assert.equal(credit({ tower: tower('math-times'), index: 7, preview: true }, progress).why, 'not-saved');
-  assert.equal(credit({ tower: tower('math-times'), placement: true }, progress).why, 'not-saved');
-});
-
-// ------------------------------------------------------------- eggs
-// A small catalog of its own, so changing pets.json can't break these.
-const mini = {
-  rarities: [{ id: 'r1' }, { id: 'r2' }, { id: 'r3' }],
-  coins: { win: 10, star: 5 },
-  rules,
-  eggs: [{ id: 'plain', price: 0, bosses: 2, odds: { r1: 70, r2: 30 } }, { id: 'fancy', price: 30, bosses: 3, odds: { r2: 50, r3: 50 } }, { id: 'prize', bosses: 1, odds: { r3: 100 } }],
-  pets: [{ id: 'a', rarity: 'r1' }, { id: 'b', rarity: 'r1' }, { id: 'c', rarity: 'r2' }, { id: 'd', rarity: 'r3' }],
-};
-const YES = { counts: true, why: 'at-level' }, NO = { counts: false, why: 'too-easy' };
-
-test('a counted win earns coins and warms only the egg in the nest; a win that does not count changes nothing', () => {
-  const start = giveEgg(giveEgg(emptyPets(), 'plain'), 'plain');
-  const after = beatBoss(start, YES, 3, mini);
-  assert.equal(after.coins, 25);
-  assert.deepEqual(after.state.eggs.map((e) => e.wins), [1, 0]);
-  assert.deepEqual(after.warmed.map((e) => e.id), [1]);
-  assert.deepEqual(after.ready, []);
-  assert.deepEqual(start.eggs.map((e) => e.wins), [0, 0], 'the old state is untouched');
-  assert.deepEqual(beatBoss(start, NO, 3, mini), { state: start, coins: 0, warmed: [], ready: [], found: null });
-});
-
-test('the first win that counts finds his first egg, once', () => {
-  assert.equal(beatBoss(emptyPets(), NO, 3, mini).found, null);
-  const first = beatBoss(emptyPets(), YES, 3, mini);
-  assert.deepEqual(first.found, { id: 1, type: 'plain', wins: 0 });
-  assert.deepEqual(first.state.eggs, [first.found]);
-  const hatched = { ...first.state, eggs: [] };
-  assert.equal(beatBoss(hatched, YES, 3, mini).found, null);
-});
-
-test('a ready egg leaves the nest to the next egg, and waits to be hatched', () => {
-  let state = giveEgg(giveEgg(emptyPets(), 'plain'), 'fancy');
-  state = beatBoss(state, YES, 1, mini).state;
-  const win = beatBoss(state, YES, 1, mini);
-  assert.deepEqual(win.ready.map((e) => e.id), [1]);
-  assert.deepEqual(inNest(win.state, mini).map((e) => e.id), [2]);
-  assert.deepEqual(beatBoss(win.state, YES, 1, mini).state.eggs.map((e) => e.wins), [2, 1]);
-});
-
-test('an egg can be moved into the nest, and the other keeps its wins', () => {
-  let state = beatBoss(giveEgg(giveEgg(emptyPets(), 'plain'), 'fancy'), YES, 1, mini).state;
-  state = beatBoss(moveToNest(state, 2), YES, 1, mini).state;
-  assert.deepEqual(state.eggs, [{ id: 2, type: 'fancy', wins: 1 }, { id: 1, type: 'plain', wins: 1 }]);
-  assert.equal(inNest(state, { ...mini, rules: { ...rules, nests: 2 } }).length, 2);
-});
-
-test('eggs cost coins, free ones cost nothing, and there is a limit', () => {
-  let state = { ...emptyPets(), coins: 40 };
-  state = buyEgg(state, 'fancy', mini);
-  assert.equal(state.coins, 10);
-  assert.equal(buyProblem(state, 'fancy', mini), 'too-few-coins');
-  assert.equal(buyEgg(state, 'fancy', mini), state);
-  assert.equal(buyProblem(state, 'prize', mini), 'not-for-sale');
-  state = buyEgg(buyEgg(state, 'plain', mini), 'plain', mini);
-  assert.equal(state.eggs.length, 3);
-  assert.equal(buyProblem(state, 'plain', mini), 'too-many-eggs');
-  assert.deepEqual(state.eggs.map((e) => e.id), [1, 2, 3]);
+test('points an egg can not use are kept for the next one', () => {
+  const after = win(holding(1, 20), 0); // 25 more, and it needs 10
+  assert.deepEqual([after.state.sets.t.points, after.state.sets.t.spare], [30, 15]);
+  assert.ok(isReady(after.state.sets.t, tower, catalog));
+  const next = incubatorOf(hatchEgg(after.state, tower, beaten(1), catalog, { time: NOW }).state, tower, beaten(1), catalog);
+  assert.deepEqual([next.egg, next.points, next.spare], [1, 15, 0]);
 });
 
 // ------------------------------------------------------------- hatching
-/** A "random" that returns these numbers in turn. */
-const rolls = (...numbers) => () => numbers.shift();
-
-test('every egg hatches each rarity exactly as often as its odds say, and each pet of a rarity equally', () => {
-  for (const c of [mini, catalog]) for (const egg of c.eggs) {
-    const steps = 1000, picks = 60;
-    const seen = {};
-    for (let i = 0; i < steps; i++) for (let j = 0; j < picks; j++) {
-      const { id } = rollPet(egg.id, c, rolls((i + 0.5) / steps, j / picks));
-      seen[id] = (seen[id] ?? 0) + 1;
-    }
-    for (const p of c.pets) {
-      const share = (egg.odds[p.rarity] ?? 0) / 100 / c.pets.filter((x) => x.rarity === p.rarity).length;
-      assert.ok(Math.abs((seen[p.id] ?? 0) / (steps * picks) - share) < 0.02, `${egg.id}: ${p.id} came up ${seen[p.id] ?? 0} times`);
-    }
+test('an egg always hatches a new pet up to its level, until there are none', () => {
+  const random = seeded(3), progress = beaten(12);
+  let state = emptyPets();
+  const found = [];
+  for (let i = 0; i < 5; i++) {
+    state = placeEgg(state, tower, 3, progress, catalog);
+    state = { ...state, sets: { t: { ...state.sets.t, points: 120, spare: 0 } } };
+    const { state: after, pet: p } = hatchEgg(state, tower, progress, catalog, { random });
+    found.push(p.id);
+    state = after;
   }
+  assert.deepEqual(found.sort(), ['t-1', 't-2', 't-3', 't-4', 't-5']);
+  assert.equal(state.sets.t.egg, null, 'nothing is left to hatch');
+  assert.equal(countFound(state, 't', catalog), 5);
+  assert.equal(win(state, 0).state.sets.t.egg, null);
 });
 
-test('hatching needs a ready egg, uses it up, and counts pets he already has', () => {
-  let state = giveEgg(emptyPets(), 'prize');
-  assert.equal(hatchEgg(state, 1, mini), null);
-  assert.equal(hatchEgg(state, 99, mini), null);
-  state = beatBoss(state, YES, 1, mini).state;
-  assert.ok(isReady(state.eggs[0], mini));
-  const first = hatchEgg(state, 1, mini, { time: 1000 });
-  assert.equal(first.pet.id, 'd');
-  assert.equal(first.isNew, true);
-  assert.deepEqual(first.state.eggs, []);
-  assert.deepEqual(first.state.pets, { d: { count: 1, first: 1000 } });
-  assert.equal(hatchEgg(first.state, 1, mini), null, 'the same egg never hatches twice');
-  state = beatBoss(giveEgg(first.state, 'prize'), YES, 1, mini).state;
-  const second = hatchEgg(state, 2, mini, { time: 2000 });
-  assert.equal(second.isNew, false);
-  assert.deepEqual(second.state.pets, { d: { count: 2, first: 1000 } });
+test('a level 1 egg only ever hatches level 1 pets, and nothing hatches early', () => {
+  assert.equal(hatchEgg(holding(1, 29), tower, beaten(12), catalog), null);
+  for (const random of [() => 0, () => 0.5, () => 0.999]) assert.equal(hatchEgg(holding(1, 30), tower, beaten(12), catalog, { random }).pet.level, 1);
 });
 
-test('pets survive a round trip through the save, and a new player starts empty', () => {
-  let raw = null;
-  const store = { getItem: () => raw, setItem: (_, v) => { raw = v; } };
-  assert.deepEqual(loadPets(store), emptyPets());
-  const state = giveEgg({ ...emptyPets(), coins: 15, pets: { pip: { count: 2, first: 5 } } }, 'speckled');
-  savePets(state, store);
-  assert.deepEqual(loadPets(store), state);
+test('better eggs favour their own level, and the odds shown are the odds used', () => {
+  const progress = beaten(12), [, two, three] = eggChoices(emptyPets(), tower, progress, catalog);
+  assert.deepEqual(three.odds.map((o) => [o.rank.id, o.left, o.percent]), [['c', 1, 80], ['b', 2, 10], ['a', 2, 10]]);
+  assert.deepEqual(two.odds.map((o) => o.percent), [80, 20]);
+  const random = seeded(5), counts = { 1: 0, 2: 0, 3: 0 };
+  for (let i = 0; i < 2000; i++) counts[hatchEgg(holding(3, 120), tower, progress, catalog, { random }).pet.level]++;
+  assert.ok(Math.abs(counts[3] - 1600) < 80 && Math.abs(counts[2] - 200) < 60, JSON.stringify(counts));
+  // With its own level all found, the others share everything.
+  assert.deepEqual(eggChoices({ ...emptyPets(), pets: have(5) }, tower, progress, catalog)[2].odds.map((o) => o.percent), [50, 50]);
+});
+
+test('finishing the tower brings its golden egg, once', () => {
+  assert.equal(hasGoldenEgg(emptyPets(), tower, beaten(11), catalog), false);
+  assert.equal(hatchGoldenEgg(emptyPets(), tower, beaten(11), catalog), null);
+  const { state, pet: p } = hatchGoldenEgg(emptyPets(), tower, beaten(12), catalog);
+  assert.equal(p, towerPet(tower, catalog));
+  assert.equal(hasGoldenEgg(state, tower, beaten(12), catalog), false);
+});
+
+// ------------------------------------------------------------- the pet of the week
+const list = { id: 'week-01', week: 1, words: [{ word: 'cat' }, { word: 'dog' }] };
+
+test('the pet of the week hatches once every word was right first try in three wins', () => {
+  let state = emptyPets();
+  const points = [];
+  for (const right of [['cat'], ['cat', 'dog'], ['cat', 'dog'], ['cat', 'dog']]) {
+    assert.equal(isWeekReady(state, list, catalog), false);
+    const after = afterWeek(state, list, right, catalog);
+    points.push(after.points);
+    state = after.state;
+  }
+  assert.deepEqual(points, [1, 2, 2, 1]);
+  assert.deepEqual(weekWarmth(state, list, catalog), { points: 6, cost: 6 });
+  const hatched = hatchWeek(state, list, catalog);
+  assert.equal(hatched.pet, weekPet(list, catalog));
+  assert.equal(hatchWeek(hatched.state, list, catalog), null, 'only once');
+});
+
+test('starting out: weeks already won count, and pets from the first version stay his', () => {
+  const battles = [
+    { list: 'Week 1', result: 'Won', missedWords: ['dog'] }, { list: 'Week 1', result: 'Won', missedWords: [] },
+    { list: 'Week 1', result: 'Lost', missedWords: [] }, { list: 'Week 11', result: 'Won', missedWords: [] },
+  ];
+  const state = startPets({ old: { coins: 5, eggs: [], pets: { pip: { count: 2, first: 9 }, emberling: { count: 1, first: 8 } } }, lists: [list], battles }, catalog);
+  assert.deepEqual(state.weeks, { 'week-01': { cat: 2, dog: 1 } });
+  assert.deepEqual(state.pets, { 'k1-01': { first: 9 }, 'k1-10': { first: 8 } });
+  assert.deepEqual(startPets({ old: null, lists: [list], battles: [] }, catalog), emptyPets());
+});
+
+// ------------------------------------------------------------- his pets
+test('he can name a pet, and pick one to follow him', () => {
+  const state = { ...emptyPets(), pets: have(1) };
+  assert.equal(rename(state, 't-1', '  Mr   Egg  ').pets['t-1'].name, 'Mr Egg');
+  assert.equal(rename(state, 't-1', 'x'.repeat(40)).pets['t-1'].name.length, LONGEST_NAME);
+  assert.deepEqual(rename(rename(state, 't-1', 'Bob'), 't-1', ' ').pets['t-1'], { first: 1 });
+  assert.equal(follow(state, 't-1').follower, 't-1');
+  assert.equal(follow(state, 't-2').follower, null, "not a pet he doesn't have");
+  assert.equal(follow(follow(state, 't-1'), null).follower, null);
+});
+
+test('pets are saved, and the first version is still readable', () => {
+  const data = new Map(), store = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) };
+  assert.equal(loadPets(store), null);
+  data.set('underspell.pets', JSON.stringify({ version: 1, value: { pets: { dot: { count: 1, first: 3 } } } }));
+  assert.equal(loadPets(store), null);
+  assert.equal(loadOldPets(store).pets.dot.first, 3);
+  savePets(holding(2, 14), store);
+  assert.deepEqual(loadPets(store), holding(2, 14));
+});
+
+// ------------------------------------------------------------- the real numbers
+const settings = read('pets/catalog.json');
+const real = buildCatalog(settings, Object.fromEntries(names('pets/sets').map((id) => [id, read(`pets/sets/${id}.json`)])));
+
+test('finishing a tower finds most of its pets, and mastering it finds them all', () => {
+  for (const id of ['towers/g3', 'typing/tenkey', 'math/twenty']) {
+    const t = { ...read(`${id}.json`), kind: 'spelling' };
+    const random = seeded(7);
+    let state = emptyPets(), progress = {}, time = NOW;
+    /** Beats a floor, then hatches whatever is ready, always taking the best egg. */
+    const play = (index, stars) => {
+      time += DAY / 4;
+      state = afterBattle(state, { tower: t, index }, { won: true, summary: { stars }, tried: nothing }, { progress, catalog: real, time }).state;
+      progress = { [t.id]: { ...progress[t.id], [t.floors[index].id]: { stars: Math.max(stars, progress[t.id]?.[t.floors[index].id]?.stars ?? 0) } } };
+      while (true) {
+        state = hatchEgg(state, t, progress, real, { random })?.state ?? state;
+        if (incubatorOf(state, t, progress, real).egg) break;
+        const best = eggChoices(state, t, progress, real).findLast((e) => e.open && e.left);
+        if (!best) break;
+        state = placeEgg(state, t, best.level, progress, real);
+      }
+    };
+    t.floors.forEach((_, i) => play(i, 2)); // once up the tower, with two stars each
+    const once = countFound(state, t.id, real);
+    assert.ok(once >= 5 && once <= 8, `${t.id}: ${once} of 9 after one climb`);
+    t.floors.forEach((_, i) => play(i, 3)); // and again for every third star
+    assert.equal(countFound(state, t.id, real), 9, `${t.id}: every pet but the golden egg's`);
+    assert.ok(hasGoldenEgg(state, t, progress, real));
+  }
 });

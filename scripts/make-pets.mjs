@@ -1,7 +1,7 @@
-// Draws the pets and eggs into assets/. How to add a pet is in pets/README.md.
+// Draws the pets, eggs and incubators into assets/. How to add a pet is in pets/README.md.
 //   npm run pets                        everything
 //   npm run pets -- g3                  one set
-//   npm run pets -- g3-04 week-12 eggs  some pets, or the eggs
+//   npm run pets -- g3-04 week-12 eggs  some pets, or the eggs and incubators
 //   npm run pets -- g3 --sheet g3.png   also one big picture of them all, to look at
 //   npm run pets -- --todo              lists the pets still to draw
 // Re-running OVERWRITES the PNGs. A pet painted by hand has no drawing in
@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { Pix } from './png.mjs';
 import { CELL, paint, problems, S } from './pets/draw.mjs';
 import { EGGS } from './pets/eggs.mjs';
+import { INCUBATORS } from './pets/incubators.mjs';
 import { placeholder } from './pets/placeholder.mjs';
 import { buildCatalog } from '../src/engine/pet-catalog.js';
 
@@ -29,7 +30,7 @@ async function drawingsOf(id) {
 }
 
 function save(folder, id, pictures) {
-  const dir = new URL(`assets/${folder}/${id}/`, root).pathname;
+  const dir = new URL(`assets/${folder}/${id ? `${id}/` : ''}`, root).pathname;
   mkdirSync(dir, { recursive: true });
   for (const [name, p] of Object.entries(pictures)) p.save(`${dir}${name}.png`);
 }
@@ -64,8 +65,11 @@ if (options.includes('--todo')) {
 } else {
   for (const { pet, pictures } of drawn) save('pets', pet.id, pictures);
   const eggs = !only.length || only.includes('eggs');
-  if (eggs) for (const [id, pictures] of Object.entries(EGGS)) save('eggs', id, pictures);
-  console.log(`Drew ${drawn.length} pets${eggs ? ` and ${Object.keys(EGGS).length} eggs` : ''}.${byHand.length ? ` Left alone, painted by hand: ${list(byHand)}` : ''}`);
+  if (eggs) {
+    for (const [id, pictures] of Object.entries(EGGS)) save('eggs', id, pictures);
+    save('incubators', '', INCUBATORS);
+  }
+  console.log(`Drew ${drawn.length} pets${eggs ? `, ${Object.keys(EGGS).length} eggs and ${Object.keys(INCUBATORS).length} incubators` : ''}.${byHand.length ? ` Left alone, painted by hand: ${list(byHand)}` : ''}`);
 }
 for (const note of notes) console.warn(`! ${note}`);
 

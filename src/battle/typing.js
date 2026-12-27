@@ -244,6 +244,11 @@ export const typing = {
   },
 
   missed: (setup, summary) => summary.slippedKeys.map(keyName),
+  /** By key: every one in the lines he typed, and the ones that slipped. */
+  tried(battle) {
+    const wrong = [...battle.provider.slipped.keys()];
+    return { right: [...new Set([...battle.attempted].join(''))].filter((ch) => !/\s/.test(ch) && !wrong.includes(ch)), wrong };
+  },
 
   async miss(battle, result) {
     if (now.setup.typing.endOnMiss) await showSlip(result);

@@ -14,7 +14,7 @@ export const TOWER_FILES = {
  *   config   config.json
  *   weeks    the weekly lists: { id, week, boss, words }
  *   towers   every tower: spelling, then typing, then math. Each has a `kind`.
- *   pets     pets/pets.json: rarities, eggs, pets and their rules
+ *   pets     every pet, egg and rarity, and their numbers: see src/engine/pet-catalog.js
  * bossOverride is set by review.html's ?boss= links: every week uses that boss.
  */
 export const game = { config: {}, weeks: [], towers: [], pets: {}, bossOverride: null };
@@ -37,7 +37,7 @@ const inOrder = (towers) => towers.sort((a, b) => (a.order ?? 0) - (b.order ?? 0
 export async function loadGame() {
   const towersIn = (dir) => Promise.all(TOWER_FILES[dir].map((name) => getJson(`${dir}/${name}.json`)));
   // Weekly lists and spelling towers come with their recordings, from npm run audio.
-  const [config, pets, recorded, typing, math] = await Promise.all([getJson('config.json'), getJson('pets/pets.json'), getJson('audio/manifest.json'), towersIn('typing'), towersIn('math')]);
+  const [config, pets, recorded, typing, math] = await Promise.all([getJson('config.json'), loadCatalog(), getJson('audio/manifest.json'), towersIn('typing'), towersIn('math')]);
   if (!recorded.lists.length) throw new Error('No weekly word lists. Run: npm run audio');
   const spelling = (recorded.towers ?? []).map((t) => ({ ...t, kind: 'spelling' }));
   Object.assign(game, { config, pets, weeks: recorded.lists, towers: [...spelling, ...typing, ...inOrder(math)] });

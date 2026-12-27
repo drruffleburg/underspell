@@ -30,6 +30,8 @@ import { setMusic } from '../ui/switches.js';
  *   miss(battle, result)   shows the right answer; resolves to whether he is out of hearts
  *   end()                  optional: puts its own boxes away
  *   missed(setup, summary) what to practice: words, keys or facts, as shown on screen
+ *   tried(battle, setup)   { right, wrong }: the words, keys or facts he got right first try, and the
+ *                          ones he missed. The pets remember these (src/engine/pets.js)
  */
 export const KINDS = { spelling, typing, math };
 
@@ -44,7 +46,7 @@ export async function loadBattle(setup) {
 
 /**
  * Fights a battle, once it is loaded. Resolves to how it ended:
- *   { won, summary }     to the end. summary is what goes in Past Scores.
+ *   { won, summary, tried }  to the end. summary is what goes in Past Scores.
  *   { ran: true }        he ran away
  *   { start, climb }     a test out: see test-out.js
  * @param {import('./now.js').Setup} setup
@@ -64,7 +66,7 @@ export async function fight(setup) {
     const won = await rounds(kind, battle);
     allowRunning(false);
     if (won) await fall();
-    return { won, summary: logBattle(battle.summary(won)) };
+    return { won, summary: logBattle(battle.summary(won)), tried: kind.tried(battle, setup) };
   } catch (error) {
     if (!(error instanceof RanAway)) throw error;
     await leave(kind, battle);

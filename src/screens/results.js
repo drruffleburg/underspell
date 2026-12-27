@@ -1,7 +1,7 @@
 // A battle from start to finish: fight it, save a win, show how it went.
+import { rewardBattle } from './hatch-points.js';
 import { claimScreen, show } from './menu.js';
 import { testOutResults } from './math-tools.js';
-import { hatch, rewardWin } from './pets.js';
 import { title } from './title.js';
 import { startFloor, towerScreen } from './towers.js';
 import { isExploring } from './underworld.js';
@@ -45,10 +45,11 @@ const WORDING = {
   math: { lost: 'THE NUMBERS SLIP AWAY...', comfort: 'But every fact gets easier.', beaten: 'Tricky facts you came back and beat:', practice: 'Facts to practice before the rematch:', none: 'Not a single miss!' },
 };
 
-function results(setup, { won, summary }) {
-  const { kind, tower, index, week, preview } = setup;
-  const eggs = won ? rewardWin(setup, summary.stars) : { html: '' }; // goes by the progress from before this win
+function results(setup, ending) {
+  const { won, summary } = ending, { kind, tower, index, week, preview } = setup;
+  const before = loadProgress();
   const news = won ? saveWin(setup, summary) : {};
+  const eggs = rewardBattle(setup, ending, before);
   showBoss(false);
   if (!won) sfx.lose();
 
@@ -67,7 +68,7 @@ function results(setup, { won, summary }) {
   if (tower) home = ['TOWER', () => towerScreen(tower, isFloor ? (won && next && !isExploring() ? index + 1 : index) : null)];
   let buttons = [[won ? 'FIGHT AGAIN' : 'TRY AGAIN', setup.retry], home];
   if (won && isFloor) buttons = next ? [['NEXT FLOOR', () => startFloor(tower, index + 1, preview)], home] : [home, ['TITLE', title]];
-  if (eggs.readyEgg) buttons.unshift(['HATCH', () => hatch(eggs.readyEgg.id, home[1])]);
+  buttons.push(...eggs.buttons.map(([label, action]) => [label, () => action(home[1])]));
 
   show(`<div class="results">
       <h2>${heading}</h2>

@@ -5,6 +5,7 @@
 //   src/engine/      the rules and what is saved. No browser code, so it is unit tested.
 //   src/ui/          drawing and sound
 import { RULES } from './engine/battle.js';
+import { preparePets } from './screens/pet-parts.js';
 import { title } from './screens/title.js';
 import { startFloor } from './screens/towers.js';
 import { game, loadGame } from './game.js';
@@ -32,6 +33,7 @@ try {
   const params = new URLSearchParams(location.search);
   await Promise.all([loadGame(), document.fonts.load('28px VT323')]);
   applyOptions(params);
+  preparePets();
   // It can open any floor directly too, locked or not: ?tower=k1&floor=12
   const tower = game.towers.find((t) => t.id === params.get('tower'));
   const floor = Number(params.get('floor'));

@@ -1,6 +1,6 @@
 // Weekly words: every week of the year in a grid.
+import { weekPay } from './hatch-points.js';
 import { openScreen } from './menu.js';
-import { eggMark } from './pets.js';
 import { play } from './results.js';
 import { title } from './title.js';
 import { isExploring, underworld } from './underworld.js';
@@ -45,7 +45,7 @@ export function weekly(focus = thisWeek()) {
     b.innerHTML = `<span class="label">WEEK</span><span class="num">${list.week}</span><span class="stars">${done ? starText(done.stars) : isNow ? 'NOW' : ''}</span>`;
     b.onfocus = async () => {
       const boss = await loadBoss(bossOf(list));
-      if (document.activeElement === b) info.innerHTML = `Week ${list.week}${isNow ? ' (this week)' : ''}  ·  ${list.words.length} words  ·  vs ${escapeHtml(boss.name)} ${eggMark({ week: list })}`;
+      if (document.activeElement === b) info.innerHTML = `Week ${list.week}${isNow ? ' (this week)' : ''}  ·  ${list.words.length} words  ·  vs ${escapeHtml(boss.name)}  ·  ${weekPay(list)}`;
     };
     if (list === focus) b.dataset.default = '';
     grid.append(b);
