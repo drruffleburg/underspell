@@ -63,6 +63,7 @@ button { background: #000; cursor: pointer; }
 #screen .sub { position: absolute; top: 172px; width: 100%; color: var(--dim); }
 #screen .menu { position: absolute; bottom: 34px; width: 100%; display: flex; justify-content: center; gap: 32px; }
 #screen .menu.tall { flex-direction: column; align-items: center; gap: 6px; bottom: 60px; font-size: 36px; }
+#screen h1 ~ .menu.tall { bottom: 20px; gap: 0; }
 .menu button { position: relative; border: 0; padding: 4px 30px; outline: none; background: none; }
 .menu button::before { content: '♥'; position: absolute; left: 6px; color: transparent; }
 .menu button:focus { color: var(--yellow); }
@@ -282,3 +283,52 @@ button { background: #000; cursor: pointer; }
 .panel-menu button:focus { color: var(--yellow); }
 .panel-menu button:focus::before { color: var(--red); }
 .world .panel .lift-title { font-size: 30px; margin-bottom: 2px; }
+
+/* Pets: the nest, the egg shelf, the collection and hatching (src/screens/pets.js) */
+.pets { position: absolute; inset: 0; }
+.pets h2 { margin: 14px 0 0; font-size: 44px; font-weight: normal; }
+.pets p { margin: 0; font-size: 24px; line-height: 26px; }
+.pets img { image-rendering: pixelated; }
+.pets .coins, .pets .gold { color: var(--yellow); }
+.pets .cards { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, max-content)); justify-content: center; gap: 6px; margin-top: 12px; }
+.pets .card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid #3a3a44; padding: 4px 0; outline: none; background: none; font-size: 20px; line-height: 20px; }
+.pets .card img { width: 96px; height: 96px; }
+.pets .cards .card:focus { background: #222232; border-color: #fff; }
+.pets .card.nudge { animation: shake .25s steps(4); }
+.pets .about { position: absolute; left: 30px; right: 30px; }
+.pets .menu { gap: 32px; }
+#screen .pets .menu { bottom: 14px; left: 0; }
+.nest .card { width: 100px; height: 132px; }
+.nest .card.warm { border-color: #ff9a3c; color: #ff9a3c; }
+.nest .card.ready { border-color: var(--green); color: var(--green); }
+.nest .card.ready img, .hatching .shaking { animation: egg-shake .5s steps(4) infinite; }
+.nest .card.add b { height: 96px; font-size: 64px; line-height: 96px; font-weight: normal; color: var(--dim); }
+.nest .card.add:focus b, .pets .card:focus span:not(.dim) { color: var(--yellow); }
+.nest .about { top: 232px; }
+.nest .home { position: absolute; left: 0; right: 0; bottom: 72px; display: flex; justify-content: center; gap: 4px; }
+.nest .home img { width: 96px; height: 96px; animation: pet-bob 1.6s steps(2) infinite; }
+.nest .home img:nth-child(even) { animation-delay: -.8s; }
+.shelf .card { width: 176px; padding: 8px 0; }
+.shelf .card.no img { opacity: .45; }
+.shelf .about { top: 262px; }
+.pets .odds { display: grid; grid-template-columns: 110px 220px 44px; justify-content: center; align-items: center; gap: 1px 12px; margin-top: 8px; font-size: 21px; line-height: 22px; text-align: left; }
+.pets .odds i { height: 10px; background: #222232; }
+.pets .odds b { display: block; height: 100%; }
+.collection .cards { max-height: 238px; overflow-y: auto; scrollbar-width: thin; }
+.collection .card { width: 108px; padding: 6px 0; }
+.collection .card.unmet img { filter: brightness(0) invert(.25); }
+.collection .count { position: absolute; right: 6px; bottom: 4px; color: var(--yellow); }
+.collection .about { top: 344px; }
+.hatching .big { height: 250px; margin-top: 20px; }
+.hatching .big img { width: 240px; height: 240px; }
+.hatching h2 { margin: 0; font-size: 52px; line-height: 48px; }
+.hatching .rarity { font-size: 28px; line-height: 32px; color: var(--rarity); }
+.hatching .pop img { animation: pet-pop .4s steps(6); }
+.egg-mark { width: 24px; height: 24px; vertical-align: -5px; image-rendering: pixelated; }
+.results .egg-line { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 24px; }
+.results .egg-line > img { width: 48px; height: 48px; margin: -10px 0; image-rendering: pixelated; }
+.floors .egg-mark { flex: none; align-self: center; margin: -4px -4px -4px 0; }
+@keyframes egg-shake { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes pet-bob { 50% { transform: translateY(-6px); } }
+@keyframes pet-pop { 0% { transform: scale(.2); } 70% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .pets img, .pets .shaking { animation: none !important; } }

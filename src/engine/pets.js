@@ -1,10 +1,7 @@
 // Pets and eggs: which boss wins count, how eggs hatch, and what comes out.
-// NOT IN THE GAME YET: nothing imports this but pets.html and the tests. The
-// README ("Pets and eggs") says how to plug it in.
-//
-// The names, odds, prices and numbers all live in pets/pets.json, called the
-// `catalog` here. No browser code, and every function returns a new state
-// instead of changing the old one, so it is unit tested.
+// The screens are in src/screens/pets.js. The names, odds, prices and numbers all
+// live in pets/pets.json, called the `catalog` here. No browser code, and every
+// function returns a new state instead of changing the old one, so it is unit tested.
 
 /**
  * What gets saved:
@@ -106,16 +103,20 @@ export function moveToNest(state, eggId) {
 
 /**
  * After a win: a boss that counts warms every egg in the nest and earns coins.
- * Returns { state, coins, warmed, ready }: coins earned, the eggs that got
- * warmer, and those of them that can now hatch.
+ * The very first one also finds him his first egg (the first in the catalog).
+ * Returns { state, coins, warmed, ready, found }: coins earned, the eggs that
+ * got warmer, those of them that can now hatch, and the egg found, if any.
  */
 export function beatBoss(state, credit, stars, catalog) {
-  if (!credit.counts) return { state, coins: 0, warmed: [], ready: [] };
+  if (!credit.counts) return { state, coins: 0, warmed: [], ready: [], found: null };
   const coins = catalog.coins.win + catalog.coins.star * stars;
   const nest = inNest(state, catalog).map((e) => e.id);
   const eggs = state.eggs.map((e) => (nest.includes(e.id) ? { ...e, wins: e.wins + 1 } : e));
   const warmed = eggs.filter((e) => nest.includes(e.id));
-  return { state: { ...state, coins: state.coins + coins, eggs }, coins, warmed, ready: warmed.filter((e) => isReady(e, catalog)) };
+  let after = { ...state, coins: state.coins + coins, eggs };
+  const first = after.lastEgg === 0;
+  if (first) after = giveEgg(after, catalog.eggs[0].id);
+  return { state: after, coins, warmed, ready: warmed.filter((e) => isReady(e, catalog)), found: first ? after.eggs[0] : null };
 }
 
 // ------------------------------------------------------------- hatching

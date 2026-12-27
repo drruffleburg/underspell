@@ -59,7 +59,7 @@
 </head>
 <body>
 <h1>PETS AND EGGS: test page</h1>
-<p>This isn't in the game yet. Everything here is pretend: nothing is saved, and reloading starts over. The names, rarities, odds and prices are placeholders from <code>pets/pets.json</code>. Change that file and reload to see your own.</p>
+<p>A quick way to try out <code>pets/pets.json</code> without fighting real bosses. Everything here is pretend: nothing is saved, it never touches the pets in the game, and reloading starts over. The names, rarities, odds and prices are placeholders. Change that file and reload to see your own.</p>
 
 <h2>1. Pick an egg</h2>
 <p>Better eggs take more bosses, and have better odds of a rare pet.</p>
@@ -165,12 +165,12 @@
   /** Pretends he beat that boss with 2 stars. */
   function win(fight, name) {
     const credit = bossCredit(fight, rulesNow());
-    const { state, coins, warmed, ready } = beatBoss(pets, credit, 2, catalog);
+    const { state, coins, warmed, ready, found } = beatBoss(pets, credit, 2, catalog);
     const below = credit.why === 'too-easy' && !fight.refresh ? ` It is ${floorsBelow(fight.tower, fight.index, rulesNow())} floors below his level.` : '';
     pets = state;
     if (fight.week) progress = { ...progress, weekly: recordClear(progress.weekly, fight.week.id, 2) };
     else if (!fight.refresh) progress = { ...progress, [fight.tower.id]: recordClear(progress[fight.tower.id] ?? {}, fight.tower.floors[fight.index].id, 2) };
-    const egg = ready.length ? ' An egg is ready to hatch!' : warmed.length ? ' The egg gets warmer.' : credit.counts ? ' (No egg in the nest.)' : '';
+    const egg = found ? ' He found his first egg!' : ready.length ? ' An egg is ready to hatch!' : warmed.length ? ' The egg gets warmer.' : credit.counts ? ' (No egg in the nest.)' : '';
     $('#said').textContent = `${name}: ${WHY[credit.why]}${below}${coins ? ` +${coins} ${coin}.` : ''}${egg}`;
     draw();
   }

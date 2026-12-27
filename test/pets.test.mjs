@@ -132,7 +132,16 @@ test('a counted win earns coins and warms only the egg in the nest; a win that d
   assert.deepEqual(after.warmed.map((e) => e.id), [1]);
   assert.deepEqual(after.ready, []);
   assert.deepEqual(start.eggs.map((e) => e.wins), [0, 0], 'the old state is untouched');
-  assert.deepEqual(beatBoss(start, NO, 3, mini), { state: start, coins: 0, warmed: [], ready: [] });
+  assert.deepEqual(beatBoss(start, NO, 3, mini), { state: start, coins: 0, warmed: [], ready: [], found: null });
+});
+
+test('the first win that counts finds his first egg, once', () => {
+  assert.equal(beatBoss(emptyPets(), NO, 3, mini).found, null);
+  const first = beatBoss(emptyPets(), YES, 3, mini);
+  assert.deepEqual(first.found, { id: 1, type: 'plain', wins: 0 });
+  assert.deepEqual(first.state.eggs, [first.found]);
+  const hatched = { ...first.state, eggs: [] };
+  assert.equal(beatBoss(hatched, YES, 3, mini).found, null);
 });
 
 test('a ready egg leaves the nest to the next egg, and waits to be hatched', () => {
