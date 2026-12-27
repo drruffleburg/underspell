@@ -70,11 +70,12 @@ button { background: #000; cursor: pointer; }
 .menu button:focus::before { color: var(--red); }
 
 .results h2 { margin: 30px 0 0; font-size: 60px; font-weight: normal; letter-spacing: 2px; }
-.results .stars { font-size: 62px; line-height: 58px; color: var(--yellow); letter-spacing: 10px; }
-.results .stars span { color: #3a3a44; }
+.results .stars { font-size: 62px; line-height: 58px; letter-spacing: 10px; }
 .results p { margin: 8px 48px; line-height: 28px; }
 .results .practice { margin-top: 16px; color: var(--green); font-size: 32px; line-height: 32px; }
 .dim { color: var(--dim); }
+.stars { color: var(--yellow); }
+.stars span { color: #3a3a44; } /* the ones not won */
 
 .scores { padding: 24px 40px; }
 .scores h2 { margin: 0 0 10px; font-size: 48px; font-weight: normal; }
@@ -83,9 +84,9 @@ button { background: #000; cursor: pointer; }
 .scores th { position: sticky; top: 0; background: #000; color: var(--dim); font-weight: normal; }
 .scores td, .scores th { padding: 5px 8px 5px 0; vertical-align: top; text-align: left; }
 .scores td:not(:last-child), .scores th { white-space: nowrap; }
-.scores .stars { color: var(--yellow); }
 
-#mute { position: absolute; right: 12px; top: 10px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
+#mute, #music { position: absolute; right: 12px; top: 10px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
+#music { top: 30px; }
 .fly { position: absolute; font-size: 48px; color: var(--yellow); pointer-events: none; text-shadow: 2px 2px 0 #000; }
 
 /* Floor lesson card, shown at the start of a tower battle (reuses the #miss box) */
@@ -95,7 +96,6 @@ button { background: #000; cursor: pointer; }
 /* Mastery towers */
 .towers h2, .tower h2 { margin: 26px 0 4px; font-size: 52px; font-weight: normal; }
 .towers p { margin: 6px 40px; line-height: 28px; }
-.towers .more { margin-top: 24px; font-size: 22px; }
 .tower { position: absolute; inset: 0; text-align: left; padding: 0 32px; }
 .tower h2 { margin-top: 14px; font-size: 44px; }
 .tower > .dim { margin: 0; font-size: 22px; }
@@ -103,8 +103,7 @@ button { background: #000; cursor: pointer; }
 .floors button { display: flex; align-items: baseline; gap: 10px; flex: none; border: 0; padding: 3px 8px; text-align: left; font-size: 24px; outline: none; }
 .floors button .num { width: 28px; text-align: right; color: var(--dim); }
 .floors button .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.floors button .stars { color: var(--yellow); font-size: 20px; letter-spacing: 1px; }
-.floors button .stars span { color: #3a3a44; }
+.floors button .stars { font-size: 20px; letter-spacing: 1px; }
 .floors button:focus { background: #222232; color: var(--yellow); }
 .floors button:disabled { color: #4a4a58; cursor: default; }
 .floor-info { position: absolute; left: 396px; top: 92px; width: 220px; height: 318px; text-align: center; }
@@ -115,7 +114,7 @@ button { background: #000; cursor: pointer; }
 .floor-info .boss { font-size: 26px; }
 .floor-info .skill { color: var(--yellow); font-size: 22px; }
 .floor-info .tip { color: var(--dim); font-size: 19px; line-height: 20px; }
-.tower .menu { position: absolute; bottom: 14px; left: 0; width: 100%; display: flex; justify-content: center; }
+.tower .menu { left: 0; }
 .results .unlocked { color: var(--green); font-size: 30px; }
 
 /* Weekly words: a grid of weeks */
@@ -126,13 +125,11 @@ button { background: #000; cursor: pointer; }
 .week-grid button { display: flex; flex-direction: column; align-items: center; border: 3px solid #3a3a44; padding: 1px 0 2px; outline: none; background: none; line-height: 1; }
 .week-grid .label { font-size: 14px; color: var(--dim); }
 .week-grid .num { font-size: 32px; }
-.week-grid .stars { height: 16px; font-size: 16px; color: var(--yellow); letter-spacing: 1px; }
-.week-grid .stars span { color: #3a3a44; }
+.week-grid .stars { height: 16px; font-size: 16px; letter-spacing: 1px; }
 .week-grid .now { border-color: var(--yellow); }
-.week-grid .now .stars { color: var(--yellow); }
 .week-grid button:focus { background: #222232; color: var(--yellow); border-color: #fff; }
 .week-info { position: absolute; bottom: 52px; width: 100%; margin: 0; font-size: 22px; color: var(--yellow); }
-#screen .weeks .menu { position: absolute; bottom: 8px; left: 0; width: 100%; display: flex; justify-content: center; }
+#screen .weeks .menu { bottom: 8px; }
 
 /* Typing battles: the line to type and the hint keyboard take the dialogue's place */
 #battle.typing #dialogue { top: 250px; height: 70px; padding: 6px 16px; }
@@ -143,7 +140,6 @@ button { background: #000; cursor: pointer; }
 #type-text .ok { color: #fff; }
 #type-text .slip { color: var(--red); }
 #type-text .at { color: var(--yellow); box-shadow: inset 0 -3px 0 var(--yellow); }
-#type-text .at.space { box-shadow: inset 0 -3px 0 var(--yellow); }
 #type-text .at.bad { color: #000; background: var(--red); box-shadow: none; }
 #typeline.shake { animation: shake .2s steps(4); }
 #type-note { position: absolute; right: 8px; bottom: 1px; font-size: 18px; color: var(--dim); }
@@ -171,11 +167,8 @@ button { background: #000; cursor: pointer; }
 #type-text .enter { font-size: .7em; margin: 0 .4em 0 .15em; }
 #finger { position: absolute; right: 0; bottom: 0; width: 150px; text-align: right; color: var(--yellow); font-size: 22px; }
 
-#music { position: absolute; right: 12px; top: 30px; border: 0; padding: 4px; font-size: 18px; color: var(--dim); background: none; }
-#hud .typing-stat { color: var(--dim); font-size: 22px; }
 
 /* Results of a typing battle */
-.results .typing-line { color: #fff; }
 .results .best { display: inline-block; margin-top: 4px; padding: 0 10px; color: #000; background: var(--yellow); }
 /* The missed-line box stacks its rows, so a long line or slip list pushes the hint down instead of under it */
 #miss.typing-miss { top: 206px; height: 208px; padding: 10px 20px; display: flex; flex-direction: column; }
@@ -226,7 +219,6 @@ button { background: #000; cursor: pointer; }
 #miss.math-miss .hint { position: static; margin-top: 4px; }
 .results .quick { color: var(--yellow); }
 .tower .due { color: var(--yellow); }
-.tower .menu { gap: 18px; }
 .tower .menu button { font-size: 24px; padding: 4px 22px; }
 
 /* The fact chart */
@@ -254,8 +246,7 @@ button { background: #000; cursor: pointer; }
 .world .prompt p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .world .prompt b { font-weight: normal; color: var(--yellow); }
 .world .prompt .key { position: absolute; right: 12px; color: var(--yellow); background: #000; padding-left: 10px; }
-.world .gold, .world .st { color: var(--yellow); }
-.world .st.off { color: #3a3a44; }
+.world .gold { color: var(--yellow); }
 .world .place { position: absolute; left: 0; right: 0; top: 16px; text-align: center; opacity: 0; pointer-events: none; text-shadow: 3px 3px 0 #000; }
 .world .place b { display: block; font-weight: normal; font-size: 40px; color: var(--yellow); letter-spacing: 2px; }
 .world .place span { font-size: 22px; color: #fff; }

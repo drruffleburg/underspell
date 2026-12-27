@@ -91,5 +91,5 @@ function typingNumbers({ tower, preview }, summary, won, lastBest) {
     if (speed <= lastBest) line = `${rate}  ·  your best ${lastBest}`;
     else line = lastBest ? `<span class="best">NEW BEST: ${rate}</span>` : `${rate}: your best so far`;
   }
-  return `<p class="typing-line">${summary.accuracy}% of keys right  ·  ${summary.firstTry}/${summary.total} lines clean</p><p>${line}</p>`;
+  return `<p>${summary.accuracy}% of keys right  ·  ${summary.firstTry}/${summary.total} lines clean</p><p>${line}</p>`;
 }

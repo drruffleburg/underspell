@@ -8,7 +8,7 @@
 // days, with no miss since. Stars and floor clears never depend on speed.
 
 const DAY = 24 * 60 * 60 * 1000;
-export const dayOf = (time) => new Date(time).toLocaleDateString('en-CA'); // 2026-12-12, local time
+const dayOf = (time) => new Date(time).toLocaleDateString('en-CA'); // 2026-12-12, local time
 
 /** An empty memory: { facts: { "9+6": {...} }, copyMs: [recent times to type a number] } */
 export const emptyMemory = () => ({ facts: {}, copyMs: [] });

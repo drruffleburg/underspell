@@ -1,6 +1,6 @@
-// WANDER BELOW: the same towers and battles, reached by walking a cave (drawn
-// by src/ui/underworld.js). While exploring, every way back to "the tower"
-// leads to the tower's rooms instead of its floor list.
+// WANDER BELOW: the same towers and battles, reached by walking a cave
+// (src/world/). While exploring, every way back to "the tower" leads to the
+// tower's rooms instead of its floor list.
 import { claimScreen, openScreen } from './menu.js';
 import { factsDue, mathButtons } from './math-tools.js';
 import { title } from './title.js';
@@ -9,9 +9,10 @@ import { weekly } from './weekly.js';
 import { countCleared, highestUnlocked, isUnlocked } from '../engine/towers.js';
 import { loadProgress } from '../engine/storage.js';
 import { game, loadBoss } from '../game.js';
-import { bossImages } from '../ui/scene.js';
-import { sfx, TRACKS } from '../ui/sound.js';
-import { openRoom, openWorld } from '../ui/underworld.js';
+import { bossImages } from '../ui/boss-art.js';
+import { TRACKS } from '../ui/sound.js';
+import { openWorld } from '../world/cave.js';
+import { openRoom } from '../world/room.js';
 
 let exploring = false;
 export const isExploring = () => exploring;
@@ -27,7 +28,6 @@ export function underworld(at) {
     onTower: (tower) => towerRoom(tower, -1, 'door'),
     onBoard: () => weekly(),
     onLeave: title,
-    sfx,
   });
 }
 
@@ -44,7 +44,6 @@ export async function towerRoom(tower, index, arrive) {
   const isMath = tower.kind === 'math';
   openRoom(openScreen('', leave, TRACKS[tower.kind]), {
     tower,
-    kind: tower.kind,
     index: at,
     arrive,
     boss,
@@ -55,11 +54,10 @@ export async function towerRoom(tower, index, arrive) {
       cleared: Boolean(progress[f.id]),
       stars: progress[f.id]?.stars ?? 0,
     })),
-    extras: isMath ? mathButtons(tower, progress) : [],
-    panelNote: isMath ? [`${countCleared(tower, progress)} of ${tower.floors.length} floors cleared`, factsDue(tower, progress)].filter(Boolean).join('  ·  ') : '',
+    tools: isMath ? mathButtons(tower, progress) : [],
+    note: isMath ? [`${countCleared(tower, progress)} of ${tower.floors.length} floors cleared`, factsDue(tower, progress)].filter(Boolean).join('  ·  ') : '',
     onFight: () => startFloor(tower, at),
     goFloor: (i, how) => towerRoom(tower, i, how),
     onExit: leave,
-    sfx,
   });
 }

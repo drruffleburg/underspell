@@ -37,7 +37,7 @@ export function parseFact(text) {
 }
 
 /** Where a fact sits on the fact chart: "9+6" or "6x7". Only facts up to 10 and 10 are charted. */
-export const factKey = (op, a, b) => (a <= 10 && b <= 10 ? `${a}${op}${b}` : null);
+const factKey = (op, a, b) => (a <= 10 && b <= 10 ? `${a}${op}${b}` : null);
 
 /**
  * One fact asked in one form. Returns null when the form makes no sense for

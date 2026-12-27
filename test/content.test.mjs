@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { bosses, names, read, readAll, root } from './files.mjs';
 import { TOWER_FILES } from '../src/game.js';
+import { ATTACKS } from '../src/ui/attacks.js';
+import { FACES, MOTIONS } from '../src/ui/boss-art.js';
 
 // The dialogue box holds two lines of about 47 characters.
 const FITS = 92;
@@ -20,7 +22,7 @@ test('every boss has the lines and art the game uses', () => {
   for (const id of bosses) {
     const boss = read(`bosses/${id}.json`);
     for (const kind of ['intro', 'again', 'hit', 'comeback', 'miss', 'half', 'last', 'win', 'rest', 'flee']) assert.ok(boss.lines[kind], `${id} needs "${kind}" lines`);
-    for (const image of [...boss.layers.map((l) => l.image).filter((n) => n !== 'face'), 'idle', 'smug', 'hurt', 'beaten']) {
+    for (const image of [...boss.layers.map((l) => l.image).filter((n) => n !== 'face'), ...FACES]) {
       assert.ok(existsSync(new URL(`assets/bosses/${id}/${image}.png`, root)), `${id}/${image}.png`);
     }
   }
@@ -38,11 +40,10 @@ test('every tower floor has a boss that exists, and sentences fit on screen', ()
 
 test('there are enough bosses for a 30-floor tower, each using an attack and motions the game knows', () => {
   assert.ok(bosses.length >= 30, `only ${bosses.length} bosses`);
-  const scene = readFileSync(new URL('src/ui/scene.js', root), 'utf8');
   for (const id of bosses) {
     const boss = read(`bosses/${id}.json`);
-    assert.ok(['dust', 'ink', 'pen'].includes(boss.attack) || scene.includes(`boss.attack === '${boss.attack}'`), `${id}: unknown attack ${boss.attack}`);
-    for (const { motion } of boss.layers) assert.ok(motion === 'still' || scene.includes(`layer.motion === '${motion}'`), `${id}: unknown motion ${motion}`);
+    assert.ok(ATTACKS[boss.attack], `${id}: unknown attack ${boss.attack}`);
+    for (const { motion } of boss.layers) assert.ok(MOTIONS[motion], `${id}: unknown motion ${motion}`);
   }
 });
 

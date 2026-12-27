@@ -31,7 +31,7 @@ function showProblem(q) {
   input.inputMode = ['number', 'estimate'].includes(q.answer) ? 'decimal' : 'text';
   const pic = q.picture ? tenFrames(q.picture, 'big') : '';
   const howTo = ANSWER_NOTE[q.answer] ? `<span class="problem-note">${escapeHtml(ANSWER_NOTE[q.answer])}</span>` : '';
-  problem.innerHTML = `${pic}<p class="problem-text">${problemHtml(q.text, escapeHtml)}</p>${howTo}`;
+  problem.innerHTML = `${pic}<p class="problem-text">${problemHtml(q.text)}</p>${howTo}`;
   problem.classList.toggle('long', q.text.length > 18);
   problem.classList.toggle('with-pic', Boolean(pic));
   problem.hidden = false;
@@ -59,7 +59,7 @@ const answerText = (value) => escapeHtml(SAY[value] ?? value);
 function solved(q) {
   const right = `<span class="good">${answerText(q.expected)}</span>`;
   if (q.picture) return `It's ${right}`;
-  const html = problemHtml(q.text, escapeHtml);
+  const html = problemHtml(q.text);
   return html.includes('class="blank"') ? html.replace(/<span class="blank">[_?]<\/span>/, right) : `${html}: ${right}`;
 }
 

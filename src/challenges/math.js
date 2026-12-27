@@ -23,7 +23,7 @@ import { reviewedFloors } from '../engine/towers.js';
 
 // ------------------------------------------------------------- answers
 /** What an answer box lets through, per kind of answer. */
-export const ACCEPTS = {
+const ACCEPTS = {
   number: /[0-9.,]/,
   estimate: /[0-9.,]/,
   remainder: /[0-9rR ]/,
@@ -33,7 +33,7 @@ export const ACCEPTS = {
   pc: /[pPcC]/,
 };
 /** Single-key answers: the box holds one key, the last one pressed. */
-export const SINGLE_KEY = new Set(['compare', 'yn', 'pc']);
+const SINGLE_KEY = new Set(['compare', 'yn', 'pc']);
 /** A short note beside the answer box saying how to answer. */
 export const ANSWER_NOTE = { remainder: 'Remainder: 7 r 1', fraction: 'Like 3/8', compare: '< > or =', yn: 'Y yes · N no', pc: 'P prime · C composite' };
 

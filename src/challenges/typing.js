@@ -8,7 +8,7 @@ import { reviewedFloors } from '../engine/towers.js';
 // ------------------------------------------------------------- keys and fingers
 
 /** Which finger presses each key, for touch typing on a US keyboard. */
-export const FINGERS = {
+const FINGERS = {
   'left pinky': 'qaz',
   'left ring': 'wsx',
   'left middle': 'edc',
@@ -41,7 +41,7 @@ export function keyFor(ch) {
  * without a keypad, the number row and the big Enter type the same characters.
  * In a ten-key line, "\n" stands for Enter.
  */
-export const PAD_FINGERS = {
+const PAD_FINGERS = {
   pointer: '147',
   middle: '258/',
   ring: '369.*',

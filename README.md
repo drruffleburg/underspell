@@ -18,7 +18,7 @@ WANDER BELOW on the title screen opens a small cave to walk around: a menu you c
 - Inside, the door leads to the **lobby**. Every floor is a room: its boss guards the stairs up behind a locked gate, until the boss is beaten. Stairs down lead back. The **elevator** rides to any open floor. Math lobbies have a board with TEST OUT, REFRESH and FACT CHART. The top floor has a trophy that turns gold.
 - After a battle, TOWER leads back to that floor's room.
 
-All of it is drawn in code in `src/ui/underworld.js` (no image files besides the bosses). A new tower needs a spot in `SPOTS` there; until it has one it takes a spare spot in its area (`npm test` checks).
+All of it is drawn in code in `src/world/` (no image files besides the bosses). A new tower needs a spot in `SPOTS` in `src/world/map.js`; until it has one it takes a spare spot in its area (`npm test` checks).
 
 ## Weekly words
 
@@ -154,7 +154,8 @@ Pets are saved per browser. `http://localhost:5173/pets.html` is a test page for
 | `src/battle/` | A battle on screen. `fight.js` is the flow, and `spelling.js`, `typing.js` and `math.js` are what differs |
 | `src/challenges/` | The questions and what counts as right, one file per kind of battle. No graphics, unit tested |
 | `src/engine/` | The rules: hearts and stars (`battle.js`), open floors (`towers.js`), fact memory (`facts.js`), pets and eggs (`pets.js`), what is saved (`storage.js`). No graphics, unit tested |
-| `src/ui/` | Pixel drawing, sound and small page helpers. `underworld.js` is the walkable cave and tower rooms |
+| `src/world/` | The Underworld. `cave.js` is walking about outside, `room.js` is inside a tower, `map.js` is the layout, and the rest draw things |
+| `src/ui/` | The battle's drawing, sound and small page helpers. A boss file's `motion` and `attack` names are in `boss-art.js` and `attacks.js` |
 | `towers/`, `typing/`, `math/` | Tower floors, with their words, lines or facts |
 | `pets/pets.json`, `pets.html` | Pets and eggs: placeholder data and a test page. The screens are in `src/screens/pets.js` |
 | `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor |
