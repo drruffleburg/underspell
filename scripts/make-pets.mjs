@@ -1,300 +1,89 @@
-// Draws the sample pets and eggs. Usage: npm run pets
-// Every picture is a 48x48 PNG: a pet has idle and happy, an egg has whole,
-// cracked and hatching. You can skip this script and paint over the PNGs in any
-// pixel editor. Re-running OVERWRITES them. To redraw only some:
-// npm run pets -- pip starry
-import { mkdirSync } from 'node:fs';
+// Draws the pets and eggs into assets/. How to add a pet is in pets/README.md.
+//   npm run pets                        everything
+//   npm run pets -- g3                  one set
+//   npm run pets -- g3-04 week-12 eggs  some pets, or the eggs
+//   npm run pets -- g3 --sheet g3.png   also one big picture of them all, to look at
+//   npm run pets -- --todo              lists the pets still to draw
+// Re-running OVERWRITES the PNGs. A pet painted by hand has no drawing in
+// scripts/pets/ and no "placeholder" in its set file, so it is left alone.
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { Pix } from './png.mjs';
+import { CELL, paint, problems, S } from './pets/draw.mjs';
+import { EGGS } from './pets/eggs.mjs';
+import { placeholder } from './pets/placeholder.mjs';
+import { buildCatalog } from '../src/engine/pet-catalog.js';
 
-const S = 48, MID = 23.5;
-const only = process.argv.slice(2);
+const root = new URL('../', import.meta.url);
+const read = (path) => JSON.parse(readFileSync(new URL(path, root)));
+const options = process.argv.slice(2);
+const sheetFile = options.includes('--sheet') ? options.splice(options.indexOf('--sheet'), 2)[1] : null;
+const only = options.filter((o) => !o.startsWith('--'));
+
+const settings = read('pets/catalog.json');
+const catalog = buildCatalog(settings, Object.fromEntries(settings.sets.map(({ id }) => [id, read(`pets/sets/${id}.json`)])));
+
+/** The drawings of a set: scripts/pets/<set>.mjs, if anyone has started it. */
+async function drawingsOf(id) {
+  const file = new URL(`scripts/pets/${id}.mjs`, root);
+  return existsSync(file) ? (await import(file)).default : {};
+}
+
 function save(folder, id, pictures) {
-  if (only.length && !only.includes(id)) return;
-  const dir = new URL(`../assets/${folder}/${id}/`, import.meta.url).pathname;
+  const dir = new URL(`assets/${folder}/${id}/`, root).pathname;
   mkdirSync(dir, { recursive: true });
   for (const [name, p] of Object.entries(pictures)) p.save(`${dir}${name}.png`);
 }
-const K = '#000000', WH = '#ffffff', PINK = '#ff9fc0';
 
-/** draw(p, happy) paints one picture; each pet is painted twice. */
-function pet(id, draw) {
-  const paint = (happy) => { const p = new Pix(S, S); draw(p, happy); return p; };
-  save('pets', id, { idle: paint(false), happy: paint(true) });
-}
-/** Two eyes: shiny when idle, closed and smiling (^ ^) when happy. */
-function eyes(p, xs, y, happy, color = K) {
-  for (const x of xs) {
-    if (happy) p.path([[x - 2, y + 1], [x, y - 1], [x + 2, y + 1]], color);
-    else p.rect(x - 1, y - 2, 3, 5, color).rect(x - 1, y - 2, 1, 2, WH);
-  }
-}
-const cheeks = (p, xs, y, color = PINK) => { for (const x of xs) p.rect(x - 1, y, 3, 1, color); };
-/** A small smile, or an open one when happy. */
-function mouth(p, x, y, happy, color = K) {
-  if (happy) p.rect(x - 2, y, 5, 1, color).rect(x - 1, y + 1, 3, 2, '#ff5a72').rect(x - 2, y + 1, 1, 1, color).rect(x + 2, y + 1, 1, 1, color);
-  else p.set(x - 2, y, color).set(x + 2, y, color).rect(x - 1, y + 1, 3, 1, color);
-}
-/** Darkens the lower right of a round part, with a checkered edge like the bosses have. */
-function round(p, from, to, cx, cy, rx, ry) {
-  const far = (x, y, k) => ((x - cx + rx * 0.18) / (rx * k)) ** 2 + ((y - cy + ry * 0.2) / (ry * k)) ** 2 > 1;
-  p.shade(from, to, (x, y) => far(x, y, 1.06) || (far(x, y, 0.92) && (x + y) % 2 === 0));
-}
+const known = new Set(['eggs', ...catalog.sets.map((s) => s.id), ...catalog.pets.map((p) => p.id)]);
+for (const name of only) if (!known.has(name)) throw new Error(`No set or pet called "${name}"`);
 
-// ------------------------------------------------------------- COMMON
-pet('pip', (p, happy) => { // a chick still wearing the top of its egg
-  const y1 = '#ffd84a', y2 = '#e0a020', or = '#ff8a3c', shell = '#f4ecd8', shellD = '#cbbf9f';
-  p.line(18, 41, 18, 45, or, 2).line(29, 41, 29, 45, or, 2).rect(15, 45, 6, 1, or).rect(27, 45, 6, 1, or);
-  p.ellipse(MID, 29, 14, 13.5, y1);
-  round(p, y1, y2, MID, 29, 14, 13.5);
-  if (happy) p.poly([[10, 28], [2, 18], [12, 36]], y1).poly([[37, 28], [46, 18], [35, 36]], y2);
-  else p.ellipse(9.5, 32, 3, 6, y1).ellipse(37.5, 32, 3, 6, y2);
-  p.poly([[11, 20], [12, 12], [16, 6], [23.5, 3], [31, 6], [35, 12], [37, 20], [33, 17], [29, 21], [24, 17], [19, 21], [15, 17]], shell);
-  p.shade(shell, shellD, (x, y) => x > 30 || (x > 27 && (x + y) % 2 === 0));
-  p.rect(18, 9, 2, 2, shellD).rect(25, 12, 2, 1, shellD);
-  p.outline(K).outline(WH);
-  eyes(p, [17, 30], 26, happy);
-  cheeks(p, [14, 33], 30);
-  p.poly([[20, 28], [28, 28], [24, happy ? 35 : 33]], or).rect(21, 30, 6, 1, '#c25a18');
-});
-
-pet('dot', (p, happy) => { // a ladybug with six spots
-  const red = '#ff4d5e', redD = '#b3243a', ink = '#2b2440', inkL = '#4a3f6b';
-  for (const [x, y] of [[6, 24], [5, 31], [8, 37]]) p.line(x, y, x + 6, y - 2, ink, 2).line(47 - x, y, 41 - x, y - 2, ink, 2);
-  p.ellipse(MID, 24, 16.5, 16, red);
-  round(p, red, redD, MID, 24, 16.5, 16);
-  p.rect(23, 8, 2, 24, ink);
-  for (const [x, y] of [[16, 14], [11, 21], [17, 24]]) p.ellipse(x, y, 2.6, 2.6, ink).ellipse(47 - x, y, 2.6, 2.6, ink);
-  p.ellipse(14, 11, 2, 1, '#ff9aa6');
-  p.ellipse(MID, 36, 11, 8, ink);
-  p.shade(ink, inkL, (x, y) => y > 28 && y < 32 && x > 17 && x < 30 && (x + y) % 2 === 0);
-  p.outline(K).outline(WH);
-  for (const x of [18, 29]) p.ellipse(x, 35, 3, 3.5, WH);
-  eyes(p, [18, 29], 35, happy);
-  p.rect(22, 40, 4, 1, WH);
-  if (happy) p.rect(23, 41, 2, 1, '#ff5a72');
-  cheeks(p, [14, 33], 39);
-});
-
-// ------------------------------------------------------------- UNCOMMON
-pet('sproutle', (p, happy) => { // a turtle with a sprout growing on its shell
-  const skin = '#a8e07a', skinD = '#6fae4a', shell = '#8a5a34', shellL = '#b98350', rim = '#e0b878', leaf = '#5fd068', leafD = '#2f8f48';
-  p.path([[29, 17], [29, 11], [28, 7]], leafD, 2);
-  p.ellipse(22, 6, 6, 3, leaf).ellipse(35, 5, 6, 3, leaf).line(18, 6, 26, 7, leafD).line(31, 6, 39, 4, leafD);
-  for (const x of [17, 37]) p.ellipse(x, 39, 4.5, 5, skin).rect(x - 4, 42, 9, 2, skinD);
-  p.poly([[42, 36], [47, 39], [42, 39]], skin);
-  p.ellipse(29, 31, 16, 15, shell).each((x, y) => { if (y > 37 && p.get(x, y) === shell) p.set(x, y, null); });
-  for (const x of [17, 37]) p.ellipse(x, 40, 4.5, 4, skin).rect(x - 4, 43, 9, 1, skinD);
-  p.rect(13, 35, 33, 3, rim);
-  for (const [x, y] of [[23, 24], [34, 24], [28.5, 31], [18, 31], [39, 31]]) p.poly([[x - 4, y], [x - 2, y - 3], [x + 2, y - 3], [x + 4, y], [x + 2, y + 3], [x - 2, y + 3]], shellL);
-  p.shade(shellL, shell, (x, y) => x > 32 && (x + y) % 2 === 0);
-  p.ellipse(11, happy ? 25 : 28, 9.5, 9, skin);
-  round(p, skin, skinD, 11, happy ? 25 : 28, 9.5, 9);
-  p.outline(K).outline(WH);
-  const y = happy ? 24 : 27;
-  eyes(p, [7, 14], y, happy);
-  cheeks(p, [4, 17], y + 4);
-  mouth(p, 10, y + 4, happy);
-});
-
-pet('tadpop', (p, happy) => { // a tadpole who carries his pond in a bubble
-  const blue = '#4f8dff', blueD = '#2c55b8', belly = '#cfe4ff', water = '#1c3f6e', waterD = '#142c52', glass = '#a6dcff';
-  p.ellipse(MID, 24, 21, 21, water).shade(water, waterD, (x, y) => y > 33 || (y > 30 && (x + y) % 2 === 0));
-  p.path(happy ? [[31, 27], [37, 24], [38, 18], [34, 14]] : [[31, 28], [37, 29], [40, 25], [38, 20]], blueD, 4);
-  p.path(happy ? [[31, 26], [36, 23], [37, 18], [34, 14]] : [[31, 27], [36, 28], [39, 25], [38, 20]], blue, 2);
-  p.ellipse(20, 26, 12, 10.5, blue);
-  round(p, blue, blueD, 20, 26, 12, 10.5);
-  p.ellipse(18, 32, 7, 4, belly);
-  p.ellipse(13, 38, 2, 1, blueD).ellipse(26, 38, 2, 1, blueD);
-  p.ring(MID, 24, 22, 22, glass, 1.4);
-  p.path([[9, 14], [12, 10], [16, 7]], WH, 2).rect(7, 18, 2, 2, WH);
-  for (const [x, y] of [[32, 36], [36, 31], [30, 9]]) p.rect(x, y - 1, 2, 4, glass).rect(x - 1, y, 4, 2, glass).rect(x, y, 2, 2, water);
-  eyes(p, [15, 25], 24, happy);
-  cheeks(p, [11, 29], 28);
-  mouth(p, 20, 28, happy);
-});
-
-// ------------------------------------------------------------- RARE
-pet('flicker', (p, happy) => { // a fox whose tail is a flame
-  const fur = '#ff8f3f', furD = '#c95a1c', cream = '#ffe9cc', dark = '#5a2a1c', f1 = '#ff5a2c', f2 = '#ffb02c', f3 = '#fff1a0';
-  const up = happy ? -3 : 0;
-  p.path([[29, 42], [37, 41], [39, 34]], furD, 4);
-  p.poly([[32, 33], [32, 23 + up], [35, 26], [36, 13 + up], [40, 22], [43, 17 + up], [45, 31], [42, 39], [35, 39]], f1);
-  p.poly([[34, 34], [34, 28], [37, 30], [38, 20 + up], [40, 27], [42, 25], [43, 33], [40, 38], [36, 38]], f2);
-  p.poly([[36, 35], [38, 28], [41, 33], [40, 37], [37, 37]], f3);
-  p.ellipse(19, 38, 10, 8, fur).ellipse(19, 39, 5, 7, cream);
-  p.rect(11, 43, 6, 3, dark).rect(21, 43, 6, 3, dark);
-  p.poly([[5, 20], [5, 4], [16, 13]], fur).poly([[33, 20], [33, 4], [22, 13]], fur);
-  p.poly([[7, 14], [7, 8], [12, 13]], dark).poly([[31, 14], [31, 8], [26, 13]], dark);
-  p.ellipse(19, 22, 15, 11, fur);
-  round(p, fur, furD, 19, 22, 15, 11);
-  p.ellipse(11, 27, 6, 4.5, cream).ellipse(27, 27, 6, 4.5, cream).ellipse(19, 28, 6, 4, cream);
-  p.outline(K).outline(WH);
-  eyes(p, [12, 26], 21, happy);
-  cheeks(p, [8, 30], 25);
-  p.rect(18, 25, 3, 2, K);
-  mouth(p, 19, 28, happy);
-});
-
-pet('nimbat', (p, happy) => { // half bat, half rain cloud
-  const fur = '#7d5fd0', furD = '#4f3596', wing = '#5a3fa8', wingD = '#3a2675', cloud = '#dfe8ff', cloudD = '#a9b8e6', drop = '#5fb4ff', ear = '#ffb3cf';
-  const lift = happy ? -6 : 0;
-  const wingPoints = [[14, 24], [8, 14 + lift], [1, 11 + lift], [2, 20 + lift], [0, 28 + lift], [5, 27 + lift], [7, 33 + lift], [11, 29], [15, 33]];
-  p.poly(wingPoints, wing).poly(wingPoints.map(([x, y]) => [47 - x, y]), wingD);
-  p.line(13, 25, 3, 13 + lift, wingD).line(34, 25, 44, 13 + lift, wing);
-  p.poly([[12, 16], [12, 2], [21, 10]], fur).poly([[35, 16], [35, 2], [26, 10]], fur);
-  p.poly([[14, 11], [14, 6], [18, 10]], ear).poly([[33, 11], [33, 6], [29, 10]], ear);
-  p.ellipse(MID, 20, 13, 12, fur);
-  round(p, fur, furD, MID, 20, 13, 12);
-  for (const [x, y, r] of [[14, 32, 5], [20, 35, 6], [27, 35, 6], [33, 32, 5], [23.5, 32, 6]]) p.ellipse(x, y, r, r - 0.5, cloud);
-  p.shade(cloud, cloudD, (x, y) => y > 37 || (y > 35 && (x + y) % 2 === 0));
-  p.outline(K).outline(WH);
-  for (const [x, y] of happy ? [[14, 44], [23, 45], [32, 43]] : [[17, 44], [27, 45]]) p.rect(x, y - 1, 2, 3, drop).set(x, y - 2, drop);
-  eyes(p, [18, 29], 19, happy);
-  cheeks(p, [14, 33], 23);
-  mouth(p, MID + 0.5, 22, happy);
-  p.set(21, 24, WH).set(27, 24, WH);
-});
-
-// ------------------------------------------------------------- EPIC
-pet('axolittle', (p, happy) => { // an axolotl with glowing gills
-  const skin = '#ffb3cf', skinD = '#e07aa6', belly = '#ffe3ee', gill = '#5ff0e6', gillD = '#c04a9a';
-  const up = happy ? -2 : 0;
-  for (const side of [(x) => x, (x) => 47 - x]) {
-    for (const [x1, y1, x2, y2] of [[14, 14, 7, 6 + up], [11, 19, 4, 14 + up], [11, 25, 4, 24 + up]]) {
-      p.line(side(x1), y1, side(x2), y2, gillD, 3);
-      p.ellipse(side(x2), y2, 2.3, 2.3, gill).set(side(x2), y2 - 1, WH);
+const drawn = [], todo = [], byHand = [], notes = [];
+for (const set of catalog.sets) {
+  const drawings = await drawingsOf(set.id);
+  for (const id of Object.keys(drawings)) if (!set.pets.some((p) => p.id === id)) notes.push(`${id} is drawn, but it is not in pets/sets/${set.id}.json`);
+  for (const pet of set.pets) {
+    const drawing = drawings[pet.id];
+    if (!drawing) (pet.placeholder ? todo : byHand).push(pet);
+    else if (pet.placeholder) notes.push(`${pet.id} is drawn now: take "placeholder" out of pets/sets/${set.id}.json`);
+    if (only.length && !only.includes(set.id) && !only.includes(pet.id)) continue;
+    if (!drawing && !pet.placeholder) continue;
+    let pictures;
+    try {
+      pictures = paint(drawing ?? placeholder(pet));
+    } catch (error) {
+      throw new Error(`${pet.id} ${pet.name}: ${error.message}`, { cause: error });
     }
+    if (drawing) for (const problem of problems(pictures)) notes.push(`${pet.id} ${pet.name}: ${problem}`);
+    drawn.push({ pet, pictures });
   }
-  p.path([[31, 40], [38, 41], [42, 36]], skinD, 4).path([[31, 39], [37, 40], [41, 36]], skin, 2);
-  p.ellipse(MID, 37, 10, 8, skin).ellipse(MID, 38, 6, 6, belly);
-  p.ellipse(13, 38, 3.5, 2.5, skin).ellipse(34, 38, 3.5, 2.5, skin).ellipse(17, 45, 4, 2, skin).ellipse(30, 45, 4, 2, skin);
-  p.ellipse(MID, 21, 14.5, 11.5, skin);
-  round(p, skin, skinD, MID, 21, 14.5, 11.5);
-  for (const [x, y] of [[17, 13], [22, 11], [28, 13]]) p.rect(x, y, 2, 1, skinD);
-  p.outline(K).outline(WH);
-  eyes(p, [15, 32], 20, happy);
-  cheeks(p, [12, 35], 24, '#ff6f9f');
-  p.path([[18, 24], [20, 26], [27, 26], [29, 24]], K);
-  if (happy) p.rect(20, 26, 8, 2, '#ff5a72').rect(20, 28, 8, 1, K).rect(19, 25, 1, 2, K).rect(28, 25, 1, 2, K);
-});
-
-pet('gemlin', (p, happy) => { // a little cave creature growing crystals
-  const skin = '#3f6f8f', skinD = '#264a66', belly = '#8fc4d8', g1 = '#c98bff', g2 = '#8a4fe0', g3 = '#f0dcff', t1 = '#5ff0d0', t2 = '#2aa892';
-  const gem = (x, y, w, h, lean, light, dark) => {
-    p.poly([[x - w, y], [x - w + lean, y - h * 0.65], [x + lean * 1.6, y - h], [x + w + lean, y - h * 0.65], [x + w, y]], light);
-    p.poly([[x + 1, y], [x + lean * 1.6, y - h], [x + w + lean, y - h * 0.65], [x + w, y]], dark);
-    p.line(x - w + lean + 2, y - h * 0.6, x - w + lean + 2, y - h * 0.3, g3);
-  };
-  gem(10, 27, 4, 14, -4, t1, t2);
-  gem(37, 27, 4, 14, 4, t1, t2);
-  gem(15, 19, 4, 15, -3, g1, g2);
-  gem(32, 19, 4, 15, 3, g1, g2);
-  gem(23.5, 17, 5, 17, 0, g1, g2);
-  p.ellipse(MID, 30, 15.5, 14, skin);
-  round(p, skin, skinD, MID, 30, 15.5, 14);
-  p.ellipse(MID, 36, 9, 7, belly);
-  p.ellipse(8, happy ? 27 : 34, 3, 4, skin).ellipse(39, happy ? 27 : 34, 3, 4, skinD);
-  p.ellipse(16, 44, 5, 2.5, skinD).ellipse(31, 44, 5, 2.5, skinD);
-  p.outline(K).outline(WH);
-  p.poly([[23.5, 32], [27, 36], [23.5, 41], [20, 36]], t1).poly([[24, 32], [27, 36], [24, 41]], t2);
-  for (const x of [17, 30]) if (!happy) p.ellipse(x, 25, 3.5, 4, '#fff1a0');
-  eyes(p, [17, 30], 25, happy, happy ? '#fff1a0' : K);
-  cheeks(p, [12, 35], 29, g1);
-  p.path([[21, 29], [23, 30], [24, 30], [26, 29]], K);
-  p.set(21, 30, WH).set(26, 30, WH);
-});
-
-// ------------------------------------------------------------- LEGENDARY
-pet('emberling', (p, happy) => { // a baby dragon
-  const red = '#f0483f', redD = '#a3222c', gold = '#ffd84a', goldD = '#e09a20', horn = '#fff1d0', wing = '#ff9a3c', wingD = '#c2571c';
-  const up = happy ? -4 : 0;
-  const w = [[15, 28], [9, 16 + up], [2, 15 + up], [5, 21 + up], [2, 26 + up], [7, 27 + up], [7, 32 + up], [14, 34]];
-  p.poly(w, wing).poly(w.map(([x, y]) => [47 - x, y]), wingD);
-  p.line(13, 28, 3, 17 + up, wingD).line(34, 28, 44, 17 + up, wing);
-  p.path([[30, 42], [36, 43], [40, 39]], redD, 4).poly([[36, 39], [41, 31], [45, 39]], gold);
-  p.ellipse(MID, 36, 11, 9.5, red);
-  p.ellipse(MID, 38, 6.5, 7.5, gold);
-  for (const y of [34, 37, 40, 43]) p.rect(18, y, 12, 1, goldD);
-  p.ellipse(16, 45, 5, 2.2, red).ellipse(31, 45, 5, 2.2, redD);
-  p.poly([[14, 13], [9, 2], [19, 9]], horn).poly([[33, 13], [38, 2], [28, 9]], horn);
-  p.ellipse(MID, 18, 14, 11.5, red);
-  round(p, red, redD, MID, 18, 14, 11.5);
-  p.poly([[20, 9], [23.5, 2], [27, 9]], gold).ellipse(MID, 24, 8.5, 5, '#ff8f6a');
-  p.outline(K).outline(WH);
-  eyes(p, [16, 31], 16, happy);
-  cheeks(p, [12, 35], 20);
-  p.rect(20, 22, 2, 1, redD).rect(26, 22, 2, 1, redD);
-  mouth(p, 23.5, 25, happy);
-  if (happy) p.poly([[30, 27], [36, 22], [44, 26], [37, 32]], '#ff5a2c').poly([[33, 27], [37, 24], [41, 26], [37, 30]], '#fff1a0');
-});
-
-pet('starling', (p, happy) => { // a bird made of night sky
-  const sky = '#2b3a8f', skyD = '#1a2260', skyL = '#5a4fd0', gold = '#ffd84a', goldD = '#e09a20', pale = '#cfd8ff', star = '#fff6c8';
-  const up = happy ? -9 : 0;
-  p.path([[28, 38], [35, 42], [41, 43]], skyL, 3).path([[28, 35], [36, 38], [42, 37]], sky, 3).path([[28, 33], [36, 34], [41, 31]], skyL, 2);
-  for (const [x, y] of [[42, 43], [43, 37], [42, 31]]) p.rect(x - 1, y - 1, 3, 3, gold).set(x, y - 2, gold).set(x, y + 2, gold).set(x - 2, y, gold).set(x + 2, y, gold);
-  p.ellipse(21, 29, 14, 13.5, sky);
-  p.shade(sky, skyL, (x, y) => x < 40 && y < 22 && (x + y) % 2 === 0);
-  round(p, sky, skyD, 21, 29, 14, 13.5);
-  p.ellipse(18, 35, 8, 7, pale);
-  p.poly(happy ? [[26, 30], [32, 16], [44, 10], [42, 22], [34, 33]] : [[24, 26], [38, 24], [40, 33], [31, 38], [25, 34]], skyL);
-  p.line(happy ? 30 : 27, happy ? 27 : 29, happy ? 40 : 38, happy ? 15 : 27, sky);
-  p.path([[20, 16], [18, 10], [21, 6]], skyL, 2).path([[23, 16], [25, 11], [29, 9]], skyL, 2);
-  p.line(16, 42, 15, 45, goldD, 2).line(24, 42, 25, 45, goldD, 2);
-  p.outline(K).outline(WH);
-  p.poly([[20, 0], [21.6, 3], [25, 3.4], [22.6, 5.8], [23.4, 9], [20, 7.4], [16.8, 9], [17.4, 5.8], [15, 3.4], [18.4, 3]], gold);
-  for (const [x, y] of [[11, 22], [30, 20], [34, 29], [27, 40], [36, 26]]) if (p.get(x, y)) p.set(x, y, star);
-  for (const [x, y] of [[29, 24], [9, 32]]) p.set(x, y, star).set(x - 1, y, pale).set(x + 1, y, pale).set(x, y - 1, pale).set(x, y + 1, pale);
-  for (const x of [14, 25]) if (!happy) p.ellipse(x, 26, 3, 3.5, WH);
-  eyes(p, [14, 25], 26, happy, happy ? star : K);
-  p.poly([[16, 28], [23, 28], [19.5, happy ? 34 : 32]], gold).rect(17, 30, 5, 1, goldD);
-  cheeks(p, [10, 28], 30);
-});
-
-// ------------------------------------------------------------- the eggs
-/** Half the width of an egg at each height: round at the bottom, narrow at the top. */
-const eggHalf = (y) => { const t = (y - 25) / (y < 25 ? 21 : 18); return Math.abs(t) > 1 ? 0 : 16 * Math.sqrt(1 - t * t) * (y < 25 ? 1 - 0.1 * Math.abs(t) : 1); };
-const inEgg = (x, y) => Math.abs(x - MID) <= eggHalf(y);
-const CRACK = [[7, 23], [12, 27], [16, 22], [21, 28], [25, 22], [30, 27], [34, 23], [40, 26]];
-
-function egg(id, base, dark, light, decorate) {
-  const paint = (stage) => {
-    const p = new Pix(S, S);
-    p.each((x, y) => { if (inEgg(x, y)) p.set(x, y, base); });
-    decorate(p);
-    const all = [...p.d];
-    round(p, base, dark, MID, 25, 16.5, 20);
-    p.ellipse(16, 14, 2.5, 4, light);
-    // Cracks open as it warms: a hairline, then a gap with light coming out.
-    if (stage === 'cracked') p.path(CRACK.slice(2, 6), K);
-    if (stage === 'hatching') {
-      p.path(CRACK, '#ffb02c', 4).path(CRACK, '#fff6c8', 2);
-      p.path([[21, 28], [19, 34], [22, 38]], K).path([[30, 27], [33, 33]], K).path([[25, 22], [27, 15], [24, 11]], K);
-      p.each((x, y) => { if (all[y * S + x] === null) p.set(x, y, null); });
-    }
-    return p.outline(K).outline(WH);
-  };
-  save('eggs', id, { whole: paint('whole'), cracked: paint('cracked'), hatching: paint('hatching') });
 }
-const onEgg = (p, x, y, c) => { if (inEgg(x, y)) p.set(x, y, c); };
 
-egg('speckled', '#f0dfb8', '#c9ab78', '#fffaf0', (p) => {
-  for (const [x, y, r] of [[30, 13, 2.5], [21, 20, 1.6], [34, 24, 2], [13, 27, 2.6], [25, 31, 2], [33, 35, 2.4], [18, 37, 1.8], [11, 20, 1.2], [26, 8, 1.2], [27, 39, 1.2]]) {
-    p.each((x1, y1) => { if (((x1 - x) / r) ** 2 + ((y1 - y) / r) ** 2 <= 1) onEgg(p, x1, y1, '#9a6a3c'); });
-  }
-});
-egg('crystal', '#5fd8d0', '#2a8f9a', '#eafffb', (p) => {
-  // Facets: a few flat faces, each its own shade.
-  const faces = [[[23, 4], [12, 18], [23, 22]], [[23, 4], [35, 18], [23, 22]], [[12, 18], [6, 30], [18, 33], [23, 22]], [[35, 18], [41, 30], [29, 33], [23, 22]], [[18, 33], [29, 33], [23, 22]], [[18, 33], [29, 33], [23, 45]]];
-  const tones = ['#8ff0e6', '#5fd8d0', '#5fd8d0', '#3cb4b8', '#b8fff4', '#3cb4b8'];
-  faces.forEach((f, i) => { const m = new Pix(S, S).poly(f, tones[i]); m.each((x, y, c) => { if (c) onEgg(p, x, y, c); }); });
-  for (const f of faces) for (let i = 1; i < f.length; i++) { const m = new Pix(S, S).line(...f[i - 1], ...f[i], '#d8fffa'); m.each((x, y, c) => { if (c) onEgg(p, x, y, c); }); }
-});
-egg('starry', '#2b2f86', '#171a52', '#8f9aff', (p) => {
-  p.shade('#2b2f86', '#4a3fb0', (x, y) => y < 18 && (x + y) % 2 === 0).shade('#2b2f86', '#4a3fb0', (x, y) => y < 13);
-  const star = (x, y, c, r) => { for (let i = -r; i <= r; i++) { onEgg(p, x + i, y, c); onEgg(p, x, y + i, c); } onEgg(p, x - 1, y - 1, c); onEgg(p, x + 1, y - 1, c); onEgg(p, x - 1, y + 1, c); onEgg(p, x + 1, y + 1, c); };
-  star(30, 17, '#ffd84a', 3);
-  star(14, 28, '#ffd84a', 3);
-  star(30, 35, '#ffd84a', 3);
-  for (const [x, y] of [[22, 9], [24, 25], [36, 26], [20, 38], [11, 21], [18, 18], [26, 42], [35, 31]]) onEgg(p, x, y, '#ffffff');
-});
+const list = (pets) => pets.map((p) => p.id).join(' ');
+if (options.includes('--todo')) {
+  console.log(`${todo.length} of ${catalog.pets.length} pets still to draw:\n${catalog.sets.map((s) => list(todo.filter((p) => p.set === s.id))).filter(Boolean).join('\n')}`);
+} else {
+  for (const { pet, pictures } of drawn) save('pets', pet.id, pictures);
+  const eggs = !only.length || only.includes('eggs');
+  if (eggs) for (const [id, pictures] of Object.entries(EGGS)) save('eggs', id, pictures);
+  console.log(`Drew ${drawn.length} pets${eggs ? ` and ${Object.keys(EGGS).length} eggs` : ''}.${byHand.length ? ` Left alone, painted by hand: ${list(byHand)}` : ''}`);
+}
+for (const note of notes) console.warn(`! ${note}`);
+
+// ------------------------------------------------------------- the sheet
+/** Every pet drawn in this run, two to a row: idle, happy, and the two walking steps. */
+if (sheetFile) {
+  const scale = 4, wide = S * scale, gap = 16, step = CELL * scale;
+  const width = wide * 2 + step + gap * 4, height = wide + gap;
+  const sheet = new Pix(width * 2, height * Math.ceil(drawn.length / 2) + gap).rect(0, 0, width * 2, height * Math.ceil(drawn.length / 2) + gap, '#14121f');
+  drawn.forEach(({ pictures: { idle, happy, walk } }, i) => {
+    const x = (i % 2) * width + gap, y = Math.floor(i / 2) * height + gap;
+    sheet.stamp(idle, x, y, scale).stamp(happy, x + wide + gap, y, scale);
+    for (const n of [0, 1]) {
+      const one = new Pix(CELL, CELL);
+      walk.each((wx, wy, c) => { if (c && Math.floor(wx / CELL) === n) one.set(wx % CELL, wy, c); });
+      sheet.rect(x + (wide + gap) * 2, y + n * (step + gap), step, step, '#3a3450').stamp(one, x + (wide + gap) * 2, y + n * (step + gap), scale);
+    }
+  });
+  sheet.save(sheetFile);
+  console.log(`${sheetFile}: ${drawn.map(({ pet }) => pet.id).join(' ')}, left to right, top to bottom`);
+}

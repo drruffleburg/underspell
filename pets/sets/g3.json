@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "g3-01", "name": "SYLLABLE 1", "level": 1, "types": ["water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-02", "name": "SYLLABLE 2", "level": 1, "types": ["ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-03", "name": "SYLLABLE 3", "level": 1, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-04", "name": "SYLLABLE 4", "level": 2, "types": ["leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-05", "name": "SYLLABLE 5", "level": 2, "types": ["stone", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-06", "name": "SYLLABLE 6", "level": 2, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-07", "name": "SYLLABLE 7", "level": 3, "types": ["storm", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-08", "name": "SYLLABLE 8", "level": 3, "types": ["shadow", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-09", "name": "SYLLABLE 9", "level": 3, "types": ["water", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g3-10", "name": "SYLLABLE 10", "level": "tower", "types": ["ice", "shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

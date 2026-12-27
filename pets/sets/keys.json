@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "keys-01", "name": "KEY PET 1", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-02", "name": "KEY PET 2", "level": 1, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-03", "name": "KEY PET 3", "level": 1, "types": ["water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-04", "name": "KEY PET 4", "level": 2, "types": ["ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-05", "name": "KEY PET 5", "level": 2, "types": ["light", "leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-06", "name": "KEY PET 6", "level": 2, "types": ["leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-07", "name": "KEY PET 7", "level": 3, "types": ["stone", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-08", "name": "KEY PET 8", "level": 3, "types": ["fire", "storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-09", "name": "KEY PET 9", "level": 3, "types": ["storm", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "keys-10", "name": "KEY PET 10", "level": "tower", "types": ["shadow", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "types": [
+    { "id": "fire", "name": "FIRE", "colors": ["#ff8a3c", "#b83a1c", "#ffd84a"], "trail": "rise" },
+    { "id": "water", "name": "WATER", "colors": ["#4f9dff", "#2456b4", "#cfe8ff"], "trail": "rise" },
+    { "id": "leaf", "name": "LEAF", "colors": ["#6fcf5a", "#2f8a44", "#e2f7a8"], "trail": "fall" },
+    { "id": "storm", "name": "STORM", "colors": ["#93a4d8", "#4a5688", "#ffe14a"], "trail": "spark" },
+    { "id": "ice", "name": "ICE", "colors": ["#a6f0ff", "#4aa6c8", "#ffffff"], "trail": "fall" },
+    { "id": "stone", "name": "STONE", "colors": ["#c0a888", "#7a6450", "#f0e4d0"], "trail": "fall" },
+    { "id": "shadow", "name": "SHADOW", "colors": ["#a878e8", "#4a2c86", "#e0c8ff"], "trail": "rise" },
+    { "id": "light", "name": "LIGHT", "colors": ["#ffe27a", "#d89a28", "#ffffff"], "trail": "spark" }
+  ],
+  "rarities": [
+    { "id": "common", "name": "COMMON", "color": "#b9b9c6" },
+    { "id": "uncommon", "name": "UNCOMMON", "color": "#6fdc7a" },
+    { "id": "rare", "name": "RARE", "color": "#5fb4ff" },
+    { "id": "epic", "name": "EPIC", "color": "#c98bff" },
+    { "id": "legendary", "name": "LEGENDARY", "color": "#ffd84a" },
+    { "id": "mythic", "name": "MYTHIC", "color": "#ff6b8a" },
+    { "id": "divine", "name": "DIVINE", "color": "#fff1b0" },
+    { "id": "ethereal", "name": "ETHEREAL", "color": "#7ff0e6" },
+    { "id": "uber-super-rare", "name": "UBER SUPER RARE", "color": "#ff9a4a" },
+    { "id": "legend", "name": "LEGEND", "color": "#ff7ad8" },
+    { "id": "super-legend", "name": "SUPER LEGEND", "color": "#b8ff6a" },
+    { "id": "uber-legend", "name": "UBER LEGEND", "color": "#ffffff" }
+  ],
+  "titles": {
+    "tower": { "name": "TOWER CHAMPION", "color": "#ffe14a" },
+    "week": { "name": "PET OF THE WEEK", "color": "#ffb45f" }
+  },
+  "sets": [
+    { "id": "k1", "rarities": ["common", "uncommon", "rare"] },
+    { "id": "g2", "rarities": ["epic", "legendary", "mythic"] },
+    { "id": "g3", "rarities": ["divine", "ethereal", "uber-super-rare"] },
+    { "id": "g4", "rarities": ["legend", "super-legend", "uber-legend"] },
+    { "id": "keys", "rarities": ["common", "uncommon", "rare"] },
+    { "id": "tenkey", "rarities": ["epic", "legendary", "mythic"] },
+    { "id": "math-ten", "rarities": ["common", "uncommon", "rare"] },
+    { "id": "math-twenty", "rarities": ["epic", "legendary", "mythic"] },
+    { "id": "math-times", "rarities": ["divine", "ethereal", "uber-super-rare"] },
+    { "id": "math-parts", "rarities": ["legend", "super-legend", "uber-legend"] },
+    { "id": "weekly" }
+  ]
+}

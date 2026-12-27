@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "math-ten-01", "name": "TEN PET 1", "level": 1, "types": ["stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-02", "name": "TEN PET 2", "level": 1, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-03", "name": "TEN PET 3", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-04", "name": "TEN PET 4", "level": 2, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-05", "name": "TEN PET 5", "level": 2, "types": ["water", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-06", "name": "TEN PET 6", "level": 2, "types": ["ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-07", "name": "TEN PET 7", "level": 3, "types": ["light", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-08", "name": "TEN PET 8", "level": 3, "types": ["leaf", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-09", "name": "TEN PET 9", "level": 3, "types": ["stone", "water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-ten-10", "name": "TEN PET 10", "level": "tower", "types": ["fire", "leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

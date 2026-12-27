@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "math-times-01", "name": "TIMES PET 1", "level": 1, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-02", "name": "TIMES PET 2", "level": 1, "types": ["leaf"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-03", "name": "TIMES PET 3", "level": 1, "types": ["stone"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-04", "name": "TIMES PET 4", "level": 2, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-05", "name": "TIMES PET 5", "level": 2, "types": ["storm", "shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-06", "name": "TIMES PET 6", "level": 2, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-07", "name": "TIMES PET 7", "level": 3, "types": ["water", "storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-08", "name": "TIMES PET 8", "level": 3, "types": ["ice", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-09", "name": "TIMES PET 9", "level": 3, "types": ["light", "storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-times-10", "name": "TIMES PET 10", "level": "tower", "types": ["leaf", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

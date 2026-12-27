@@ -1,0 +1,15 @@
+{
+  "theme": "Small, round and brand new",
+  "pets": [
+    { "id": "k1-01", "name": "PIP", "level": 1, "types": ["light"], "about": "Hatched last week. Won't take off the hat." },
+    { "id": "k1-02", "name": "DOT", "level": 1, "types": ["leaf"], "about": "Counts her own spots every night. Always six." },
+    { "id": "k1-03", "name": "TADPOP", "level": 1, "types": ["water"], "moves": "float", "about": "Takes his pond everywhere he goes." },
+    { "id": "k1-04", "name": "SPROUTLE", "level": 2, "types": ["leaf", "stone"], "about": "Slow walker. Fast gardener." },
+    { "id": "k1-05", "name": "FLICKER", "level": 2, "types": ["fire"], "about": "Her tail lights up when she knows the answer." },
+    { "id": "k1-06", "name": "NIMBAT", "level": 2, "types": ["storm", "shadow"], "moves": "float", "about": "Half bat, half rain cloud. Sleeps upside down, drips up." },
+    { "id": "k1-07", "name": "AXOLITTLE", "level": 3, "types": ["water", "light"], "about": "Smiles at everything. Even Mondays." },
+    { "id": "k1-08", "name": "GEMLIN", "level": 3, "types": ["stone", "shadow"], "about": "Found it! Whatever you lost, she found it." },
+    { "id": "k1-09", "name": "STARLING", "level": 3, "types": ["shadow", "light"], "moves": "hop", "about": "Made of night sky. Leaves stars on the furniture." },
+    { "id": "k1-10", "name": "EMBERLING", "level": "tower", "types": ["fire", "stone"], "about": "Tiny dragon. Toasts marshmallows by sneezing." }
+  ]
+}

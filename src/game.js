@@ -1,6 +1,7 @@
 // What the game is made of: the settings, the weekly lists, the towers, the
 // bosses and the pets, all loaded from JSON. No screens here, so review.html
 // and pets.html use it too.
+import { buildCatalog } from './engine/pet-catalog.js';
 
 /** The files to load from typing/ and math/. To add a tower, add its file and its name here. */
 export const TOWER_FILES = {
@@ -22,6 +23,13 @@ export async function getJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not load ${url}`);
   return res.json();
+}
+
+/** Every pet, type and rarity: pets/catalog.json and the sets it lists, put together. */
+export async function loadCatalog() {
+  const settings = await getJson('pets/catalog.json');
+  const sets = await Promise.all(settings.sets.map(async ({ id }) => [id, await getJson(`pets/sets/${id}.json`)]));
+  return buildCatalog(settings, Object.fromEntries(sets));
 }
 
 const inOrder = (towers) => towers.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));

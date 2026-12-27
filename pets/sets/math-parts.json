@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "math-parts-01", "name": "PART PET 1", "level": 1, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-02", "name": "PART PET 2", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-03", "name": "PART PET 3", "level": 1, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-04", "name": "PART PET 4", "level": 2, "types": ["water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-05", "name": "PART PET 5", "level": 2, "types": ["ice", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-06", "name": "PART PET 6", "level": 2, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-07", "name": "PART PET 7", "level": 3, "types": ["leaf", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-08", "name": "PART PET 8", "level": 3, "types": ["stone", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-09", "name": "PART PET 9", "level": 3, "types": ["fire", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "math-parts-10", "name": "PART PET 10", "level": "tower", "types": ["storm", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

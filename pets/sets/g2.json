@@ -1,0 +1,15 @@
+{
+  "theme": "",
+  "pets": [
+    { "id": "g2-01", "name": "PATTERN PET 1", "level": 1, "types": ["fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-02", "name": "PATTERN PET 2", "level": 1, "types": ["storm"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-03", "name": "PATTERN PET 3", "level": 1, "types": ["shadow"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-04", "name": "PATTERN PET 4", "level": 2, "types": ["water"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-05", "name": "PATTERN PET 5", "level": 2, "types": ["ice", "light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-06", "name": "PATTERN PET 6", "level": 2, "types": ["light"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-07", "name": "PATTERN PET 7", "level": 3, "types": ["leaf", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-08", "name": "PATTERN PET 8", "level": 3, "types": ["stone", "fire"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-09", "name": "PATTERN PET 9", "level": 3, "types": ["fire", "ice"], "about": "Still being drawn. Come back soon!", "placeholder": true },
+    { "id": "g2-10", "name": "PATTERN PET 10", "level": "tower", "types": ["storm", "stone"], "about": "Still being drawn. Come back soon!", "placeholder": true }
+  ]
+}

@@ -33,6 +33,10 @@ export class Pix {
     const at = (x, y) => (x >= 0 && y >= 0 && x < this.w && y < this.h ? src[y * this.w + x] : null);
     return this.each((x, y) => { if (!at(x, y) && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) this.set(x, y, c); });
   }
+  /** Draws a picture written as rows of letters: `colors` has each letter's colour, and any other character is see-through. */
+  rows(x, y, rows, colors) { rows.forEach((row, j) => [...row].forEach((ch, i) => { if (colors[ch]) this.set(x + i, y + j, colors[ch]); })); return this; }
+  /** Copies another picture onto this one, each of its pixels `scale` wide. */
+  stamp(from, x, y, scale = 1) { from.each((i, j, c) => { if (c) this.rect(x + i * scale, y + j * scale, scale, scale, c); }); return this; }
   /** Copy the left half onto the right half. */
   mirror() { const src = [...this.d]; return this.each((x, y) => { if (x >= this.w / 2) this.d[y * this.w + x] = src[y * this.w + (this.w - 1 - x)]; }); }
   flipped() { const p = new Pix(this.w, this.h); this.each((x, y, c) => p.set(this.w - 1 - x, y, c)); return p; }

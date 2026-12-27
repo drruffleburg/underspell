@@ -6,6 +6,7 @@ import { parseFact, parseRange, askFact, explainFact } from '../src/challenges/m
 import { GENERATORS } from '../src/challenges/math-generators.js';
 import { emptyMemory, recordFact, recordCopy, factState, quickLimit, isDue, weakness } from '../src/engine/facts.js';
 import { Battle } from '../src/engine/battle.js';
+import { seeded } from '../src/engine/random.js';
 
 const towers = readAll('math');
 
@@ -110,8 +111,9 @@ test('a skill floor asks its own facts plus a few review facts, weakest most lik
   const i = tower.floors.findIndex((f) => f.id === 'make-ten-9');
   const own = new Set(floorPool(tower.floors[i]).map((q) => q.id));
   let weakPicked = 0;
+  const random = seeded(1);
   for (let run = 0; run < 200; run++) {
-    const qs = floorQuestions(tower, i, { weight: (q) => (q.text === '8 + 8 = ?' ? 50 : 1) });
+    const qs = floorQuestions(tower, i, { weight: (q) => (q.text === '8 + 8 = ?' ? 50 : 1), random });
     assert.ok(qs.slice(0, tower.perFloor).every((q) => own.has(q.id)));
     assert.equal(qs.length, tower.perFloor + tower.reviewFacts);
     if (qs.some((q) => q.text === '8 + 8 = ?')) weakPicked++;
