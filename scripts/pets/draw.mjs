@@ -32,6 +32,8 @@ export function round(p, from, to, cx, cy, rx, ry) {
 export const outlines = (p) => p.outline(K).outline(WH);
 
 // ------------------------------------------------------------- parts many pets share
+/** An empty picture to draw on first, for a pet that is then cut up or moved. */
+export const blank = () => new Pix(S, S);
 /** The same points on the other side of the picture. */
 export const flip = (points) => points.map(([x, y]) => [S - 1 - x, y]);
 
