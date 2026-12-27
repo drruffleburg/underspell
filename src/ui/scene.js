@@ -1,7 +1,8 @@
 // Everything drawn in pixels: the falling runes, the boss and the attack effects.
 // The canvases are 320x240 and scaled up, which is what makes the pixels chunky.
+import { calm } from './dom.js';
+
 const W = 320, H = 240, BOSS_X = 88, BOSS_Y = 22;
-export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const back = document.querySelector('#back').getContext('2d');
 const front = document.querySelector('#front').getContext('2d');

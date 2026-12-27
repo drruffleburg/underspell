@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { read, readAll, root } from './files.mjs';
 import { emptyPets, floorsBelow, bossCredit, isReady, inNest, giveEgg, buyProblem, buyEgg, moveToNest, beatBoss, rollPet, hatchEgg } from '../src/engine/pets.js';
 import { loadPets, savePets } from '../src/engine/storage.js';
 
-const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
 const catalog = read('pets/pets.json');
-const towers = ['towers', 'typing', 'math'].flatMap((dir) => readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => read(`${dir}/${f}`)));
+const towers = ['towers', 'typing', 'math'].flatMap(readAll);
 const tower = (id) => towers.find((t) => t.id === id);
 
 /** Progress with the first n floors of each tower beaten: beaten({ g3: 4 }) */
@@ -39,7 +39,7 @@ test('pets.json: eggs are listed worst to best', () => {
 
 test('pets.json: the starting towers exist, and every pet and egg has its pictures', () => {
   for (const id of catalog.rules.startAt) assert.ok(tower(id), `startAt: no tower called ${id}`);
-  const art = (path) => assert.ok(existsSync(new URL(`../assets/${path}.png`, import.meta.url)), `missing assets/${path}.png`);
+  const art = (path) => assert.ok(existsSync(new URL(`assets/${path}.png`, root)), `missing assets/${path}.png`);
   for (const p of catalog.pets) for (const name of ['idle', 'happy']) art(`pets/${p.id}/${name}`);
   for (const e of catalog.eggs) for (const name of ['whole', 'cracked', 'hatching']) art(`eggs/${e.id}/${name}`);
 });
