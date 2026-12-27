@@ -289,15 +289,14 @@ button { background: #000; cursor: pointer; }
 .pets h2 { margin: 14px 0 0; font-size: 44px; font-weight: normal; }
 .pets p { margin: 0; font-size: 24px; line-height: 26px; }
 .pets img { image-rendering: pixelated; }
-.pets .coins, .pets .gold { color: var(--yellow); }
+.pets .gold { color: var(--yellow); }
 .pets .cards { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, max-content)); justify-content: center; gap: 6px; margin-top: 12px; }
 .pets .card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid #3a3a44; padding: 4px 0; outline: none; background: none; font-size: 20px; line-height: 20px; }
 .pets .card img { width: 96px; height: 96px; }
 .pets .cards .card:focus { background: #222232; border-color: #fff; }
 .pets .card.nudge { animation: shake .25s steps(4); }
 .pets .about { position: absolute; left: 30px; right: 30px; }
-.pets .menu { gap: 32px; }
-#screen .pets .menu { bottom: 14px; left: 0; }
+#screen .pets .menu, #screen .hatching ~ .menu { bottom: 14px; left: 0; }
 .nest .card { width: 100px; height: 132px; }
 .nest .card.warm { border-color: #ff9a3c; color: #ff9a3c; }
 .nest .card.ready { border-color: var(--green); color: var(--green); }
@@ -322,7 +321,7 @@ button { background: #000; cursor: pointer; }
 .hatching .big { height: 250px; margin-top: 20px; }
 .hatching .big img { width: 240px; height: 240px; }
 .hatching h2 { margin: 0; font-size: 52px; line-height: 48px; }
-.hatching .rarity { font-size: 28px; line-height: 32px; color: var(--rarity); }
+.hatching .rarity { font-size: 28px; line-height: 32px; }
 .hatching .pop img { animation: pet-pop .4s steps(6); }
 .egg-mark { width: 24px; height: 24px; vertical-align: -5px; image-rendering: pixelated; }
 .results .egg-line { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 24px; }

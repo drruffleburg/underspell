@@ -43,7 +43,7 @@ export function floorsBelow(tower, index, { progress, towers, rules }) {
 
 /**
  * Does beating this boss count towards eggs and coins?
- * `fight` is the battle's `setup` from src/main.js, and `progress` is the saved
+ * `fight` is the battle's `setup` (see src/battle/now.js), and `progress` is the saved
  * progress from BEFORE the win. Works before a battle too, to mark the floors that count.
  * Returns { counts, why }:
  *   this-week   the set week's words: always count, however often he plays them

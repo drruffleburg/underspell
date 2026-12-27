@@ -1,7 +1,11 @@
-// The typing challenge provider, a sibling of spelling.js with the same five
-// methods. A challenge is a line to type. The game sends each key press to
-// `press`, and hands the finished line's keystroke log to `check`.
-import { shuffle } from './spelling.js';
+// Typing: which finger presses which key, the lines for a battle, and checking
+// them. A question is a line to type. The game sends each key press to a
+// LineTyper's `press`, and hands the finished line's log to `check`.
+import { QuestionQueue } from './queue.js';
+import { shuffle } from '../engine/random.js';
+import { reviewedFloors } from '../engine/towers.js';
+
+// ------------------------------------------------------------- keys and fingers
 
 /** Which finger presses each key, for touch typing on a US keyboard. */
 export const FINGERS = {
@@ -14,7 +18,9 @@ export const FINGERS = {
   'right ring': 'ol.',
   'right pinky': "p;/'",
 };
-const fingerOf = Object.fromEntries(Object.entries(FINGERS).flatMap(([finger, keys]) => [...keys].map((k) => [k, finger])));
+/** { 'left pinky': 'qaz' } -> { q: 'left pinky', a: 'left pinky', z: 'left pinky' } */
+const byKey = (fingers) => Object.fromEntries(Object.entries(fingers).flatMap(([finger, keys]) => [...keys].map((k) => [k, finger])));
+const fingerOf = byKey(FINGERS);
 const SHIFTED = { '?': '/', ':': ';', '"': "'", '<': ',', '>': '.' };
 
 /**
@@ -42,7 +48,7 @@ export const PAD_FINGERS = {
   pinky: '\n+-',
   thumb: '0',
 };
-const padFingerOf = Object.fromEntries(Object.entries(PAD_FINGERS).flatMap(([finger, keys]) => [...keys].map((k) => [k, finger])));
+const padFingerOf = byKey(PAD_FINGERS);
 export const padKeyFor = (ch) => ({ key: ch, shift: false, finger: padFingerOf[ch] ?? null });
 
 /** The character a keypad key types, whether or not Num Lock is on. Enter is "\n". */
@@ -53,6 +59,10 @@ export function padChar({ code = '', key = '' }) {
   if (key === 'Enter') return '\n';
   return key.length === 1 ? key : null;
 }
+
+/** How a key is named on the results screen and the miss box. */
+const KEY_NAMES = { '\n': 'Enter', ' ': 'space', ';': 'semicolon', ',': 'comma', '.': 'period', '/': 'slash', "'": 'apostrophe', '?': 'Shift+?' };
+export const keyName = (ch) => KEY_NAMES[ch] ?? (/[A-Z]/.test(ch) ? `Shift+${ch}` : ch.toUpperCase());
 
 /** A ten-key line: numbers split by spaces, each one followed by Enter, like typing answers. */
 export const enterLine = (text) => `${text.split(' ').filter(Boolean).join('\n')}\n`;
@@ -73,8 +83,29 @@ export function keysTaught(tower, index) {
   return new Set([' ', ...tower.floors.slice(0, index + 1).flatMap((f) => f.keys ?? [])]);
 }
 
+// ------------------------------------------------------------- floors
+/**
+ * The lines for one typing battle: the floor's own lines, plus review lines
+ * from floors below. By default reviews come from the few floors just below
+ * (tower.reviewWindow), so old keys keep coming back without early drills
+ * filling late floors. A floor with `review` (floor ids, or "all") and
+ * `count` mixes that many from those floors instead.
+ */
+export function floorLines(tower, index, random = Math.random) {
+  const floor = tower.floors[index];
+  const own = floor.lines ?? [];
+  const withLines = (floors) => floors.filter((f) => f.lines?.length);
+  const sources = floor.review ? withLines(reviewedFloors(tower, index))
+    : withLines(tower.floors.slice(0, index)).slice(-(tower.reviewWindow ?? 4));
+  const count = floor.review ? floor.count : (tower.reviewLines ?? 0);
+  const pool = [...new Set(sources.flatMap((f) => f.lines))].filter((l) => !own.includes(l));
+  return [...own, ...shuffle(pool, random).slice(0, count)].map((text) => ({ text }));
+}
+
+// ------------------------------------------------------------- typing a line
+const perMinute = (n, ms) => (ms > 0 ? Math.round(n / (ms / 60000)) : 0);
 /** Words per minute: five characters count as a word. */
-export const wpm = (chars, ms) => (ms > 0 ? Math.round((chars / 5) / (ms / 60000)) : 0);
+export const wpm = (chars, ms) => perMinute(chars / 5, ms);
 
 /**
  * Typing one line, key by key. A wrong key never gets through: the cursor
@@ -110,7 +141,6 @@ export class LineTyper {
   /** Ends the line early, where the cursor is: one slip too many on a tower with endLineOnMiss. */
   cut(now = performance.now()) {
     this.endedAt = now;
-    this.cutShort = true;
   }
 
   /** What check() is given. `typed` is how many characters went in (fewer than the line if it was cut). */
@@ -119,56 +149,33 @@ export class LineTyper {
   }
 }
 
-export class TypingProvider {
+// ------------------------------------------------------------- questions
+export class TypingProvider extends QuestionQueue {
   /**
    * @param {{ text: string, audio?: string, dictation?: boolean }[]} lines
    * @param {{ allowMistakes?: number, requeueAfter?: [number, number], random?: () => number }} [options]
    *   allowMistakes: a line with this many mistakes or fewer still hits the boss.
    */
-  constructor(lines, { allowMistakes = 1, requeueAfter = [2, 3], random = Math.random } = {}) {
-    this.random = random;
-    this.requeueAfter = requeueAfter;
-    this.allowMistakes = allowMistakes;
-    this.total = lines.length;
-    this.mastered = new Set();
-    this.queue = shuffle(lines, random).map((l) => ({
+  constructor(lines, { allowMistakes = 1, ...options } = {}) {
+    super(shuffle(lines, options.random).map((l) => ({
       id: l.text,
       prompt: { text: l.text, audio: l.audio, dictation: Boolean(l.dictation) },
       expected: l.text,
-    }));
+    })), options);
+    this.allowMistakes = allowMistakes;
     this.keys = 0; // keys typed right
     this.wrong = 0; // wrong presses
-    this.chars = 0; // characters typed, for words per minute
     this.ms = 0;
     this.slipped = new Map(); // character -> times it slipped
   }
 
-  next() {
-    return this.queue.shift() ?? null;
-  }
-
   /** answer: a LineTyper's log(). */
-  check(challenge, { mistakes, slipped, ms, typed = challenge.expected.length }) {
+  check(question, { mistakes, slipped, ms, typed = question.expected.length }) {
     this.keys += typed;
     this.wrong += mistakes;
-    this.chars += typed;
     this.ms += ms;
     for (const ch of slipped) this.slipped.set(ch, (this.slipped.get(ch) ?? 0) + 1);
-    return { correct: mistakes <= this.allowMistakes, expected: challenge.expected, given: challenge.expected, mistakes, slipped };
-  }
-
-  master(challenge) {
-    this.mastered.add(challenge.id);
-  }
-
-  requeue(challenge) {
-    const [min, max] = this.requeueAfter;
-    const gap = min + Math.floor(this.random() * (max - min + 1));
-    this.queue.splice(Math.min(gap, this.queue.length), 0, challenge);
-  }
-
-  progress() {
-    return { mastered: this.mastered.size, total: this.total };
+    return { correct: mistakes <= this.allowMistakes, expected: question.expected, given: question.expected, mistakes, slipped };
   }
 
   /** Accuracy is the share of key presses that were right; speed is over every line typed. */
@@ -176,8 +183,8 @@ export class TypingProvider {
     const presses = this.keys + this.wrong;
     return {
       accuracy: presses ? Math.round((1000 * this.keys) / presses) / 10 : 100,
-      wpm: wpm(this.chars, this.ms),
-      kpm: this.ms > 0 ? Math.round(this.chars / (this.ms / 60000)) : 0, // keys a minute, for ten-key
+      wpm: wpm(this.keys, this.ms),
+      kpm: perMinute(this.keys, this.ms), // keys a minute, for ten-key
       slippedKeys: [...this.slipped.entries()].sort((a, b) => b[1] - a[1]).map(([ch]) => ch),
     };
   }

@@ -8,7 +8,8 @@
 // Everything here is drawn in code, in pixels, on a 320x240 canvas scaled up
 // like the battle scene. No letters are drawn on the canvas (only digits), so
 // stray letters never distract a speller. Words go in the HTML boxes on top.
-import { paintLayer, calm } from './scene.js';
+import { calm } from './dom.js';
+import { paintLayer } from './scene.js';
 
 const W = 320, H = 240, T = 16, MW = 40, MH = 25;
 const rect = (ctx, color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };

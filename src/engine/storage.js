@@ -1,41 +1,36 @@
 // Everything saved in this browser's local storage. Each key holds a version
 // number, so later versions of the game can upgrade old saves.
-const store = () => globalThis.localStorage;
+import { emptyMemory } from './facts.js';
+import { emptyPets } from './pets.js';
 
-function load(key, version, fallback, from = store()) {
-  try {
-    const data = JSON.parse(from.getItem(key));
-    return data?.version === version ? data.value : fallback;
-  } catch {
-    return fallback;
-  }
+/** Null when the browser blocks storage: then nothing is saved, and the game still plays. */
+function store() {
+  try { return globalThis.localStorage; } catch { return null; }
 }
 
-function save(key, version, value, to = store()) {
+function read(key, from) {
+  try { return JSON.parse(from.getItem(key)); } catch { return null; }
+}
+function write(key, data, to) {
   try {
-    to.setItem(key, JSON.stringify({ version, value }));
+    to.setItem(key, JSON.stringify(data));
   } catch (error) {
     console.warn(`Not saved: ${key}`, error);
   }
 }
 
+function load(key, version, fallback, from = store()) {
+  const data = read(key, from);
+  return data?.version === version ? data.value : fallback;
+}
+const save = (key, version, value, to = store()) => write(key, { version, value }, to);
+
 // Past battles. (Kept in the original { version, battles } shape so existing saves still load.)
 export function loadBattles(from = store()) {
-  try {
-    const data = JSON.parse(from.getItem('underspell'));
-    return data?.version === 1 ? data.battles : [];
-  } catch {
-    return [];
-  }
+  const data = read('underspell', from);
+  return data?.version === 1 ? data.battles : [];
 }
-
-export function saveBattle(battle, to = store()) {
-  try {
-    to.setItem('underspell', JSON.stringify({ version: 1, battles: [...loadBattles(to), battle] }));
-  } catch (error) {
-    console.warn('Score not saved', error);
-  }
-}
+export const saveBattle = (battle, to = store()) => write('underspell', { version: 1, battles: [...loadBattles(to), battle] }, to);
 
 /** Tower progress: { [towerId]: { [floorId]: { stars } } }, and weekly words under "weekly": { [listId]: { stars } } */
 export const loadProgress = (from) => load('underspell.towers', 1, {}, from);
@@ -45,10 +40,14 @@ export const saveProgress = (progress, to) => save('underspell.towers', 1, progr
 export const loadMet = (from) => load('underspell.met', 1, [], from);
 export const saveMet = (met, to) => save('underspell.met', 1, met, to);
 
-/** Math fact memory: see src/engine/facts.js. { facts: { "9+6": {...} }, copyMs: [...] } */
-export const loadFacts = (from) => load('underspell.facts', 1, { facts: {}, copyMs: [] }, from);
+/** Math fact memory: see src/engine/facts.js. */
+export const loadFacts = (from) => load('underspell.facts', 1, emptyMemory(), from);
 export const saveFacts = (memory, to) => save('underspell.facts', 1, memory, to);
 
 /** Pets, eggs and coins: see src/engine/pets.js. */
-export const loadPets = (from) => load('underspell.pets', 1, { coins: 0, lastEgg: 0, eggs: [], pets: {} }, from);
+export const loadPets = (from) => load('underspell.pets', 1, emptyPets(), from);
 export const savePets = (pets, to) => save('underspell.pets', 1, pets, to);
+
+/** On/off switches ("underspell.muted", "underspell.music") are a bare 1 or 0. */
+export const loadSwitch = (key, fallback, from = store()) => ({ 1: true, 0: false }[read(key, from)] ?? fallback);
+export const saveSwitch = (key, on, to = store()) => write(key, on ? 1 : 0, to);

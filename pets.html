@@ -81,18 +81,17 @@
 <script type="module">
   import { emptyPets, bossCredit, floorsBelow, isReady, inNest, buyProblem, buyEgg, moveToNest, beatBoss, hatchEgg } from './src/engine/pets.js';
   import { isUnlocked, recordClear } from './src/engine/towers.js';
+  import { game, loadGame } from './src/game.js';
+  import { $ } from './src/ui/dom.js';
 
-  const $ = (selector) => document.querySelector(selector);
-  const json = (url) => fetch(url).then((r) => r.json());
-  const [catalog, config, manifest, typing, math] = await Promise.all([json('pets/pets.json'), json('config.json'), json('audio/manifest.json'),
-    Promise.all(['keys', 'tenkey'].map((id) => json(`typing/${id}.json`))), Promise.all(['ten', 'twenty', 'times', 'parts'].map((id) => json(`math/${id}.json`)))]);
-  const towers = [...manifest.towers, ...math, ...typing];
+  await loadGame();
+  const { config, weeks, towers, pets: catalog } = game;
   const find = (list, id) => list.find((x) => x.id === id);
   const coin = catalog.coins.name;
 
   // A pretend player: part way up some towers, with a few old weeks beaten.
   let pets = emptyPets();
-  let progress = { weekly: Object.fromEntries(manifest.lists.filter((l) => l.week < 6).map((l) => [l.id, { stars: 3 }])) };
+  let progress = { weekly: Object.fromEntries(weeks.filter((l) => l.week < 6).map((l) => [l.id, { stars: 3 }])) };
   for (const [id, n] of Object.entries({ k1: 30, g3: 8, 'math-ten': 19, 'math-twenty': 10, keys: 12, tenkey: 2 })) {
     for (const f of find(towers, id).floors.slice(0, n)) progress[id] = recordClear(progress[id] ?? {}, f.id, 2);
   }
@@ -152,7 +151,7 @@
       return el;
     };
     $('#towers').replaceChildren(
-      row('WEEKLY WORDS', `week ${config.currentWeek} is this week`, manifest.lists.map((week) => ({ label: week.week, title: `Week ${week.week}`, fight: { week }, next: week.week === config.currentWeek }))),
+      row('WEEKLY WORDS', `week ${config.currentWeek} is this week`, weeks.map((week) => ({ label: week.week, title: `Week ${week.week}`, fight: { week }, next: week.week === config.currentWeek }))),
       ...towers.map((tower) => {
         const done = progress[tower.id] ?? {};
         const squares = tower.floors.map((f, index) => ({ label: index + 1, title: `${tower.name} floor ${index + 1}`, fight: { tower, index }, locked: !isUnlocked(tower, done, index), next: isUnlocked(tower, done, index) && !done[f.id] }));

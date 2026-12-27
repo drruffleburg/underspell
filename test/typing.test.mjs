@@ -1,14 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { LineTyper, TypingProvider, keyFor, keysNeeded, keysTaught, wpm, enterLine, padChar, padKeyFor } from '../src/challenges/typing.js';
-import { floorLines, recordBest, recordClear } from '../src/engine/towers.js';
+import { bosses, readAll } from './files.mjs';
+import { floorLines, keyName, LineTyper, TypingProvider, keyFor, keysNeeded, keysTaught, wpm, enterLine, padChar, padKeyFor } from '../src/challenges/typing.js';
+import { recordBest, recordClear } from '../src/engine/towers.js';
 import { Battle, typingStars } from '../src/engine/battle.js';
 
-const towers = readdirSync(new URL('../typing/', import.meta.url)).filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(readFileSync(new URL(`../typing/${f}`, import.meta.url))));
+const towers = readAll('typing');
 const keys = towers.find((t) => t.id === 'keys');
-const bosses = readdirSync(new URL('../bosses/', import.meta.url)).map((f) => f.replace('.json', ''));
 
 test('every line uses only keys taught on that floor or below', () => {
   const bad = [];
@@ -153,4 +151,8 @@ test('a line cut short at a slip counts only the keys typed', () => {
   const result = provider.check(provider.next(), t.log());
   assert.ok(!result.correct);
   assert.equal(provider.stats().accuracy, Math.round(1000 / 3) / 10);
+});
+
+test('slipped keys have names a child can read', () => {
+  assert.deepEqual(['a', 'A', ';', ' ', '\n', '7'].map(keyName), ['A', 'Shift+A', 'semicolon', 'space', 'Enter', '7']);
 });

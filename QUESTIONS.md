@@ -23,14 +23,14 @@ Each has a default in place, so nothing is blocked. Compare options in `review.h
 | 12 | Same hearts in towers as in weekly words? | Yes, 5 | Fine to start; watch whether early floors feel too easy |
 | 13 | Start the tower with single letter sounds? | No, it starts at short-vowel words | The Mac voice can't reliably say a lone sound like the a in apple. Recorded human audio would make that possible. |
 
-## Pets and eggs (added Dec 27, 2026, not in the game yet)
+## Pets and eggs (added Dec 27, 2026)
 
 All of these are settings in `pets/pets.json`, except where noted.
 
 | # | Question | Default for now | Suggestion |
 | --- | --- | --- | --- |
 | 14 | What are Barrett's official rarities? | Common, Uncommon, Rare, Epic, Legendary | Send names in order, and the odds for each egg if he has them |
-| 15 | Which towers does his level start at? | Tower of Syllables (3rd) and Tower of Twenty (2nd) | Set these before launch: nothing more than 5 floors below them counts |
+| 15 | Which towers does his level start at? | Tower of Syllables (3rd) and Tower of Twenty (2nd) | Set these before it goes live: nothing more than 5 floors below them counts |
 | 16 | Are eggs free, or bought? | Both: the plain egg is free, better ones cost coins | Keep both, so he always has something to hatch |
 | 17 | How many eggs hatch at once? | One, and the rest wait | Start with one; a second nest could be a prize |
 | 18 | What happens when he gets the same pet twice? | It counts up (PIP x2) and nothing else. Anything more needs code | Trade extras for coins |

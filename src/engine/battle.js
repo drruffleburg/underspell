@@ -31,6 +31,7 @@ export class Battle {
     this.streak = 0;
     this.bestStreak = 0;
     this.rests = 0;
+    this.quick = 0; // math: first tries that were right and quick, counted by the game
   }
 
   get bossHp() {

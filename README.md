@@ -51,7 +51,7 @@ Progress is saved per browser, like scores. `review.html` can open any floor dir
 
 ## Typing towers
 
-MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (below). Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file and its id to `TYPING_TOWERS` in `src/main.js`.
+MASTERY TOWERS opens a choice of SPELLING (the towers above), TYPING or MATH (below). Typing towers are files in `typing/`, loaded straight by the game, so they need no recorded audio and no `npm run audio`. To add a tower, add its file, and its name to `TOWER_FILES` in `src/game.js`.
 
 `typing/keys.json` is the **Tower of Keys**: 28 floors of touch typing, home row first (floors 1 to 7), then the top row (8 to 14), the bottom row (15 to 20), then capitals and marks (21 to 28).
 
@@ -82,7 +82,7 @@ MASTERY TOWERS > MATH. Math towers are files in `math/`, loaded straight by the 
 | `math/times.json` | Tower of Times | 3rd: every times and divide fact to 100, then times tens, rounding, breaking apart, fractions of (23 floors) |
 | `math/parts.json` | Tower of Parts | 4th & 5th: factors, primes, remainders, fractions, decimals, estimating (19 floors) |
 
-The Tower of Ratios (6th & 7th) is planned but not built. To add a tower, add its file and its id to `MATH_TOWERS` in `src/main.js`.
+The Tower of Ratios (6th & 7th) is planned but not built. To add a tower, add its file, and its name to `TOWER_FILES` in `src/game.js`.
 
 - A floor asks **facts** in **forms**: `"facts": ["9+2..9"]` is 9 + 2 to 9 + 9, `"6x1..10"` is the 6 times table, `"0..10+_=10"` the partners of 10. `forms` says how each is asked: `a+b`, `b+a`, `a+_=c`, `_+b=c`, `c=a+_`, `c-a`, `c-b`, and for times `a*b`, `b*a`, `a*_=c`, `_*b=c`, `c/a`, `c/b`. `min` and `max` limit the answer. Or a floor uses `make`, a named generator in `src/challenges/math.js` (two-digit adding, remainders, fractions...).
 - `strategy` picks the worked line shown after a miss (`9 + 6 = 10 + 5 = 15`), and `model` the picture: `tenFrame`, `array` or `numberLine`.
@@ -98,11 +98,17 @@ On a math tower's screen:
 
 Bosses use their `math` lines (in `bosses/*.json`) in math battles. Math floors loop *Number Garden*.
 
-## Pets and eggs (not in the game yet)
+## Pets and eggs
 
-The rules, data and sample art for a pet system are built and tested, but nothing in the game uses them yet. `http://localhost:5173/pets.html` is a test page for trying it out: pick an egg, beat pretend bosses, hatch it. Nothing there is saved, and the game doesn't link to it.
+PETS on the title screen opens the nest. He takes an egg, bosses that count warm it, and after enough of them it hatches into a pet by chance. Better eggs take more bosses and have better odds.
 
-How it works: he takes an egg, bosses that count warm it, and after enough of them it hatches into a pet by chance. Better eggs take more bosses and have better odds.
+- **The nest** holds his eggs. The one in the nest (orange) gets warmer; Enter on another swaps it in, and neither loses its wins. A ready egg shakes, and Enter hatches it.
+- **PICK AN EGG** shows the exact odds of every egg before he takes one. The basic egg is free, and the others cost coins.
+- **MY PETS** shows every pet there is, with the ones not found yet as shadows.
+- A small egg marks each week and floor whose boss would warm an egg. The results screen says what a win earned, and offers HATCH when an egg is ready.
+- His first win that counts finds him his first egg.
+
+Pets are saved per browser. `http://localhost:5173/pets.html` is a test page for trying out odds and rules without fighting real bosses. Nothing there is saved, and the game doesn't link to it.
 
 **Everything in `pets/pets.json` is a placeholder**, and changing it needs no code. `npm test` checks that the file still adds up.
 
@@ -123,17 +129,7 @@ How it works: he takes an egg, bosses that count warm it, and after enough of th
 
 **Art:** `assets/pets/<id>/` has `idle.png` and `happy.png`, `assets/eggs/<id>/` has `whole.png`, `cracked.png` and `hatching.png`, all 48x48. `npm run pets` draws them and **overwrites** any hand edits. `npm run pets -- pip starry` redraws only those.
 
-**To put it in the game:** load `pets/pets.json` as `catalog` at start up, then in `results()` in `src/main.js`, before the win is saved as progress:
-
-```js
-if (won) {
-  const credit = bossCredit(setup, { progress: loadProgress(), towers: allTowers(), currentWeek: config.currentWeek, rules: catalog.rules });
-  const { state, coins, warmed, ready } = beatBoss(loadPets(), credit, s.stars, catalog);
-  savePets(state);
-}
-```
-
-Still to build then: the screens for eggs, hatching and the pet collection. Once players have saved pets, keep the ids in `pets.json` the same (names can still change). `startAt` is one setting for everyone who plays the site, so players of other grades would need a way to pick their own.
+**Before changing it later:** once players have saved pets, keep the ids in `pets.json` the same (names can still change). `startAt` is one setting for everyone who plays the site, so players of other grades would need a way to pick their own before this goes live.
 
 ## Settings: `config.json`
 
@@ -152,19 +148,16 @@ Still to build then: the screens for eggs, hatching and the pet collection. Once
 
 | Path | What it does |
 | --- | --- |
-| `src/engine/` | Rules, scoring, saved scores, letter comparison. No graphics, unit tested. |
-| `src/challenges/spelling.js` | Supplies and checks questions |
-| `src/challenges/math.js` | The math sibling: fact strings, forms, generators, answer checking, worked strategies |
-| `src/engine/facts.js` | Math fact memory: quick answers, known facts, what's due |
-| `math/*.json` | Math tower floors |
-| `src/engine/pets.js`, `pets/pets.json`, `pets.html` | Pets and eggs: rules, placeholder data and a test page. Not in the game yet |
-| `src/challenges/typing.js` | The typing sibling: lines, key-by-key checking, fingers, accuracy and speed |
-| `typing/*.json` | Typing tower floors and lines |
-| `src/main.js` | The flow of the game, screen by screen. Start reading here. |
-| `src/ui/` | Pixel drawing and sound. `underworld.js` is the walkable cave and tower rooms |
-| `src/engine/towers.js` | Which words a tower floor uses, and which floors are unlocked |
-| `towers/*.json` | Mastery tower floors and words |
-| `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor. |
+| `src/main.js` | Start up: loads the game and opens the title screen. Start reading here |
+| `src/game.js` | Loads the settings, weeks, towers and bosses. New typing and math towers are listed here |
+| `src/screens/` | The menus. `results.js` takes a battle from start to finish: `play()` fights it, saves a win and shows how it went |
+| `src/battle/` | A battle on screen. `fight.js` is the flow, and `spelling.js`, `typing.js` and `math.js` are what differs |
+| `src/challenges/` | The questions and what counts as right, one file per kind of battle. No graphics, unit tested |
+| `src/engine/` | The rules: hearts and stars (`battle.js`), open floors (`towers.js`), fact memory (`facts.js`), pets and eggs (`pets.js`), what is saved (`storage.js`). No graphics, unit tested |
+| `src/ui/` | Pixel drawing, sound and small page helpers. `underworld.js` is the walkable cave and tower rooms |
+| `towers/`, `typing/`, `math/` | Tower floors, with their words, lines or facts |
+| `pets/pets.json`, `pets.html` | Pets and eggs: placeholder data and a test page. The screens are in `src/screens/pets.js` |
+| `bosses/*.json`, `assets/bosses/` | Boss dialogue and art. The PNGs can be repainted in any pixel editor |
 | `scripts/` | Local server, audio, art generator, balance simulator |
 
 Other commands: `npm test`, `npm run simulate` (win-rate estimates), `npm run voices` (voice samples).
