@@ -310,7 +310,7 @@ export default {
       mouth(p, MID, 28, happy, happy ? K : '#cfd8ff');
       if (happy) for (const [x, y] of [[5, 22], [42, 23], [38, 5], [7, 4]]) spark(p, x, y, gold);
     },
-    walk: little({ n: '#4334a0', d: '#231a5e', v: '#6a56d0', g: '#5ff0e6', y: '#ffe27a', w: '#cfd8ff' }, [
+    walk: little({ n: '#6a58d8', d: '#4838a8', v: '#9484f4', g: '#5ff0e6', y: '#ffe27a', w: '#e8ecff' }, [
       '....nn......',
       '..vnnnnv....',
       '.vvnyynvv...',

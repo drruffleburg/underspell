@@ -274,7 +274,7 @@ export default {
       eyes(p, [17, 30], 15, happy);
       if (happy) { heart(p, 21, 2, '#ff5a72'); }
     },
-    walk: little({ g: '#1f5a48', d: '#103830', y: '#ffe27a', o: '#ff8a3c', r: '#c2401c', l: '#7fd04a', m: '#2f8a44', b: '#5fb4ff' }, [
+    walk: little({ g: '#34866c', d: '#1f5a48', y: '#ffe27a', o: '#ff8a3c', r: '#c2401c', l: '#7fd04a', m: '#2f8a44', b: '#5fb4ff' }, [
       '...gg.gg......',
       '.oogggyygllll.',
       'oooykgykgllllm',

@@ -636,10 +636,11 @@ export default {
       wheel(MID, 38, 7.4);
       p.rect(20, 31, 2, 7, m).rect(26, 31, 2, 7, md);
       outlines(p);
-      if (happy) p.path([[17, 22], [20, 18], [23, 17], [24, 17], [27, 18], [30, 22]], K, 2);
-      else { p.ellipse(MID, 20, 6.4, 6, K).ellipse(MID, 20, 5.4, 5, WH).ellipse(MID, 20, 3.6, 3.8, '#2fa86c').ellipse(MID, 20, 2, 2.4, K).rect(22, 17, 2, 2, WH); }
-      cheeks(p, [13, 34], 25);
-      mouth(p, MID, 28, happy);
+      p.ellipse(MID, 18, 6.2, 5.6, K).ellipse(MID, 18, 5.2, 4.6, WH).ellipse(MID, 18, 3.6, 3.8, '#2fa86c').ellipse(MID, 18, 2, 2.4, K).rect(22, 15, 2, 2, WH);
+      if (happy) p.rect(21, 15, 3, 3, WH).rect(26, 20, 1, 1, WH); // one eye can't smile like two, so it shines
+      cheeks(p, [14, 33], 23);
+      if (happy) p.path([[18, 24], [20, 27], [27, 27], [29, 24]], K).rect(19, 24, 10, 1, K).rect(20, 25, 8, 1, '#7a2434').rect(21, 26, 6, 1, TONGUE);
+      else mouth(p, MID, 25, false);
     },
     walk: little({ r: '#e8925c', d: '#a8502c', w: WH, b: '#3a7ce0', m: '#9aa4bc', t: '#5c5a78', y: '#ffd84a' }, [
       '....bbbb......',
