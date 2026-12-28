@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { names, read } from './files.mjs';
-import { afterBattle, afterWeek, countFound, eggChoices, eggCost, emptyPets, follow, hasGoldenEgg, hatchEgg, hatchGoldenEgg, hatchWeek, incubatorLevel, incubatorOf, isReady, isWeekReady, LONGEST_NAME, opensAt, placeEgg, pointsAhead, rename, startPets, towerPet, weekPet, weekWarmth } from '../src/engine/pets.js';
+import { afterBattle, afterWeek, countFound, eggChoices, eggCost, emptyPets, follow, hasGoldenEgg, hatchEgg, hatchGoldenEgg, hatchWeek, incubatorLevel, incubatorOf, isReady, isWeekDoneToday, isWeekReady, LONGEST_NAME, opensAt, placeEgg, pointsAhead, rename, startPets, towerPet, weekPet, weekWarmth } from '../src/engine/pets.js';
 import { buildCatalog } from '../src/engine/pet-catalog.js';
 import { seeded } from '../src/engine/random.js';
 import { loadOldPets, loadPets, savePets } from '../src/engine/storage.js';
@@ -177,15 +177,41 @@ test('finishing the tower brings its golden egg, once', () => {
 // ------------------------------------------------------------- the pet of the week
 const list = { id: 'week-01', week: 1, words: [{ word: 'cat' }, { word: 'dog' }] };
 
-test('the pet of the week hatches once every word was right first try in three wins', () => {
+const noon = (day) => new Date(2026, 11, day, 12).getTime();
+
+test('a weekly word counts once a day, and a word missed at first can still count later that day', () => {
+  const win = (state, right, time) => afterWeek(state, list, right, catalog, { time });
+  const first = win(emptyPets(), ['cat'], noon(1));
+  assert.equal(first.points, 1);
+  assert.equal(isWeekDoneToday(first.state, list, catalog, noon(1)), false, 'dog can still count');
+  const second = win(first.state, ['cat', 'dog'], noon(1) + 1000);
+  assert.equal(second.points, 1, 'only dog');
+  assert.equal(isWeekDoneToday(second.state, list, catalog, noon(1)), true);
+  assert.equal(win(second.state, ['cat', 'dog'], noon(1) + 2000).points, 0);
+  const lateToEarly = [new Date(2026, 11, 1, 23, 59).getTime(), new Date(2026, 11, 2, 0, 1).getTime()];
+  assert.equal(win(second.state, ['cat', 'dog'], lateToEarly[0]).points, 0);
+  assert.equal(win(second.state, ['cat', 'dog'], lateToEarly[1]).points, 2, 'a new day starts at midnight');
+  assert.equal(isWeekDoneToday(second.state, list, catalog, noon(2)), false);
+});
+
+test('weekly points saved before words counted by the day are kept', () => {
+  const { weekDays, ...old } = { ...emptyPets(), weeks: { 'week-01': { cat: 2, dog: 1 } } };
+  assert.equal(weekWarmth(old, list, catalog).points, 3);
+  assert.equal(isWeekDoneToday(old, list, catalog, noon(1)), false);
+  const { state, points } = afterWeek(old, list, ['cat', 'dog'], catalog, { time: noon(1) });
+  assert.equal(points, 2);
+  assert.deepEqual(state.weeks, { 'week-01': { cat: 3, dog: 2 } });
+});
+
+test('the pet of the week hatches once every word was right first try on three days', () => {
   let state = emptyPets();
   const points = [];
-  for (const right of [['cat'], ['cat', 'dog'], ['cat', 'dog'], ['cat', 'dog']]) {
+  [['cat'], ['cat', 'dog'], ['cat', 'dog'], ['cat', 'dog']].forEach((right, i) => {
     assert.equal(isWeekReady(state, list, catalog), false);
-    const after = afterWeek(state, list, right, catalog);
+    const after = afterWeek(state, list, right, catalog, { time: noon(i + 1) });
     points.push(after.points);
     state = after.state;
-  }
+  });
   assert.deepEqual(points, [1, 2, 2, 1]);
   assert.deepEqual(weekWarmth(state, list, catalog), { points: 6, cost: 6 });
   const hatched = hatchWeek(state, list, catalog);
@@ -196,8 +222,9 @@ test('the pet of the week hatches once every word was right first try in three w
 test('starting out: weeks already won count, and pets from the first version stay his', () => {
   const battles = [
     { list: 'Week 1', result: 'Won', missedWords: ['dog'] }, { list: 'Week 1', result: 'Won', missedWords: [] },
+    { list: 'Week 1', result: 'Won', missedWords: ['dog'] },
     { list: 'Week 1', result: 'Lost', missedWords: [] }, { list: 'Week 11', result: 'Won', missedWords: [] },
-  ];
+  ].map((b, i) => ({ ...b, date: new Date(noon([1, 2, 2, 3, 3][i])).toISOString() }));
   const state = startPets({ old: { coins: 5, eggs: [], pets: { pip: { count: 2, first: 9 }, emberling: { count: 1, first: 8 } } }, lists: [list], battles }, catalog);
   assert.deepEqual(state.weeks, { 'week-01': { cat: 2, dog: 1 } });
   assert.deepEqual(state.pets, { 'k1-01': { first: 9 }, 'k1-10': { first: 8 } });

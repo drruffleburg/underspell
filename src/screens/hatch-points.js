@@ -1,9 +1,9 @@
 // What a battle did for the eggs: the hatch points on the results screen, and
 // what each floor and week would pay, for the lists they are picked from.
-import { eggArt, incubatorView, myPets } from './pet-parts.js';
+import { eggArt, incubatorView, myPets, some } from './pet-parts.js';
 import { hatch } from './pet-page.js';
 import { towerPets, weekPets } from './pets.js';
-import { afterBattle, afterWeek, hasGoldenEgg, isWeekReady, pointsAhead, weekWarmth } from '../engine/pets.js';
+import { afterBattle, afterWeek, hasGoldenEgg, isWeekDoneToday, isWeekReady, pointsAhead, weekWarmth } from '../engine/pets.js';
 import { loadProgress, savePets } from '../engine/storage.js';
 import { game } from '../game.js';
 
@@ -43,7 +43,7 @@ function rewardWeek(list, { won, tried }) {
   if (isWeekReady(state, list, game.pets)) return { html: line(weekEgg, 'hatching', `This week's ${weekEgg.name} is ready to hatch!`), buttons: [['HATCH', (leave) => hatch({ list }, leave)]] };
   const now = weekWarmth(state, list, game.pets);
   return {
-    html: line(weekEgg, now.points * 2 >= now.cost ? 'cracked' : 'whole', `+${points} hatch points  ·  ${weekEgg.name} ${now.points}/${now.cost}`, `Each word counts ${weekEgg.times} times, when it is right first try`),
+    html: line(weekEgg, now.points * 2 >= now.cost ? 'cracked' : 'whole', `+${some(points, 'hatch point')}  ·  ${weekEgg.name} ${now.points}/${now.cost}`, isWeekDoneToday(state, list, game.pets) ? 'Done for today! These words count again tomorrow.' : `Each word right first try counts once a day, on ${weekEgg.times} days`),
     buttons: [['EGG', (leave) => weekPets(leave, list)]],
   };
 }
