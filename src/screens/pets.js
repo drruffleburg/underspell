@@ -6,7 +6,7 @@
 // same whatever comes out: no spinning, no near misses.
 import { cardScreen, coloured, eggArt, incubatorArt, incubatorView, myPets, nameOf, petArt, shortName, some, typesHtml } from './pet-parts.js';
 import { hatch, petPage } from './pet-page.js';
-import { countFound, hasGoldenEgg, isWeekReady, placeEgg, weekPet, weekWarmth } from '../engine/pets.js';
+import { countFound, hasGoldenEgg, isWeekDoneToday, isWeekReady, placeEgg, weekPet, weekWarmth } from '../engine/pets.js';
 import { loadProgress, savePets } from '../engine/storage.js';
 import { game, thisWeek, towersOf } from '../game.js';
 import { escapeHtml, restartAnimation } from '../ui/dom.js';
@@ -193,7 +193,7 @@ export function weekPets(leave, focus = thisWeek()) {
         choose: () => hatch({ list }, again(list)),
       };
     }
-    const card = petCard(pet, state, { hint: `Win, and spell each word right first try ${game.pets.weekEgg.times} times.`, back: again(list) });
+    const card = petCard(pet, state, { hint: isWeekDoneToday(state, list, game.pets) ? 'Done for today! These words count again tomorrow.' : `Win, with each word right first try on ${game.pets.weekEgg.times} days.`, back: again(list) });
     return {
       ...card,
       ...shared,

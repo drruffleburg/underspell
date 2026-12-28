@@ -17,11 +17,13 @@ import { countCleared, speedUnit } from './towers.js';
  *               spare    points earned with no egg to warm, for the next one
  *               wins     { [floor id or 'refresh']: [when, ...] } the last few days' wins, in ms
  *               slips    words, facts or keys he missed and hasn't got right since
- *   weeks     { [list id]: { [word]: in how many wins he spelled it right first try } }
+ *   weeks     { [list id]: { [word]: on how many days he spelled it right first try, in a win } }
+ *   weekDays  { [list id]: { day, words } }: the last day that counted, like '2026-12-28', and the words that did.
+ *             Saves from before December 28, 2026 don't have it
  *   pets      { [pet id]: { first, name? } }: when it hatched, in ms, and his own name for it
  *   follower  the id of the pet that follows him, or null
  */
-export const emptyPets = () => ({ sets: {}, weeks: {}, pets: {}, follower: null });
+export const emptyPets = () => ({ sets: {}, weeks: {}, weekDays: {}, pets: {}, follower: null });
 
 /** The first ten pets, from before towers had their own sets, in the order they have now in k1. */
 const FIRST_PETS = ['pip', 'dot', 'tadpop', 'sproutle', 'flicker', 'nimbat', 'axolittle', 'gemlin', 'starling', 'emberling'];
@@ -36,7 +38,7 @@ export function startPets({ old, lists, battles }, catalog) {
   for (const list of lists) {
     for (const b of battles) {
       if (b.list !== `Week ${list.week}` || b.result !== 'Won') continue;
-      state = afterWeek(state, list, list.words.map((w) => w.word).filter((w) => !b.missedWords.includes(w)), catalog).state;
+      state = afterWeek(state, list, list.words.map((w) => w.word).filter((w) => !b.missedWords.includes(w)), catalog, { time: Date.parse(b.date) }).state;
     }
   }
   return state;
@@ -221,7 +223,7 @@ export function hatchGoldenEgg(state, tower, progress, catalog, { time = Date.no
 /** Each week's pet has the id of its list. */
 export const weekPet = (list, catalog) => petsIn(catalog, 'weekly').find((p) => p.id === list.id);
 
-/** How warm a week's egg is: a point for each win in which he spelled a word right first try, up to `times` for each word. */
+/** How warm a week's egg is: a point for each day he won with a word right first try, up to `times` for each word. */
 export function weekWarmth(state, list, catalog) {
   const { times } = catalog.weekEgg, counts = state.weeks[list.id] ?? {};
   return { points: sum(list.words.map(({ word }) => Math.min(times, counts[word] ?? 0))), cost: times * list.words.length };
@@ -231,11 +233,34 @@ export const isWeekReady = (state, list, catalog) => {
   return points >= cost && !state.pets[list.id];
 };
 
-/** After winning a week's battle: counts the words he spelled right first try. Returns { state, points }. */
-export function afterWeek(state, list, right, catalog) {
+/** The date where he is, like '2026-12-28'. */
+const dayOf = (time) => {
+  const d = new Date(time);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+};
+/** The words of a week that have counted today. Each counts once a day, so the egg shows what he remembers. */
+const countedOn = (state, list, day) => {
+  const last = state.weekDays?.[list.id];
+  return last?.day === day ? last.words : [];
+};
+
+/** Whether no word can warm the week's egg any more until tomorrow. */
+export function isWeekDoneToday(state, list, catalog, time = Date.now()) {
+  const counted = countedOn(state, list, dayOf(time)), counts = state.weeks[list.id] ?? {};
+  return counted.length > 0 && list.words.every(({ word }) => counted.includes(word) || (counts[word] ?? 0) >= catalog.weekEgg.times);
+}
+
+/** After winning a week's battle: counts the words he spelled right first try, if they haven't counted today. Returns { state, points }. */
+export function afterWeek(state, list, right, catalog, { time = Date.now() } = {}) {
+  const day = dayOf(time), before = countedOn(state, list, day);
+  const fresh = right.filter((word) => !before.includes(word));
   const counts = { ...state.weeks[list.id] };
-  for (const word of right) counts[word] = Math.min(catalog.weekEgg.times, (counts[word] ?? 0) + 1);
-  const after = { ...state, weeks: { ...state.weeks, [list.id]: counts } };
+  for (const word of fresh) counts[word] = Math.min(catalog.weekEgg.times, (counts[word] ?? 0) + 1);
+  const after = {
+    ...state,
+    weeks: { ...state.weeks, [list.id]: counts },
+    weekDays: { ...state.weekDays, [list.id]: { day, words: [...before, ...fresh] } },
+  };
   return { state: after, points: weekWarmth(after, list, catalog).points - weekWarmth(state, list, catalog).points };
 }
 

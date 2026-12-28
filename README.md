@@ -110,7 +110,7 @@ Undermon is the name for the pets, for one or many. The code and files just say 
 - Eggs are free, and come in three levels. The incubator holds level 1 at first, level 2 a third of the way up the tower, and level 3 two thirds of the way up. He can change the egg at any time, but the points in the old one are lost.
 - Finishing the tower gives him a GOLDEN EGG with the tower's champion inside. It is ready at once.
 
-**In the weekly words**, each week has one of its own. A win counts every word he spelled right first try, and the egg is ready once each word has counted 3 times. Any week can be earned at any time.
+**In the weekly words**, each week has one of its own. A win counts every word he spelled right first try, and the egg is ready once each word has counted on 3 different days. A word counts once a day, so the egg shows what he still knows days later. Any week can be earned at any time.
 
 **A hatched Undermon** can be given a name, and he can pick one to follow him around the Underworld. They don't do anything in battles.
 
@@ -137,7 +137,7 @@ The rest is in `pets/catalog.json`, and changing it needs no code:
 | `rarities`, `types`, `titles` | Their names and colors. `types` also have the trail one leaves when it follows him |
 | `eggs` | The three levels. `perFloor`: the hatch points one needs, for each floor of the tower |
 | `ownLevel` | The percent chance that a level 2 or 3 egg hatches one of its own level, and not a lower one he missed |
-| `towerEgg`, `weekEgg`, `incubators` | Names. `times`: how often each weekly word must count |
+| `towerEgg`, `weekEgg`, `incubators` | Names. `times`: on how many days each weekly word must count |
 | `points` | The table above |
 
 Once players have saved Undermon, keep the ids the same. Anything else about them can change.

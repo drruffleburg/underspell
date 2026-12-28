@@ -31,7 +31,7 @@ These are settings in `pets/catalog.json`, except where noted.
 | --- | --- | --- | --- |
 | 14 | Is "etherial" spelled that way on purpose? | No: the game says ETHEREAL, the dictionary spelling | Keep it, since this is a spelling game |
 | 15 | What are the rarities of an area's fourth tower? | LEGEND, SUPER LEGEND, UBER LEGEND | Let Barrett name the last two |
-| 16 | Are the types right? | Fire, Water, Leaf, Storm, Ice, Stone, Shadow, Light | Let Barrett change the names before many pets are drawn |
+| 16 | Are the types right? | Fire, Water, Leaf, Storm, Ice, Stone, Shadow, Light | Let Barrett change the names. They are only labels and colors |
 | 17 | What are the eggs and incubators called? | SPECKLED, CRYSTAL and STARRY EGG; BASIC, CRYSTAL and STAR INCUBATOR | Names only, so they can change at any time |
 | 18 | Do eggs hatch at the right pace? | About one egg every 3 to 6 wins | Watch him play a tower, then change `perFloor` |
 | 19 | Do floors beaten before today count? | Yes, towards his first eggs. Needs code to change | Keep it, so his old wins aren't wasted |
