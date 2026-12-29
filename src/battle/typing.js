@@ -169,10 +169,14 @@ async function handsHome() {
 /** The slipped keys, once each, named by `label`. */
 const slippedKeys = (slipped, label, between) => [...new Set(slipped)].map(label).join(between);
 
-/** The line stopped at the slip. The slipped key shows for a moment, with no boss talk or box to close. */
-async function showSlip({ slipped, outOfHearts }) {
-  note(`Slipped: ${slippedKeys(slipped, keyName, ', ')}. New line!`, true);
-  await pause(calm ? 500 : 900);
+/**
+ * The line stopped at the slip. The slipped key shows for a moment, with no boss talk or box to close.
+ * A dictated word stays up longer: this is the only time he sees how it's spelled.
+ */
+async function showSlip({ slipped, outOfHearts }, dictation) {
+  const keys = slippedKeys(slipped, keyName, ', ');
+  note(dictation ? `Slipped: ${keys}. Here's the word.` : `Slipped: ${keys}. New line!`, true);
+  await pause(dictation ? 2500 : calm ? 500 : 900);
   if (outOfHearts) showLine(false);
 }
 
@@ -251,8 +255,9 @@ export const typing = {
   },
 
   async miss(battle, result) {
-    if (now.setup.typing.endOnMiss) await showSlip(result);
-    else await showSlippedLine(result, battle.current.prompt.dictation);
+    const { dictation } = battle.current.prompt;
+    if (now.setup.typing.endOnMiss) await showSlip(result, dictation);
+    else await showSlippedLine(result, dictation);
     return result.outOfHearts;
   },
 
