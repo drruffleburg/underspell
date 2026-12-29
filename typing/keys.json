@@ -6,6 +6,7 @@
   "reviewLines": 2,
   "reviewWindow": 4,
   "allowMistakes": 1,
+  "endLineOnMiss": true,
   "hintsWaitFrom": "e-i",
   "hintDelay": 1200,
   "floors": [
